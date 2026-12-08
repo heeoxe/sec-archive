@@ -288,7 +288,7 @@
     $("newsPager").scrollIntoView({ block: "end" });
   });
   // 메뉴 활성 표시: 헤더 바로 아래를 지나고 있는 섹션을 따라감
-  const SECTIONS = ["dashboard", "cve", "news", "projects"];
+  const SECTIONS = ["dashboard", "cve", "news", "projects", "contact"];
   function updateActive() {
     let cur = SECTIONS[0];
     for (const id of SECTIONS) if ($(id).getBoundingClientRect().top <= 80) cur = id;
@@ -302,6 +302,11 @@
     ticking = true;
     requestAnimationFrame(() => { updateActive(); ticking = false; });
   }, { passive: true });
+
+  // 메일 주소는 HTML 원문에 그대로 두지 않고 조합해서 넣음 (단순 수집 봇 대응)
+  const mail = ["guiyoumy", "naver.com"].join("@");
+  $("mailLink").href = `mailto:${mail}`;
+  $("mailLink").textContent = mail;
 
   $("drawerClose").addEventListener("click", closeDetail);
   $("scrim").addEventListener("click", closeDetail);
