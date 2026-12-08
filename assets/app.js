@@ -21,6 +21,11 @@
   const mmdd = (d) => (d || "").slice(5).replace("-", ".");
   const fmtEpss = (v) => (v == null ? "–" : (v * 100).toFixed(v >= 0.1 ? 0 : 1) + "%");
   const dailyPath = (kind, date) => { const [y, m] = date.split("-"); return `data/${kind}/${y}/${m}/${date}.json`; };
+  const PRANK = { P1: 0, P2: 1, P3: 2, P4: 3 };
+  const idNum = (id) => { const [, y, n] = id.split("-"); return +y * 1e7 + +n; }; // CVE-2026-145693 > CVE-2026-64849 (문자열 비교 방지)
+  // CVE 목록 정렬: 우선순위 → 처음 수집일 최신 → CVE 번호 큰 순
+  const byPrioDateId = (a, b) => PRANK[a.priority] - PRANK[b.priority]
+    || String(b.first_seen).localeCompare(String(a.first_seen)) || idNum(b.id) - idNum(a.id);
 
   async function getJSON(path) {
     const r = await fetch(path, { cache: "no-cache" });
@@ -39,7 +44,10 @@
     const c = state.cves;
     const today = c.reduce((m, r) => (r.first_seen > m ? r.first_seen : m), "");
     const cnt = Object.fromEntries(PRIO.map((p) => [p, c.filter((r) => r.priority === p).length]));
-    const newToday = c.filter((r) => r.first_seen === today).length;
+    // Today: 처음 수집한 CVE 중 최근 2일 안에 공개된 것만 "신규 공개"로 셈 (나머지는 예전 CVE를 이번에 처음 수집한 것)
+    const firstToday = c.filter((r) => r.first_seen === today);
+    const since = today ? addDays(today, -2) : "";
+    const newPub = firstToday.filter((r) => r.published && r.published >= since).length;
 
     const board = c.filter((r) => r.priority === "P1")
       .sort((a, b) => b.last_updated.localeCompare(a.last_updated)).slice(0, 8);
@@ -55,7 +63,7 @@
     const epss = c.filter((r) => r.epss != null).sort((a, b) => b.epss - a.epss).slice(0, 3);
 
     const src = Object.entries(state.meta.sources || {})
-      .filter(([k]) => ["nvd", "vulnrichment", "kev", "ghsa", "epss"].includes(k));
+      .filter(([k]) => ["nvd", "vulnrichment", "cvelist", "kev", "ghsa", "epss"].includes(k));
 
     $("bento").innerHTML = `
       <div class="tile tile--accent t-p1">
@@ -79,13 +87,14 @@
         </ul>
       </div>
       <div class="tile t-today">
-        <span class="tile__label">Today · ${esc(mmdd(today)) || "–"}</span>
-        <span class="tile__mid">+${newToday}</span>
+        <span class="tile__label">Today · ${esc(mmdd(today)) || "–"} · 신규 공개</span>
+        <span class="tile__mid">+${newPub.toLocaleString()}</span>
+        <span class="tile__note">처음 수집 ${firstToday.length.toLocaleString()} (예전 CVE ${(firstToday.length - newPub).toLocaleString()} 포함)</span>
       </div>
       <div class="tile t-status">
         <span class="tile__label">Sources</span>
         <ul class="list list--sm">
-          ${src.length ? src.map(([k, v]) => `<li><span><i class="dot ${v.ok ? "" : "dot--off"}"></i>${esc(k)}</span><span>${v.ok ? v.count : "fail"}</span></li>`).join("")
+          ${src.length ? src.map(([k, v]) => `<li${v.truncated ? ` title="수집 상한에 걸려 일부가 빠졌을 수 있음"` : ""}><span><i class="dot ${!v.ok ? "dot--off" : v.truncated ? "dot--warn" : ""}"></i>${esc(k)}</span><span>${v.ok ? v.count + (v.truncated ? "+" : "") : "fail"}</span></li>`).join("")
             : `<li><span>meta.json 없음</span></li>`}
         </ul>
       </div>
@@ -139,7 +148,7 @@
       if (state.filter === "kev" ? !r.kev : state.filter !== "all" && r.priority !== state.filter) return false;
       if (!q) return true;
       return [r.id, r.vendor, r.product, r.title].some((v) => (v || "").toLowerCase().includes(q));
-    });
+    }).sort(byPrioDateId);
   }
 
   function renderCves() {
@@ -534,8 +543,7 @@
     const [cves, news] = await Promise.all([dailyFile("cve", date), dailyFile("news", date)]);
     if (A.date !== date) return; // 그 사이 다른 날짜를 누른 경우
     A.recs = Object.fromEntries(cves.map((r) => [r.id, r]));
-    const rank = { P1: 0, P2: 1, P3: 2, P4: 3 };
-    A.cards = cves.map(toRow).sort((a, b) => rank[a.priority] - rank[b.priority] || b.id.localeCompare(a.id));
+    A.cards = cves.map(toRow).sort((a, b) => PRANK[a.priority] - PRANK[b.priority] || idNum(b.id) - idNum(a.id));
     $("browseCveCount").textContent = `· ${A.cards.length.toLocaleString()}`;
     $("browseNewsCount").textContent = `· ${news.length}`;
     renderArchCards();
