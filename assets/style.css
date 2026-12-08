@@ -42,7 +42,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   padding: var(--pad); background: var(--bg);
 }
 .top .pill:last-child { justify-self: end; }
-.logo { font-family: 'RoundedFixedsys', var(--mono); font-size: 16px; font-weight: normal; letter-spacing: 0; } /* 픽셀 폰트는 16px 배수에서 선명 */
+.logo { font-family: 'RoundedFixedsys', var(--mono); font-size: 20px; font-weight: normal; letter-spacing: 0; } 
 .logo span { color: var(--muted); }
 .pill {
   justify-self: start;
