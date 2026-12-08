@@ -140,7 +140,7 @@
         <span class="row__date">${esc(kst(x.published || x.collected, { month: "2-digit", day: "2-digit" }))}</span>
         <span class="row__src">${esc(x.source)}</span>
         <span>${url ? `<a class="row__title" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${title}</a>` : `<span class="row__title">${title}</span>`}
-          ${x.title_ko ? `<span class="row__sum">${esc(x.title)}</span>` : ""}</span>
+          ${x.title_ko && x.title_ko !== x.title ? `<span class="row__sum">${esc(x.title)}</span>` : ""}</span>
         <span class="row__cves">${(x.related_cve || []).map((c) => `<button data-cve="${esc(c)}">${esc(c)}</button>`).join("")}</span>
       </li>`;
     }).join("") || `<li class="empty">수집된 뉴스가 없습니다.</li>`;
