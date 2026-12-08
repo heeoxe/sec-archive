@@ -56,6 +56,8 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .menu__item.is-disabled { color: var(--muted); }
 .menu__item.is-disabled:hover { background: none; }
 .menu__item em { font-style: normal; font-size: 12px; margin-left: 6px; }
+button.menu__item { text-align: left; }
+.menu__sep { height: 1px; background: var(--line); margin: 6px 12px; }
 
 /* ── bento ───────────────────────── */
 .bento-wrap { margin: 0 var(--pad); background: var(--card); border-radius: var(--r); padding: 40px; }
@@ -112,6 +114,9 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .sec__head { display: flex; justify-content: space-between; align-items: baseline; padding: 20px 0 48px; }
 .sec__head h2 { font-size: clamp(40px, 5vw, 64px); font-weight: 400; color: var(--muted); letter-spacing: -0.02em; line-height: 1; }
 .sec__count { font-size: clamp(40px, 5vw, 64px); letter-spacing: -0.04em; line-height: 1; }
+.sec__count--muted { color: var(--muted); }
+.sec--first { margin-top: 24px; }
+.lead { max-width: 720px; margin: -24px 0 40px; font-size: 18px; color: #555; letter-spacing: -0.02em; }
 
 .filters { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: var(--gap); }
 .filters--end { justify-content: flex-end; }
@@ -178,13 +183,17 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .d-stack { display: flex; flex-wrap: wrap; gap: 4px; }
 .d-stack span { background: var(--card); border-radius: 3px; padding: 3px 8px; font-size: 13px; }
 
-/* ── contact ───────────────────────── */
-.contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: end; }
-.contact__name { font-size: clamp(40px, 5vw, 64px); letter-spacing: -0.03em; line-height: 1.1; }
+/* ── contact modal ───────────────────────── */
+.modal {
+  position: fixed; z-index: 50; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(600px, calc(100% - 16px)); background: var(--bg); border-radius: var(--r); overflow: hidden;
+}
+.modal__body { padding: 32px 20px 24px; }
+.contact__name { font-size: clamp(32px, 4vw, 48px); letter-spacing: -0.03em; line-height: 1.1; }
 .contact__name span { color: var(--muted); }
-.contact__role { margin-top: 8px; font-size: 20px; color: #555; letter-spacing: -0.02em; }
-.contact__links { list-style: none; }
-.contact__links li { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.contact__role { margin-top: 6px; font-size: 18px; color: #555; letter-spacing: -0.02em; }
+.contact__links { list-style: none; margin-top: 32px; }
+.contact__links li { display: grid; grid-template-columns: 100px minmax(0, 1fr); align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .contact__links li:first-child { border-top: 1px solid var(--line); }
 .contact__links span { font-size: 14px; color: #555; }
 .contact__links a { font-size: 20px; letter-spacing: -0.02em; overflow-wrap: anywhere; }
@@ -232,7 +241,6 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pgrid { grid-template-columns: minmax(0, 1fr); }
   .pcard { aspect-ratio: auto; min-height: 280px; } /* 좁은 화면에서 min-height가 비율을 통해 너비를 밀어내는 것 방지 */
-  .contact { grid-template-columns: minmax(0, 1fr); }
   .row { grid-template-columns: 90px 1fr; }
   .row__src { display: none; }
   .row__cves { grid-column: 2; justify-content: flex-start; }

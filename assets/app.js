@@ -248,14 +248,12 @@
       ${(r.refs || []).length ? `<div class="d-block d-refs"><h4>References</h4>${r.refs.map(safeUrl).filter(Boolean)
         .map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a>`).join("")}</div>` : ""}`;
   }
-  const closeDetail = () => { $("drawer").hidden = $("scrim").hidden = true; };
 
-  /* ── events ───────────────────────── */
-  function setFilter(p) {
-    state.filter = p; state.shown = PAGE;
-    document.querySelectorAll("#prioFilter .chip").forEach((b) => b.classList.toggle("is-on", b.dataset.p === p));
-    renderCves();
-  }
+  /* ── events (공통) ───────────────────────── */
+  const PAGE_ID = document.body.dataset.page || "dashboard";
+  const closeMenu = () => { $("menu").hidden = true; $("menuBtn").setAttribute("aria-expanded", "false"); };
+  const openContact = () => { closeMenu(); $("contactModal").hidden = $("scrim").hidden = false; $("contactClose").focus(); };
+  const closeOverlays = () => { $("drawer").hidden = $("contactModal").hidden = $("scrim").hidden = true; };
 
   document.addEventListener("click", (e) => {
     const proj = e.target.closest("[data-project]");
@@ -266,62 +264,82 @@
     if (pr) { setFilter(pr.dataset.prio); $("cve").scrollIntoView(); return; }
     const chip = e.target.closest("#prioFilter .chip");
     if (chip) { setFilter(chip.dataset.p); return; }
-    if (!e.target.closest("#menu, #menuBtn")) { $("menu").hidden = true; $("menuBtn").setAttribute("aria-expanded", "false"); }
+    if (!e.target.closest("#menu, #menuBtn")) closeMenu();
   });
   $("menuBtn").addEventListener("click", () => {
     const open = $("menu").hidden;
     $("menu").hidden = !open; $("menuBtn").setAttribute("aria-expanded", String(open));
   });
-  $("menu").addEventListener("click", (e) => { if (e.target.closest("a")) $("menu").hidden = true; });
-  $("cveSearch").addEventListener("input", (e) => { state.q = e.target.value.trim(); state.shown = PAGE; renderCves(); });
-  $("cveMore").addEventListener("click", () => { state.shown += PAGE; renderCves(); });
-  $("cveLess").addEventListener("click", () => {
-    state.shown = Math.max(PAGE, state.shown - PAGE);
-    renderCves();
-    $("cvePager").scrollIntoView({ block: "end" }); // 접힌 만큼 위로 따라가 버튼 위치 유지
-  });
-  $("newsSearch").addEventListener("input", (e) => { state.newsQ = e.target.value.trim(); state.newsShown = NEWS_PAGE; renderNews(); });
-  $("newsMore").addEventListener("click", () => { state.newsShown += NEWS_PAGE; renderNews(); });
-  $("newsLess").addEventListener("click", () => {
-    state.newsShown = Math.max(NEWS_PAGE, state.newsShown - NEWS_PAGE);
-    renderNews();
-    $("newsPager").scrollIntoView({ block: "end" });
-  });
-  // 메뉴 활성 표시: 헤더 바로 아래를 지나고 있는 섹션을 따라감
-  const SECTIONS = ["dashboard", "cve", "news", "projects", "contact"];
-  function updateActive() {
-    let cur = SECTIONS[0];
-    for (const id of SECTIONS) if ($(id).getBoundingClientRect().top <= 80) cur = id;
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = SECTIONS[SECTIONS.length - 1];
-    document.querySelectorAll('.menu__item[href^="#"]').forEach((a) =>
-      a.classList.toggle("is-active", a.getAttribute("href") === `#${cur}`));
-  }
-  let ticking = false;
-  window.addEventListener("scroll", () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => { updateActive(); ticking = false; });
-  }, { passive: true });
+  $("menu").addEventListener("click", (e) => { if (e.target.closest("a")) closeMenu(); });
+  $("contactBtn").addEventListener("click", openContact);
+  $("contactClose").addEventListener("click", closeOverlays);
+  $("drawerClose").addEventListener("click", closeOverlays);
+  $("scrim").addEventListener("click", closeOverlays);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeOverlays(); });
 
   // 메일 주소는 HTML 원문에 그대로 두지 않고 조합해서 넣음 (단순 수집 봇 대응)
   const mail = ["guiyoumy", "naver.com"].join("@");
   $("mailLink").href = `mailto:${mail}`;
   $("mailLink").textContent = mail;
 
-  $("drawerClose").addEventListener("click", closeDetail);
-  $("scrim").addEventListener("click", closeDetail);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
+  /* ── events (대시보드) ───────────────────────── */
+  function setFilter(p) {
+    state.filter = p; state.shown = PAGE;
+    document.querySelectorAll("#prioFilter .chip").forEach((b) => b.classList.toggle("is-on", b.dataset.p === p));
+    renderCves();
+  }
+
+  // 메뉴 활성 표시: 헤더 바로 아래를 지나고 있는 섹션을 따라감
+  const SECTIONS = ["dashboard", "cve", "news"];
+  function updateActive() {
+    let cur = SECTIONS[0];
+    for (const id of SECTIONS) if ($(id).getBoundingClientRect().top <= 80) cur = id;
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = SECTIONS[SECTIONS.length - 1];
+    document.querySelectorAll(".menu__item[data-sec]").forEach((a) =>
+      a.classList.toggle("is-active", a.dataset.sec === cur));
+  }
+
+  if (PAGE_ID === "dashboard") {
+    $("cveSearch").addEventListener("input", (e) => { state.q = e.target.value.trim(); state.shown = PAGE; renderCves(); });
+    $("cveMore").addEventListener("click", () => { state.shown += PAGE; renderCves(); });
+    $("cveLess").addEventListener("click", () => {
+      state.shown = Math.max(PAGE, state.shown - PAGE);
+      renderCves();
+      $("cvePager").scrollIntoView({ block: "end" }); // 접힌 만큼 위로 따라가 버튼 위치 유지
+    });
+    $("newsSearch").addEventListener("input", (e) => { state.newsQ = e.target.value.trim(); state.newsShown = NEWS_PAGE; renderNews(); });
+    $("newsMore").addEventListener("click", () => { state.newsShown += NEWS_PAGE; renderNews(); });
+    $("newsLess").addEventListener("click", () => {
+      state.newsShown = Math.max(NEWS_PAGE, state.newsShown - NEWS_PAGE);
+      renderNews();
+      $("newsPager").scrollIntoView({ block: "end" });
+    });
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { updateActive(); ticking = false; });
+    }, { passive: true });
+  }
 
   /* ── boot ───────────────────────── */
   (async () => {
-    const [meta, cves, news, projects] = await Promise.allSettled([
-      getJSON("data/meta.json"), getJSON("data/cve/index.json"), getJSON("data/news/index.json"),
-      getJSON("content/projects.json"),
-    ]);
-    state.meta = meta.value || {};
-    state.cves = cves.value || [];
-    state.news = news.value || [];
-    state.projects = projects.value || [];
-    renderHeader(); renderBento(); renderCves(); renderNews(); renderProjects(); updateActive();
+    const meta = await getJSON("data/meta.json").catch(() => ({}));
+    state.meta = meta;
+    renderHeader();
+
+    if (PAGE_ID === "dashboard") {
+      const [cves, news] = await Promise.allSettled([getJSON("data/cve/index.json"), getJSON("data/news/index.json")]);
+      state.cves = cves.value || [];
+      state.news = news.value || [];
+      renderBento(); renderCves(); renderNews();
+      // 다른 페이지에서 ./#cve 등으로 들어온 경우: 데이터 렌더 후 높이가 바뀌므로 다시 위치 맞춤
+      const target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView({ behavior: "instant" });
+      updateActive();
+    } else if (PAGE_ID === "projects") {
+      state.projects = await getJSON("content/projects.json").catch(() => []);
+      renderProjects();
+    }
   })();
 })();
