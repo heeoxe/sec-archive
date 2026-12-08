@@ -61,7 +61,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .bento-wrap { margin: 0 var(--pad); background: var(--card); border-radius: var(--r); padding: 40px; }
 .bento {
   display: grid; gap: var(--gap);
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   grid-template-rows: repeat(3, minmax(160px, auto));
   grid-template-areas:
     "p1   prio board today  status"
@@ -121,9 +121,9 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .search:focus { border-color: var(--fg); }
 
 /* ── CVE cards ───────────────────────── */
-.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
 .card {
-  position: relative; aspect-ratio: 1 / 1; min-height: 260px;
+  position: relative; aspect-ratio: 1 / 1; min-height: 260px; min-width: 0;
   background: var(--card); border-radius: var(--r); padding: var(--pad);
   display: flex; flex-direction: column; text-align: left; transition: background .15s;
 }
@@ -183,23 +183,23 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 /* ── responsive ───────────────────────── */
 @media (max-width: 1200px) {
   .bento {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: none;
     grid-template-areas:
       "p1 prio board" "p1 prio board" "today status board"
       "vendor status news" "vendor epss epss";
   }
-  .grid { grid-template-columns: repeat(3, 1fr); }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
   .bento-wrap { padding: 16px; }
-  .bento { grid-template-columns: repeat(2, 1fr); grid-template-areas: "p1 prio" "board board" "today status" "vendor status" "epss epss" "news news"; }
-  .grid { grid-template-columns: repeat(2, 1fr); }
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "p1 prio" "board board" "today status" "vendor status" "epss epss" "news news"; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .row { grid-template-columns: 90px 1fr; }
   .row__src { display: none; }
   .row__cves { grid-column: 2; justify-content: flex-start; }
 }
 @media (max-width: 560px) {
-  .grid { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
   .search { min-width: 0; width: 100%; }
 }
