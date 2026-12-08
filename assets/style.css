@@ -71,7 +71,7 @@ button.menu__item { text-align: left; }
   grid-template-areas:
     "p1   prio board today  status"
     "p1   prio board vendor status"
-    "epss epss board vendor news";
+    "epss epss board vendor tvendor";
 }
 .tile {
   background: var(--bg); border-radius: var(--r); padding: 18px 20px;
@@ -89,12 +89,14 @@ button.menu__item { text-align: left; }
 
 .t-p1 { grid-area: p1; } .t-prio { grid-area: prio; } .t-board { grid-area: board; }
 .t-today { grid-area: today; } .t-status { grid-area: status; } .t-vendor { grid-area: vendor; }
-.t-epss { grid-area: epss; } .t-news { grid-area: news; }
+.t-epss { grid-area: epss; } .t-tvendor { grid-area: tvendor; }
 
 .list { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 4px; }
 .list li { display: flex; justify-content: space-between; gap: 12px; font-size: 22px; letter-spacing: -0.03em; }
 .list li span:last-child { color: var(--muted); }
 .list--sm li { font-size: 15px; letter-spacing: -0.01em; }
+.list--scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; padding-right: 4px; } /* 오늘 벤더가 많으면 타일 안에서 스크롤 */
+.list--scroll li span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .num { display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid currentColor; border-radius: 50%; font-size: 12px; margin-right: 8px; vertical-align: 3px; }
 .num--fill { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 
@@ -264,13 +266,14 @@ button.menu__item { text-align: left; }
     grid-template-rows: none;
     grid-template-areas:
       "p1 prio board" "p1 prio board" "today status board"
-      "vendor status news" "vendor epss epss";
+      "vendor status tvendor" "vendor epss epss";
   }
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .list--scroll { flex: none; max-height: 220px; } /* 행 높이가 고정되지 않는 배치에서는 높이를 직접 지정 */
 }
 @media (max-width: 860px) {
   .bento-wrap { padding: 16px; }
-  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "p1 prio" "board board" "today status" "vendor status" "epss epss" "news news"; }
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "p1 prio" "board board" "today status" "vendor status" "epss epss" "tvendor tvendor"; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pgrid { grid-template-columns: minmax(0, 1fr); }
   .atiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
