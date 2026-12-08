@@ -36,7 +36,7 @@
 
   /* ── bento ───────────────────────── */
   function renderBento() {
-    const c = state.cves, n = state.news;
+    const c = state.cves;
     const today = c.reduce((m, r) => (r.first_seen > m ? r.first_seen : m), "");
     const cnt = Object.fromEntries(PRIO.map((p) => [p, c.filter((r) => r.priority === p).length]));
     const newToday = c.filter((r) => r.first_seen === today).length;
@@ -44,14 +44,18 @@
     const board = c.filter((r) => r.priority === "P1")
       .sort((a, b) => b.last_updated.localeCompare(a.last_updated)).slice(0, 8);
 
-    const vendors = Object.entries(c.reduce((m, r) => { if (r.vendor) m[r.vendor] = (m[r.vendor] || 0) + 1; return m; }, {}))
-      .sort((a, b) => b[1] - a[1]).slice(0, 6);
+    const countVendors = (rows) => Object.entries(rows.reduce((m, r) => { const v = r.vendor || "Unknown"; m[v] = (m[v] || 0) + 1; return m; }, {}))
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    const vendors = countVendors(c.filter((r) => r.vendor)).slice(0, 5);
+    // 오늘 신규 CVE의 벤더 전체. 벤더 정보가 없는 CVE는 Unknown으로 묶어 맨 아래에 둠
+    const todayVendors = countVendors(c.filter((r) => r.first_seen === today))
+      .sort((x, y) => (x[0] === "Unknown") - (y[0] === "Unknown"));
+    const todayVendorCount = todayVendors.filter(([v]) => v !== "Unknown").length;
 
     const epss = c.filter((r) => r.epss != null).sort((a, b) => b.epss - a.epss).slice(0, 3);
 
     const src = Object.entries(state.meta.sources || {})
       .filter(([k]) => ["nvd", "vulnrichment", "kev", "ghsa", "epss"].includes(k));
-    const newsCve = n.filter((x) => (x.related_cve || []).length).length;
 
     $("bento").innerHTML = `
       <div class="tile tile--accent t-p1">
@@ -97,9 +101,11 @@
           ${epss.map((r) => `<div class="epss-row"><button class="mono" data-cve="${esc(r.id)}">${esc(r.id)}</button><b>${fmtEpss(r.epss)}</b></div>`).join("") || "–"}
         </div>
       </div>
-      <div class="tile t-news">
-        <span class="tile__label">News · CVE 연결</span>
-        <span class="tile__mid">${newsCve}<span style="color:var(--muted);font-size:24px"> / ${n.length}</span></span>
+      <div class="tile t-tvendor">
+        <span class="tile__label">Today vendors · ${todayVendorCount}</span>
+        <ul class="list list--sm list--scroll">
+          ${todayVendors.map(([v, k]) => `<li><span>${esc(v)}</span><span>${k}</span></li>`).join("") || "<li><span>–</span></li>"}
+        </ul>
       </div>`;
   }
 
