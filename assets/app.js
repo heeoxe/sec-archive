@@ -10,6 +10,7 @@
     cves: [], news: [], projects: [], meta: {}, detail: {},
     filter: "all", q: "", shown: PAGE,
     newsQ: "", newsShown: NEWS_PAGE,
+    arch: { dates: [], stats: {}, range: 28, scope: "hi", table: false, recs: {}, cards: [], shown: PAGE, files: {} },
   };
   const $ = (id) => document.getElementById(id);
 
@@ -91,7 +92,7 @@
         </ul>
       </div>
       <div class="tile t-epss">
-        <span class="tile__label">Top EPSS · 30일 내 악용 확률</span>
+        <span class="tile__label">Top EPSS · 악용 예측 확률</span>
         <div style="margin-top:auto">
           ${epss.map((r) => `<div class="epss-row"><button class="mono" data-cve="${esc(r.id)}">${esc(r.id)}</button><b>${fmtEpss(r.epss)}</b></div>`).join("") || "–"}
         </div>
@@ -103,19 +104,7 @@
   }
 
   /* ── CVE grid ───────────────────────── */
-  function filtered() {
-    const q = state.q.toLowerCase();
-    return state.cves.filter((r) => {
-      if (state.filter === "kev" ? !r.kev : state.filter !== "all" && r.priority !== state.filter) return false;
-      if (!q) return true;
-      return [r.id, r.vendor, r.product, r.title].some((v) => (v || "").toLowerCase().includes(q));
-    });
-  }
-
-  function renderCves() {
-    const rows = filtered();
-    $("cveCount").textContent = rows.length;
-    $("cveGrid").innerHTML = rows.slice(0, state.shown).map((r) => `
+  const cardHTML = (r) => `
       <button class="card" data-cve="${esc(r.id)}">
         <div class="card__top">
           <span class="tag">${esc(r.vendor || "Unknown")}</span>
@@ -130,7 +119,27 @@
           <span>CVSS ${r.cvss ?? "–"} · EPSS ${fmtEpss(r.epss)}</span>
           <span>${esc(mmdd(r.first_seen))}</span>
         </div>
-      </button>`).join("") || `<p class="empty">조건에 맞는 CVE가 없습니다.</p>`;
+      </button>`;
+  // 일별 파일의 전체 레코드 → 카드용 요약 형태
+  const toRow = (r) => ({
+    id: r.id, title: r.title, vendor: r.vendor, product: r.product,
+    cvss: (r.scores || {}).cvss, epss: (r.scores || {}).epss, kev: !!(r.scores || {}).kev,
+    priority: (r.computed || {}).priority || "P4", first_seen: r.first_seen, last_updated: r.last_updated,
+  });
+
+  function filtered() {
+    const q = state.q.toLowerCase();
+    return state.cves.filter((r) => {
+      if (state.filter === "kev" ? !r.kev : state.filter !== "all" && r.priority !== state.filter) return false;
+      if (!q) return true;
+      return [r.id, r.vendor, r.product, r.title].some((v) => (v || "").toLowerCase().includes(q));
+    });
+  }
+
+  function renderCves() {
+    const rows = filtered();
+    $("cveCount").textContent = rows.length;
+    $("cveGrid").innerHTML = rows.slice(0, state.shown).map(cardHTML).join("") || `<p class="empty">조건에 맞는 CVE가 없습니다.</p>`;
     $("cveMore").hidden = rows.length <= state.shown;
     $("cveLess").hidden = state.shown <= PAGE;
   }
@@ -143,22 +152,24 @@
       [x.title, x.title_ko, x.source, ...(x.related_cve || [])].some((v) => (v || "").toLowerCase().includes(q)));
   }
 
-  function renderNews() {
-    const rows = filteredNews();
-    $("newsCount").textContent = rows.length;
-    $("newsMore").hidden = rows.length <= state.newsShown;
-    $("newsLess").hidden = state.newsShown <= NEWS_PAGE;
-    $("newsList").innerHTML = rows.slice(0, state.newsShown).map((x) => {
-      const url = safeUrl(x.url);
-      const title = esc(x.title_ko || x.title);
-      return `<li class="row">
+  function newsRowHTML(x) {
+    const url = safeUrl(x.url);
+    const title = esc(x.title_ko || x.title);
+    return `<li class="row">
         <span class="row__date">${esc(kst(x.published || x.collected, { month: "2-digit", day: "2-digit" }))}</span>
         <span class="row__src">${esc(x.source)}</span>
         <span>${url ? `<a class="row__title" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${title}</a>` : `<span class="row__title">${title}</span>`}
           ${x.title_ko && x.title_ko !== x.title ? `<span class="row__sum">${esc(x.title)}</span>` : ""}</span>
         <span class="row__cves">${(x.related_cve || []).map((c) => `<button data-cve="${esc(c)}">${esc(c)}</button>`).join("")}</span>
       </li>`;
-    }).join("") || `<li class="empty">${state.newsQ ? "검색 결과가 없습니다." : "수집된 뉴스가 없습니다."}</li>`;
+  }
+
+  function renderNews() {
+    const rows = filteredNews();
+    $("newsCount").textContent = rows.length;
+    $("newsMore").hidden = rows.length <= state.newsShown;
+    $("newsLess").hidden = state.newsShown <= NEWS_PAGE;
+    $("newsList").innerHTML = rows.slice(0, state.newsShown).map(newsRowHTML).join("") || `<li class="empty">${state.newsQ ? "검색 결과가 없습니다." : "수집된 뉴스가 없습니다."}</li>`;
   }
 
   /* ── projects ───────────────────────── */
@@ -207,6 +218,7 @@
 
   /* ── detail drawer ───────────────────────── */
   async function loadDetail(id) {
+    if (state.arch.recs[id]) return state.arch.recs[id];
     const row = state.cves.find((r) => r.id === id);
     if (!row) return null;
     const path = dailyPath("cve", row.last_updated);
@@ -214,7 +226,10 @@
       try { state.detail[path] = Object.fromEntries((await getJSON(path)).map((r) => [r.id, r])); }
       catch { state.detail[path] = {}; }
     }
-    return state.detail[path][id] || { ...row, scores: { cvss: row.cvss, epss: row.epss, kev: row.kev }, computed: { priority: row.priority } };
+    const rec = state.detail[path][id];
+    if (!rec) return { ...row, scores: { cvss: row.cvss, epss: row.epss, kev: row.kev }, computed: { priority: row.priority } };
+    // EPSS는 주간 갱신으로 index 쪽이 더 최신일 수 있음
+    return row.epss != null ? { ...rec, scores: { ...rec.scores, epss: row.epss } } : rec;
   }
 
   async function openDetail(id) {
@@ -222,7 +237,13 @@
     $("drawerBody").innerHTML = `<p class="empty">Loading…</p>`;
     $("drawer").hidden = $("scrim").hidden = false;
     const r = await loadDetail(id);
-    if (!r) { $("drawerBody").innerHTML = `<p class="empty">30일 목록에 없는 CVE입니다.</p>`; return; }
+    if (!r) { $("drawerBody").innerHTML = `<p class="empty">30일 목록에 없는 CVE입니다. <a href="archive.html?cve=${encodeURIComponent(id)}#history" style="text-decoration:underline">Archive에서 이력 보기 ↗</a></p>`; return; }
+    renderDetail(r);
+  }
+
+  function renderDetail(r, label) {
+    $("drawerId").textContent = label || r.id;
+    $("drawer").hidden = $("scrim").hidden = false;
     const s = r.scores || {}, ssvc = s.ssvc || {}, c = r.computed || {};
     const cell = (k, v, hl) => `<div class="d-cell ${hl ? "d-cell--hl" : ""}"><small>${k}</small><b>${esc(v ?? "–")}</b></div>`;
     $("drawerBody").innerHTML = `
@@ -247,6 +268,175 @@
         ${esc((r.cwe || []).join(", "))} ${r.sources ? "· src " + esc(r.sources.join(", ")) : ""}</p></div>
       ${(r.refs || []).length ? `<div class="d-block d-refs"><h4>References</h4>${r.refs.map(safeUrl).filter(Boolean)
         .map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a>`).join("")}</div>` : ""}`;
+  }
+
+  /* ── archive ───────────────────────── */
+  const PCOLOR = { P1: "#ffe500", P2: "#e8e8ea", P3: "#a2a2a6", P4: "#6a6a70" }; // 어두운 차트 배경 기준 (검증: 대비 3:1 이상)
+  const addDays = (d, n) => { const x = new Date(d + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+  const weekStart = (d) => { const x = new Date(d + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return x.toISOString().slice(0, 10); };
+  const sumInto = (a, b) => { for (const [k, v] of Object.entries(b || {})) a[k] = (a[k] || 0) + v; return a; };
+
+  // 선택 기간의 날짜별 집계 → 버킷(일 또는 주) 배열
+  function archBuckets() {
+    const A = state.arch, all = Object.keys(A.stats).sort();
+    if (!all.length) return { buckets: [], weekly: false };
+    const last = all[all.length - 1];
+    const from = A.range ? addDays(last, -(A.range - 1)) : all[0];
+    const days = all.filter((d) => d >= from);
+    const weekly = A.range === 0 ? days.length > 42 : A.range > 42;
+    const map = new Map();
+    for (const d of days) {
+      const k = weekly ? weekStart(d) : d, st = A.stats[d];
+      const b = map.get(k) || { key: k, prio: {}, cve_new: 0, kev_new: 0, news: 0, vendors: {}, cwe: {} };
+      sumInto(b.prio, st.prio_new || {});
+      b.cve_new += st.cve_new || 0; b.kev_new += st.kev_new || 0; b.news += st.news || 0;
+      sumInto(b.vendors, st.vendors); sumInto(b.cwe, st.cwe);
+      map.set(k, b);
+    }
+    return { buckets: [...map.values()], weekly };
+  }
+
+  function renderTrends() {
+    const A = state.arch, { buckets, weekly } = archBuckets();
+    const tot = buckets.reduce((t, b) => ({ cve: t.cve + b.cve_new, p1: t.p1 + (b.prio.P1 || 0), p2: t.p2 + (b.prio.P2 || 0), kev: t.kev + b.kev_new, news: t.news + b.news }), { cve: 0, p1: 0, p2: 0, kev: 0, news: 0 });
+    const tile = (k, v, acc) => `<div class="atile ${acc ? "atile--accent" : ""}"><small>${k}</small><b>${v.toLocaleString()}</b></div>`;
+    $("archTiles").innerHTML = tile("신규 CVE", tot.cve) + tile("P1 신규", tot.p1, true) + tile("P2 신규", tot.p2) + tile("KEV 등재", tot.kev) + tile("뉴스", tot.news);
+
+    const keys = A.scope === "hi" ? ["P1", "P2"] : ["P1", "P2", "P3", "P4"];
+    $("chartLegend").innerHTML = keys.map((k) => `<span><i style="background:${PCOLOR[k]}"></i>${k}</span>`).join("")
+      + `<span style="margin-left:auto">${weekly ? "주별 · 신규 CVE" : "일별 · 신규 CVE"}</span>`;
+
+    const plot = $("chartPlot");
+    if (!buckets.length) { plot.innerHTML = `<div class="chart-empty">아직 집계된 날짜가 없습니다.</div>`; }
+    else {
+      const W = Math.max(plot.clientWidth, 300), H = 220, L = 40, B = 22, T = 8;
+      const max = Math.max(1, ...buckets.map((b) => keys.reduce((t, k) => t + (b.prio[k] || 0), 0)));
+      const step = Math.pow(10, Math.floor(Math.log10(max))), nice = Math.ceil(max / step) * step;
+      const slot = (W - L) / buckets.length, bw = Math.max(2, Math.min(28, slot - 4));
+      const y = (v) => T + (H - T - B) * (1 - v / nice);
+      let svg = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${weekly ? "주별" : "일별"} 신규 CVE 우선순위별 막대 차트">`;
+      for (const g of [0, nice / 2, nice]) {
+        svg += `<line x1="${L}" x2="${W}" y1="${y(g)}" y2="${y(g)}" stroke="#333" stroke-width="1"/><text x="${L - 6}" y="${y(g) + 4}" text-anchor="end">${Math.round(g).toLocaleString()}</text>`;
+      }
+      buckets.forEach((b, i) => {
+        const x = L + i * slot + (slot - bw) / 2;
+        let acc = 0;
+        for (const k of keys) {
+          const v = b.prio[k] || 0; if (!v) continue;
+          const y1 = y(acc + v), y0 = y(acc), h = Math.max(1, y0 - y1 - 2); // 세그먼트 사이 2px 간격
+          svg += `<rect x="${x}" y="${y1}" width="${bw}" height="${h}" rx="2" fill="${PCOLOR[k]}"/>`;
+          acc += v;
+        }
+        svg += `<rect x="${L + i * slot}" y="${T}" width="${slot}" height="${H - T - B}" fill="transparent" data-bi="${i}"/>`;
+      });
+      const lab = (i) => {
+        const last = i === buckets.length - 1 && buckets.length > 1;
+        return `<text x="${last ? W - 2 : L + i * slot + slot / 2}" y="${H - 6}" text-anchor="${last ? "end" : "middle"}">${mmdd(buckets[i].key)}</text>`;
+      };
+      svg += lab(0) + (buckets.length > 2 ? lab(Math.floor(buckets.length / 2)) : "") + (buckets.length > 1 ? lab(buckets.length - 1) : "");
+      plot.innerHTML = svg + "</svg>";
+      plot.onmousemove = (e) => {
+        const t = e.target.closest("[data-bi]"), tip = $("chartTip");
+        if (!t) { tip.hidden = true; return; }
+        const b = buckets[+t.dataset.bi];
+        tip.innerHTML = `<b>${weekly ? b.key + " 주" : b.key}</b><br>` + keys.map((k) => `${k} ${b.prio[k] || 0}`).join(" · ")
+          + `<br>신규 ${b.cve_new} · KEV ${b.kev_new} · 뉴스 ${b.news}`;
+        tip.hidden = false;
+        const box = $("trendChart").getBoundingClientRect();
+        tip.style.left = Math.min(e.clientX - box.left + 12, box.width - tip.offsetWidth - 8) + "px";
+        tip.style.top = (e.clientY - box.top - tip.offsetHeight - 12) + "px";
+      };
+      plot.onmouseleave = () => { $("chartTip").hidden = true; };
+    }
+
+    $("chartTable").hidden = !A.table;
+    $("tableBtn").classList.toggle("is-on", A.table);
+    $("tableBtn").textContent = A.table ? "표 닫기" : "표로 보기";
+    if (A.table) {
+      $("chartTable").innerHTML = `<table><thead><tr><th>${weekly ? "주 시작일" : "날짜"}</th><th>신규</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>KEV</th><th>뉴스</th></tr></thead><tbody>`
+        + buckets.map((b) => `<tr><td class="mono">${b.key}</td><td>${b.cve_new}</td><td>${b.prio.P1 || 0}</td><td>${b.prio.P2 || 0}</td><td>${b.prio.P3 || 0}</td><td>${b.prio.P4 || 0}</td><td>${b.kev_new}</td><td>${b.news}</td></tr>`).join("")
+        + `</tbody></table>`;
+    }
+
+    const top = (o) => Object.entries(buckets.reduce((m, b) => sumInto(m, o(b)), {})).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    const li = (arr) => arr.map(([k, v]) => `<li><span>${esc(k)}</span><span>${v}</span></li>`).join("") || "<li><span>–</span></li>";
+    $("archVendors").innerHTML = li(top((b) => b.vendors));
+    $("archCwe").innerHTML = li(top((b) => b.cwe));
+  }
+
+  function renderDateList() {
+    const A = state.arch, byMonth = {};
+    for (const d of [...A.dates].reverse()) (byMonth[d.date.slice(0, 7)] ||= []).push(d);
+    $("dateList").innerHTML = Object.entries(byMonth).map(([m, ds]) => `
+      <div class="month"><span>${m.replace("-", ".")}</span><div class="chips">
+        ${ds.map((d) => `<button class="chip ${d.date === A.date ? "is-on" : ""}" data-date="${d.date}">${d.date.slice(8)}<small>${d.cve.toLocaleString()}</small></button>`).join("")}
+      </div></div>`).join("") || `<p class="empty--box">아직 보관된 날짜가 없습니다. 매일 07:00 수집 후 자동으로 추가됩니다.</p>`;
+  }
+
+  async function dailyFile(kind, date) {
+    const k = `${kind}:${date}`;
+    if (!(k in state.arch.files)) state.arch.files[k] = await getJSON(dailyPath(kind, date)).catch(() => []);
+    return state.arch.files[k];
+  }
+
+  async function selectDate(date) {
+    const A = state.arch;
+    A.date = date; A.shown = PAGE;
+    renderDateList();
+    $("browseDate").textContent = mmdd(date);
+    $("archGrid").innerHTML = `<p class="empty">Loading…</p>`;
+    const [cves, news] = await Promise.all([dailyFile("cve", date), dailyFile("news", date)]);
+    if (A.date !== date) return; // 그 사이 다른 날짜를 누른 경우
+    A.recs = Object.fromEntries(cves.map((r) => [r.id, r]));
+    const rank = { P1: 0, P2: 1, P3: 2, P4: 3 };
+    A.cards = cves.map(toRow).sort((a, b) => rank[a.priority] - rank[b.priority] || b.id.localeCompare(a.id));
+    $("browseCveCount").textContent = `· ${A.cards.length.toLocaleString()}`;
+    $("browseNewsCount").textContent = `· ${news.length}`;
+    renderArchCards();
+    $("archNews").innerHTML = news.map(newsRowHTML).join("") || `<li class="empty">이 날 수집된 뉴스가 없습니다.</li>`;
+  }
+
+  function renderArchCards() {
+    const A = state.arch;
+    $("archGrid").innerHTML = A.cards.slice(0, A.shown).map(cardHTML).join("") || `<p class="empty">이 날 저장된 CVE가 없습니다.</p>`;
+    $("archMore").hidden = A.cards.length <= A.shown;
+    $("archLess").hidden = A.shown <= PAGE;
+  }
+
+  async function showHistory(raw) {
+    const id = raw.trim().toUpperCase();
+    const err = $("histError");
+    if (!/^CVE-\d{4}-\d{4,7}$/.test(id)) { err.textContent = "CVE-2026-12345 형식으로 입력하세요."; err.hidden = false; return; }
+    err.hidden = true;
+    const out = $("histOut");
+    out.innerHTML = `<p class="empty">Loading…</p>`;
+    const shard = await getJSON(`data/archive/history/${id.split("-")[2].slice(-2).padStart(2, "0")}.json`).catch(() => ({}));
+    const dates = shard[id];
+    if (!dates) { out.innerHTML = `<p class="empty--box">${esc(id)}는 아직 수집된 기록이 없습니다.</p>`; return; }
+    const snaps = [];
+    for (const d of dates.slice(-30)) {
+      const r = (await dailyFile("cve", d)).find((x) => x.id === id);
+      if (r) snaps.push([d, r]);
+    }
+    const diff = (a, b) => {
+      if (!a) return "최초 수집";
+      const out = [], sa = a.scores || {}, sb = b.scores || {};
+      const pa = (a.computed || {}).priority, pb = (b.computed || {}).priority;
+      if (pa !== pb) out.push(`우선순위 ${pa} → ${pb}`);
+      if (!sa.kev && sb.kev) out.push("KEV 등재");
+      if (sa.epss !== sb.epss && sb.epss != null) out.push(`EPSS ${fmtEpss(sa.epss)} → ${fmtEpss(sb.epss)}`);
+      if (sa.cvss !== sb.cvss && sb.cvss != null) out.push(`CVSS ${sa.cvss ?? "–"} → ${sb.cvss}`);
+      if ((sa.ssvc || {}).exploitation !== (sb.ssvc || {}).exploitation && sb.ssvc) out.push(`SSVC ${(sa.ssvc || {}).exploitation || "–"} → ${sb.ssvc.exploitation}`);
+      const ns = (b.sources || []).filter((x) => !(a.sources || []).includes(x));
+      if (ns.length) out.push(`출처 추가: ${ns.join(", ")}`);
+      return out.join(" · ") || "세부 정보 갱신";
+    };
+    state.arch.snaps = snaps;
+    out.innerHTML = `<table class="htable"><thead><tr><th>날짜</th><th>우선순위</th><th>CVSS</th><th>EPSS</th><th>KEV</th><th>변화</th></tr></thead><tbody>`
+      + snaps.map(([d, r], i) => `<tr data-snap="${i}"><td class="mono">${d}</td><td><span class="prio prio--${esc((r.computed || {}).priority)}">${esc((r.computed || {}).priority)}</span></td>
+          <td>${(r.scores || {}).cvss ?? "–"}</td><td>${fmtEpss((r.scores || {}).epss)}</td><td>${(r.scores || {}).kev ? "Yes" : "–"}</td>
+          <td>${esc(diff(i ? snaps[i - 1][1] : null, r))}</td></tr>`).join("")
+      + `</tbody></table>`;
   }
 
   /* ── events (공통) ───────────────────────── */
@@ -299,6 +489,36 @@
       a.classList.toggle("is-active", a.dataset.sec === cur));
   }
 
+  if (PAGE_ID === "archive") {
+    const A = state.arch;
+    $("rangeChips").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-range]"); if (!b) return;
+      A.range = +b.dataset.range;
+      document.querySelectorAll("#rangeChips .chip").forEach((x) => x.classList.toggle("is-on", x === b));
+      renderTrends();
+    });
+    $("scopeChips").addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.table) A.table = !A.table;
+      else {
+        A.scope = b.dataset.scope;
+        document.querySelectorAll("#scopeChips [data-scope]").forEach((x) => x.classList.toggle("is-on", x === b));
+      }
+      renderTrends();
+    });
+    $("dateList").addEventListener("click", (e) => { const b = e.target.closest("[data-date]"); if (b) selectDate(b.dataset.date); });
+    $("archMore").addEventListener("click", () => { A.shown += PAGE; renderArchCards(); });
+    $("archLess").addEventListener("click", () => { A.shown = Math.max(PAGE, A.shown - PAGE); renderArchCards(); $("archPager").scrollIntoView({ block: "end" }); });
+    $("histForm").addEventListener("submit", (e) => { e.preventDefault(); showHistory($("histInput").value); });
+    $("histInput").addEventListener("input", () => { $("histError").hidden = true; });
+    $("histOut").addEventListener("click", (e) => {
+      const tr = e.target.closest("[data-snap]"); if (!tr) return;
+      const [d, r] = A.snaps[+tr.dataset.snap];
+      renderDetail(r, `${r.id} · ${d}`);
+    });
+    let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(renderTrends, 150); });
+  }
+
   if (PAGE_ID === "dashboard") {
     $("cveSearch").addEventListener("input", (e) => { state.q = e.target.value.trim(); state.shown = PAGE; renderCves(); });
     $("cveMore").addEventListener("click", () => { state.shown += PAGE; renderCves(); });
@@ -337,6 +557,18 @@
       const target = location.hash && document.getElementById(location.hash.slice(1));
       if (target) target.scrollIntoView({ behavior: "instant" });
       updateActive();
+    } else if (PAGE_ID === "archive") {
+      const [man, st] = await Promise.all([
+        getJSON("data/archive/manifest.json").catch(() => ({ dates: [] })),
+        getJSON("data/archive/stats.json").catch(() => ({ days: {} })),
+      ]);
+      state.arch.dates = man.dates || [];
+      state.arch.stats = st.days || {};
+      $("archDays").textContent = `${state.arch.dates.length}d`;
+      renderTrends(); renderDateList();
+      if (state.arch.dates.length) selectDate(state.arch.dates[state.arch.dates.length - 1].date);
+      const q = new URLSearchParams(location.search).get("cve");
+      if (q) { $("histInput").value = q; showHistory(q); }
     } else if (PAGE_ID === "projects") {
       state.projects = await getJSON("content/projects.json").catch(() => []);
       renderProjects();

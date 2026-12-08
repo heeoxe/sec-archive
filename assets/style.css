@@ -183,6 +183,36 @@ button.menu__item { text-align: left; }
 .d-stack { display: flex; flex-wrap: wrap; gap: 4px; }
 .d-stack span { background: var(--card); border-radius: 3px; padding: 3px 8px; font-size: 13px; }
 
+/* ── archive ───────────────────────── */
+.sub { font-size: 14px; font-weight: 400; color: #555; margin: 32px 0 12px; }
+.sub span { color: var(--muted); }
+.atiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); margin: 8px 0 var(--gap); }
+.atile { background: var(--card); border-radius: var(--r); padding: 14px 16px; }
+.atile small { display: block; font-size: 13px; color: #555; }
+.atile b { font-weight: 400; font-size: 36px; letter-spacing: -0.04em; line-height: 1.2; }
+.atile--accent { background: var(--accent); }
+.chart { position: relative; background: var(--dark); color: #fff; border-radius: var(--r); padding: 16px 16px 8px; }
+.chart__legend { display: flex; gap: 16px; font-size: 13px; color: #bbb; margin-bottom: 8px; }
+.chart__legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.chart__plot svg { display: block; width: 100%; }
+.chart__plot text { fill: #9a9a9a; font-size: 11px; font-family: var(--mono); }
+.chart__tip { position: absolute; pointer-events: none; background: #fff; color: #000; border-radius: 4px; padding: 8px 10px; font-size: 12px; line-height: 1.6; white-space: nowrap; }
+.chart__tip b { font-weight: 500; }
+.chart-empty { color: #9a9a9a; padding: 48px 0; text-align: center; }
+.chart-table table, .htable { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: var(--gap); }
+.chart-table th, .chart-table td, .htable th, .htable td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+.chart-table th, .htable th { font-weight: 400; color: #555; }
+.htable tr[data-snap] { cursor: pointer; }
+.htable tr[data-snap]:hover td { background: var(--card); }
+.alists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.months { display: flex; flex-direction: column; gap: 10px; }
+.month { display: grid; grid-template-columns: 80px minmax(0, 1fr); align-items: baseline; }
+.month > span { font-family: var(--mono); font-size: 13px; color: #555; }
+.month .chips button small { color: var(--muted); margin-left: 4px; }
+.month .chip.is-on small { color: #bbb; }
+.field-error { font-size: 13px; color: #c0392b; align-self: center; }
+.empty--box { background: var(--card); border-radius: var(--r); padding: 24px; color: #555; }
+
 /* ── contact modal ───────────────────────── */
 .modal {
   position: fixed; z-index: 50; left: 50%; top: 50%; transform: translate(-50%, -50%);
@@ -240,6 +270,9 @@ button.menu__item { text-align: left; }
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "p1 prio" "board board" "today status" "vendor status" "epss epss" "news news"; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pgrid { grid-template-columns: minmax(0, 1fr); }
+  .atiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .alists { grid-template-columns: minmax(0, 1fr); }
+  .month { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .pcard { aspect-ratio: auto; min-height: 280px; } /* 좁은 화면에서 min-height가 비율을 통해 너비를 밀어내는 것 방지 */
   .row { grid-template-columns: 90px 1fr; }
   .row__src { display: none; }
