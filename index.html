@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sec-archive</title>
+<meta name="description" content="Daily CVE & security news archive">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <button class="pill" id="menuBtn" aria-expanded="false">Menu</button>
+  <a class="logo" href="#">sec<span>—</span>archive</a>
+  <span class="pill pill--static" id="lastRun">—</span>
+</header>
+
+<nav class="menu" id="menu" hidden>
+  <a href="#" class="menu__item is-active">Dashboard</a>
+  <a href="#cve" class="menu__item">CVE</a>
+  <a href="#news" class="menu__item">News</a>
+  <span class="menu__item is-disabled">Archive <em>soon</em></span>
+  <span class="menu__item is-disabled">Projects <em>soon</em></span>
+</nav>
+
+<main>
+  <section class="bento-wrap">
+    <div class="bento" id="bento">
+      <div class="tile tile--loading">Loading…</div>
+    </div>
+  </section>
+
+  <section class="sec" id="cve">
+    <div class="sec__head">
+      <h2>CVE · 30d</h2>
+      <span class="sec__count" id="cveCount">0</span>
+    </div>
+    <div class="filters">
+      <div class="chips" id="prioFilter">
+        <button class="chip is-on" data-p="all">All</button>
+        <button class="chip" data-p="P1">P1</button>
+        <button class="chip" data-p="P2">P2</button>
+        <button class="chip" data-p="P3">P3</button>
+        <button class="chip" data-p="P4">P4</button>
+        <button class="chip" data-p="kev">KEV</button>
+      </div>
+      <input class="search" id="cveSearch" type="search" placeholder="CVE ID · vendor · product">
+    </div>
+    <div class="grid" id="cveGrid"></div>
+    <button class="more" id="cveMore" hidden>More</button>
+  </section>
+
+  <section class="sec" id="news">
+    <div class="sec__head">
+      <h2>News · 30d</h2>
+      <span class="sec__count" id="newsCount">0</span>
+    </div>
+    <ol class="rows" id="newsList"></ol>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer" hidden>
+  <div class="drawer__bar">
+    <span class="mono" id="drawerId"></span>
+    <button class="pill" id="drawerClose">Close</button>
+  </div>
+  <div class="drawer__body" id="drawerBody"></div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<footer class="foot">
+  <span>Data: NVD · CISA KEV · CISA Vulnrichment · GitHub Advisory · FIRST EPSS</span>
+  <a href="#">Back to top ↑</a>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

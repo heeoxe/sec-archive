@@ -1,0 +1,230 @@
+/* sec-archive dashboard — data/ 의 JSON만 읽는 정적 페이지.
+   외부 피드 문자열은 전부 esc()로 이스케이프, 링크는 http(s)만 허용. */
+(() => {
+  "use strict";
+
+  const PAGE = 24;
+  const PRIO = ["P1", "P2", "P3", "P4"];
+  const state = { cves: [], news: [], meta: {}, filter: "all", q: "", shown: PAGE, detail: {} };
+  const $ = (id) => document.getElementById(id);
+
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeUrl = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null; } catch { return null; } };
+  const kst = (iso, opt) => iso ? new Date(iso).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", ...opt }) : "";
+  const mmdd = (d) => (d || "").slice(5).replace("-", ".");
+  const fmtEpss = (v) => (v == null ? "–" : (v * 100).toFixed(v >= 0.1 ? 0 : 1) + "%");
+  const dailyPath = (kind, date) => { const [y, m] = date.split("-"); return `data/${kind}/${y}/${m}/${date}.json`; };
+
+  async function getJSON(path) {
+    const r = await fetch(path, { cache: "no-cache" });
+    if (!r.ok) throw new Error(`${path} ${r.status}`);
+    return r.json();
+  }
+
+  /* ── header ───────────────────────── */
+  function renderHeader() {
+    const t = state.meta.last_run;
+    $("lastRun").textContent = t ? `${kst(t, { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false })} 수집` : "수집 전";
+  }
+
+  /* ── bento ───────────────────────── */
+  function renderBento() {
+    const c = state.cves, n = state.news;
+    const today = c.reduce((m, r) => (r.first_seen > m ? r.first_seen : m), "");
+    const cnt = Object.fromEntries(PRIO.map((p) => [p, c.filter((r) => r.priority === p).length]));
+    const newToday = c.filter((r) => r.first_seen === today).length;
+
+    const board = c.filter((r) => r.priority === "P1")
+      .sort((a, b) => b.last_updated.localeCompare(a.last_updated)).slice(0, 8);
+
+    const vendors = Object.entries(c.reduce((m, r) => { if (r.vendor) m[r.vendor] = (m[r.vendor] || 0) + 1; return m; }, {}))
+      .sort((a, b) => b[1] - a[1]).slice(0, 6);
+
+    const epss = c.filter((r) => r.epss != null).sort((a, b) => b.epss - a.epss).slice(0, 3);
+
+    const src = Object.entries(state.meta.sources || {})
+      .filter(([k]) => ["nvd", "vulnrichment", "kev", "ghsa", "epss"].includes(k));
+    const newsCve = n.filter((x) => (x.related_cve || []).length).length;
+
+    $("bento").innerHTML = `
+      <div class="tile tile--accent t-p1">
+        <span class="tile__label">P1 · 실제 악용 확인</span>
+        <span class="tile__big">${cnt.P1}</span>
+      </div>
+      <div class="tile t-prio">
+        <span class="tile__label">Priority · 30d</span>
+        <ul class="list">
+          ${PRIO.map((p, i) => `<li><button data-prio="${p}"><span class="num ${i === 0 ? "num--fill" : ""}">${i + 1}</span>${p}</button><span>${cnt[p]}</span></li>`).join("")}
+        </ul>
+        <span class="tile__label" style="margin-top:auto">KEV ${c.filter((r) => r.kev).length}</span>
+      </div>
+      <div class="tile tile--dark t-board">
+        <span class="tile__label">P1 Board</span>
+        <ul class="board">
+          ${board.length ? board.map((r) => `
+            <li><span>${esc(mmdd(r.last_updated))}</span><span>→</span>
+            <button class="${r.kev ? "hl" : ""}" data-cve="${esc(r.id)}">${esc(r.id)}</button></li>`).join("")
+            : `<li class="board__empty">P1 없음</li>`}
+        </ul>
+      </div>
+      <div class="tile t-today">
+        <span class="tile__label">Today · ${esc(mmdd(today)) || "–"}</span>
+        <span class="tile__mid">+${newToday}</span>
+      </div>
+      <div class="tile t-status">
+        <span class="tile__label">Sources</span>
+        <ul class="list list--sm">
+          ${src.length ? src.map(([k, v]) => `<li><span><i class="dot ${v.ok ? "" : "dot--off"}"></i>${esc(k)}</span><span>${v.ok ? v.count : "fail"}</span></li>`).join("")
+            : `<li><span>meta.json 없음</span></li>`}
+        </ul>
+      </div>
+      <div class="tile tile--gray t-vendor">
+        <span class="tile__label">Top vendors · 30d</span>
+        <ul class="list list--sm">
+          ${vendors.map(([v, k]) => `<li><span>${esc(v)}</span><span>${k}</span></li>`).join("") || "<li><span>–</span></li>"}
+        </ul>
+      </div>
+      <div class="tile t-epss">
+        <span class="tile__label">Top EPSS · 30일 내 악용 확률</span>
+        <div style="margin-top:auto">
+          ${epss.map((r) => `<div class="epss-row"><button class="mono" data-cve="${esc(r.id)}">${esc(r.id)}</button><b>${fmtEpss(r.epss)}</b></div>`).join("") || "–"}
+        </div>
+      </div>
+      <div class="tile t-news">
+        <span class="tile__label">News · CVE 연결</span>
+        <span class="tile__mid">${newsCve}<span style="color:var(--muted);font-size:24px"> / ${n.length}</span></span>
+      </div>`;
+  }
+
+  /* ── CVE grid ───────────────────────── */
+  function filtered() {
+    const q = state.q.toLowerCase();
+    return state.cves.filter((r) => {
+      if (state.filter === "kev" ? !r.kev : state.filter !== "all" && r.priority !== state.filter) return false;
+      if (!q) return true;
+      return [r.id, r.vendor, r.product, r.title].some((v) => (v || "").toLowerCase().includes(q));
+    });
+  }
+
+  function renderCves() {
+    const rows = filtered();
+    $("cveCount").textContent = rows.length;
+    $("cveGrid").innerHTML = rows.slice(0, state.shown).map((r) => `
+      <button class="card" data-cve="${esc(r.id)}">
+        <div class="card__top">
+          <span class="tag">${esc(r.vendor || "Unknown")}</span>
+          <span class="prio prio--${esc(r.priority)}">${esc(r.priority)}</span>
+        </div>
+        <div class="card__mid">
+          <div class="card__id">${esc(r.id)}</div>
+          ${r.title ? `<div class="card__title">${esc(r.title)}</div>` : ""}
+          ${r.kev ? `<span class="card__kev">KEV</span>` : ""}
+        </div>
+        <div class="card__bar">
+          <span>CVSS ${r.cvss ?? "–"} · EPSS ${fmtEpss(r.epss)}</span>
+          <span>${esc(mmdd(r.first_seen))}</span>
+        </div>
+      </button>`).join("") || `<p class="empty">조건에 맞는 CVE가 없습니다.</p>`;
+    $("cveMore").hidden = rows.length <= state.shown;
+  }
+
+  /* ── news ───────────────────────── */
+  function renderNews() {
+    $("newsCount").textContent = state.news.length;
+    $("newsList").innerHTML = state.news.slice(0, 50).map((x) => {
+      const url = safeUrl(x.url);
+      const title = esc(x.title_ko || x.title);
+      return `<li class="row">
+        <span class="row__date">${esc(kst(x.published || x.collected, { month: "2-digit", day: "2-digit" }))}</span>
+        <span class="row__src">${esc(x.source)}</span>
+        <span>${url ? `<a class="row__title" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${title}</a>` : `<span class="row__title">${title}</span>`}
+          ${x.title_ko ? `<span class="row__sum">${esc(x.title)}</span>` : ""}</span>
+        <span class="row__cves">${(x.related_cve || []).map((c) => `<button data-cve="${esc(c)}">${esc(c)}</button>`).join("")}</span>
+      </li>`;
+    }).join("") || `<li class="empty">수집된 뉴스가 없습니다.</li>`;
+  }
+
+  /* ── detail drawer ───────────────────────── */
+  async function loadDetail(id) {
+    const row = state.cves.find((r) => r.id === id);
+    if (!row) return null;
+    const path = dailyPath("cve", row.last_updated);
+    if (!state.detail[path]) {
+      try { state.detail[path] = Object.fromEntries((await getJSON(path)).map((r) => [r.id, r])); }
+      catch { state.detail[path] = {}; }
+    }
+    return state.detail[path][id] || { ...row, scores: { cvss: row.cvss, epss: row.epss, kev: row.kev }, computed: { priority: row.priority } };
+  }
+
+  async function openDetail(id) {
+    $("drawerId").textContent = id;
+    $("drawerBody").innerHTML = `<p class="empty">Loading…</p>`;
+    $("drawer").hidden = $("scrim").hidden = false;
+    const r = await loadDetail(id);
+    if (!r) { $("drawerBody").innerHTML = `<p class="empty">30일 목록에 없는 CVE입니다.</p>`; return; }
+    const s = r.scores || {}, ssvc = s.ssvc || {}, c = r.computed || {};
+    const cell = (k, v, hl) => `<div class="d-cell ${hl ? "d-cell--hl" : ""}"><small>${k}</small><b>${esc(v ?? "–")}</b></div>`;
+    $("drawerBody").innerHTML = `
+      <h3 class="d-title">${esc(r.title || r.id)}</h3>
+      <p class="d-sub">${esc([r.vendor, r.product].filter(Boolean).join(" · "))}</p>
+      <div class="d-block"><div class="d-grid">
+        ${cell("Priority", c.priority, c.priority === "P1")}
+        ${cell("CVSS", s.cvss)}
+        ${cell("EPSS", fmtEpss(s.epss))}
+        ${cell("KEV", s.kev ? "Yes" : "No", s.kev)}
+        ${cell("KEV due", s.kev_due_date)}
+        ${cell("Ransomware", s.kev_ransomware ? "Known" : "–")}
+        ${cell("Exploitation", ssvc.exploitation, ssvc.exploitation === "active")}
+        ${cell("Automatable", ssvc.automatable)}
+        ${cell("Impact", ssvc.technical_impact)}
+      </div></div>
+      ${c.priority_reason ? `<div class="d-block"><h4>우선순위 근거</h4><p>${esc(c.priority_reason)}</p></div>` : ""}
+      ${r.ai?.summary_ko ? `<div class="d-block"><h4>AI 요약 · ${esc(r.ai.model || "")}</h4><div class="d-ai">${esc(r.ai.summary_ko)}</div></div>` : ""}
+      ${r.description ? `<div class="d-block"><h4>Description</h4><p>${esc(r.description)}</p></div>` : ""}
+      <div class="d-block"><h4>Meta</h4><p class="mono" style="font-size:13px">
+        published ${esc(r.published || "–")} · first_seen ${esc(r.first_seen)} · updated ${esc(r.last_updated)}<br>
+        ${esc((r.cwe || []).join(", "))} ${r.sources ? "· src " + esc(r.sources.join(", ")) : ""}</p></div>
+      ${(r.refs || []).length ? `<div class="d-block d-refs"><h4>References</h4>${r.refs.map(safeUrl).filter(Boolean)
+        .map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a>`).join("")}</div>` : ""}`;
+  }
+  const closeDetail = () => { $("drawer").hidden = $("scrim").hidden = true; };
+
+  /* ── events ───────────────────────── */
+  function setFilter(p) {
+    state.filter = p; state.shown = PAGE;
+    document.querySelectorAll("#prioFilter .chip").forEach((b) => b.classList.toggle("is-on", b.dataset.p === p));
+    renderCves();
+  }
+
+  document.addEventListener("click", (e) => {
+    const cve = e.target.closest("[data-cve]");
+    if (cve) { openDetail(cve.dataset.cve); return; }
+    const pr = e.target.closest("[data-prio]");
+    if (pr) { setFilter(pr.dataset.prio); $("cve").scrollIntoView(); return; }
+    const chip = e.target.closest("#prioFilter .chip");
+    if (chip) { setFilter(chip.dataset.p); return; }
+    if (!e.target.closest("#menu, #menuBtn")) { $("menu").hidden = true; $("menuBtn").setAttribute("aria-expanded", "false"); }
+  });
+  $("menuBtn").addEventListener("click", () => {
+    const open = $("menu").hidden;
+    $("menu").hidden = !open; $("menuBtn").setAttribute("aria-expanded", String(open));
+  });
+  $("menu").addEventListener("click", (e) => { if (e.target.closest("a")) $("menu").hidden = true; });
+  $("cveSearch").addEventListener("input", (e) => { state.q = e.target.value.trim(); state.shown = PAGE; renderCves(); });
+  $("cveMore").addEventListener("click", () => { state.shown += PAGE; renderCves(); });
+  $("drawerClose").addEventListener("click", closeDetail);
+  $("scrim").addEventListener("click", closeDetail);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
+
+  /* ── boot ───────────────────────── */
+  (async () => {
+    const [meta, cves, news] = await Promise.allSettled([
+      getJSON("data/meta.json"), getJSON("data/cve/index.json"), getJSON("data/news/index.json"),
+    ]);
+    state.meta = meta.value || {};
+    state.cves = cves.value || [];
+    state.news = news.value || [];
+    renderHeader(); renderBento(); renderCves(); renderNews();
+  })();
+})();
