@@ -54,7 +54,8 @@ def main():
                 snippet = re.sub(r"\s+", " ", snippet).strip()[:600]
                 new.append({
                     "id": nid, "url": url, "source": feed["name"], "title": title,
-                    "title_ko": None, "published": _published(e), "collected": today,
+                    "title_ko": title if feed.get("lang") == "ko" else None,  # 국내 기사는 번역 불필요
+                    "published": _published(e), "collected": today,
                     "related_cve": sorted({c.upper() for c in CVE_RE.findall(f"{title} {snippet}")}),
                     "_snippet": snippet,
                 })
@@ -68,7 +69,10 @@ def main():
         done = 0
         for n in new[:MAX_AI]:
             try:
-                n.update(ai.summarize_news(n["title"], n["_snippet"]))
+                res = ai.summarize_news(n["title"], n["_snippet"])
+                if n["title_ko"]:  # 국내 기사는 원제목 유지, 요약·태그만 사용
+                    res.pop("title_ko", None)
+                n.update(res)
                 done += 1
             except Exception as ex:
                 print(f"[ai] {n['url']} 실패: {ex}")

@@ -1,5 +1,7 @@
 [
   { "name": "BleepingComputer", "url": "https://www.bleepingcomputer.com/feed/", "max": 30 },
   { "name": "The Hacker News", "url": "https://feeds.feedburner.com/TheHackersNews", "max": 30 },
-  { "name": "SecurityWeek", "url": "https://www.securityweek.com/feed/", "max": 30 }
+  { "name": "SecurityWeek", "url": "https://www.securityweek.com/feed/", "max": 30 },
+  { "name": "보안뉴스 사건·사고", "url": "https://www.boannews.com/rss/S1N2.xml", "max": 20, "lang": "ko" },
+  { "name": "보안뉴스 IT·과학", "url": "https://www.boannews.com/rss/S1N6.xml", "max": 20, "lang": "ko" }
 ]
