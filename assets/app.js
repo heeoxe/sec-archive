@@ -7,7 +7,7 @@
   const NEWS_PAGE = 20;
   const PRIO = ["P1", "P2", "P3", "P4"];
   const state = {
-    cves: [], news: [], meta: {}, detail: {},
+    cves: [], news: [], projects: [], meta: {}, detail: {},
     filter: "all", q: "", shown: PAGE,
     newsQ: "", newsShown: NEWS_PAGE,
   };
@@ -161,6 +161,50 @@
     }).join("") || `<li class="empty">${state.newsQ ? "검색 결과가 없습니다." : "수집된 뉴스가 없습니다."}</li>`;
   }
 
+  /* ── projects ───────────────────────── */
+  function renderProjects() {
+    const ps = state.projects;
+    $("projCount").textContent = ps.length;
+    $("projGrid").innerHTML = ps.map((p) => `
+      <button class="pcard ${p.status === "Planned" ? "pcard--planned" : ""}" data-project="${esc(p.id)}">
+        <div class="card__top">
+          <span class="tag">${esc(p.category)}</span>
+          <span class="status status--${esc(p.status)}">${esc(p.status)}</span>
+        </div>
+        <div class="pcard__mid">
+          <div class="pcard__title">${esc(p.title)}</div>
+          <div class="pcard__sub">${esc(p.subtitle)}</div>
+        </div>
+        <div class="card__bar">
+          <span>${esc((p.stack || []).join(" · "))}</span>
+          <span>${esc(p.period || "")}</span>
+        </div>
+      </button>`).join("") || `<p class="empty">등록된 프로젝트가 없습니다.</p>`;
+  }
+
+  function openProject(id) {
+    const p = state.projects.find((x) => x.id === id);
+    if (!p) return;
+    const block = (h, body) => (body ? `<div class="d-block"><h4>${h}</h4>${body}</div>` : "");
+    const list = (arr) => ((arr || []).length ? `<ul class="d-list">${arr.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "");
+    const para = (t) => (t ? `<p>${esc(t)}</p>` : "");
+    $("drawerId").textContent = p.category || "";
+    $("drawerBody").innerHTML = `
+      <h3 class="d-title">${esc(p.title)}</h3>
+      <p class="d-sub">${esc(p.subtitle)}</p>
+      ${block("Status", `<p>${esc(p.status)}${p.period ? " · " + esc(p.period) : ""}</p>`)}
+      ${block("개요", para(p.summary))}
+      ${block("문제", para(p.problem))}
+      ${block("역할", para(p.role))}
+      ${block("접근", list(p.approach))}
+      ${block("결과", list(p.results))}
+      ${block("배운 점", para(p.lessons))}
+      ${block("Stack", (p.stack || []).length ? `<div class="d-stack">${p.stack.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : "")}
+      ${block("Links", (p.links || []).map((l) => [l, safeUrl(l.url)]).filter(([, u]) => u)
+        .map(([l, u]) => `<div class="d-refs"><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a></div>`).join(""))}`;
+    $("drawer").hidden = $("scrim").hidden = false;
+  }
+
   /* ── detail drawer ───────────────────────── */
   async function loadDetail(id) {
     const row = state.cves.find((r) => r.id === id);
@@ -214,6 +258,8 @@
   }
 
   document.addEventListener("click", (e) => {
+    const proj = e.target.closest("[data-project]");
+    if (proj) { openProject(proj.dataset.project); return; }
     const cve = e.target.closest("[data-cve]");
     if (cve) { openDetail(cve.dataset.cve); return; }
     const pr = e.target.closest("[data-prio]");
@@ -242,7 +288,7 @@
     $("newsPager").scrollIntoView({ block: "end" });
   });
   // 메뉴 활성 표시: 헤더 바로 아래를 지나고 있는 섹션을 따라감
-  const SECTIONS = ["dashboard", "cve", "news"];
+  const SECTIONS = ["dashboard", "cve", "news", "projects"];
   function updateActive() {
     let cur = SECTIONS[0];
     for (const id of SECTIONS) if ($(id).getBoundingClientRect().top <= 80) cur = id;
@@ -263,12 +309,14 @@
 
   /* ── boot ───────────────────────── */
   (async () => {
-    const [meta, cves, news] = await Promise.allSettled([
+    const [meta, cves, news, projects] = await Promise.allSettled([
       getJSON("data/meta.json"), getJSON("data/cve/index.json"), getJSON("data/news/index.json"),
+      getJSON("content/projects.json"),
     ]);
     state.meta = meta.value || {};
     state.cves = cves.value || [];
     state.news = news.value || [];
-    renderHeader(); renderBento(); renderCves(); renderNews(); updateActive();
+    state.projects = projects.value || [];
+    renderHeader(); renderBento(); renderCves(); renderNews(); renderProjects(); updateActive();
   })();
 })();

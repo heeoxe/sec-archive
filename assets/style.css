@@ -158,6 +158,26 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .row__cves { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
 .row__cves button { font-family: var(--mono); font-size: 12px; background: var(--card); padding: 3px 8px; border-radius: 3px; }
 
+/* ── projects ───────────────────────── */
+.pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.pcard {
+  aspect-ratio: 16 / 10; min-height: 300px; min-width: 0;
+  background: var(--card); border-radius: var(--r); padding: var(--pad);
+  display: flex; flex-direction: column; text-align: left; transition: background .15s;
+}
+.pcard:hover { background: #e9e9ec; }
+.pcard__mid { margin: auto 0; padding: 0 24px; text-align: center; }
+.pcard__title { font-size: clamp(32px, 3.4vw, 52px); letter-spacing: -0.04em; line-height: 1.05; }
+.pcard__sub { margin-top: 10px; font-size: 15px; color: #555; }
+.pcard--planned .pcard__title { color: var(--muted); }
+.status { border-radius: 3px; padding: 5px 10px; font-size: 13px; line-height: 1.1; background: var(--bg); }
+.status--Live { background: var(--fg); color: var(--bg); }
+.d-list { list-style: none; }
+.d-list li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.d-list li:last-child { border-bottom: 0; }
+.d-stack { display: flex; flex-wrap: wrap; gap: 4px; }
+.d-stack span { background: var(--card); border-radius: 3px; padding: 3px 8px; font-size: 13px; }
+
 /* ── drawer ───────────────────────── */
 .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.25); z-index: 40; }
 .drawer {
@@ -198,6 +218,8 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   .bento-wrap { padding: 16px; }
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "p1 prio" "board board" "today status" "vendor status" "epss epss" "news news"; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pgrid { grid-template-columns: minmax(0, 1fr); }
+  .pcard { aspect-ratio: auto; min-height: 280px; } /* 좁은 화면에서 min-height가 비율을 통해 너비를 밀어내는 것 방지 */
   .row { grid-template-columns: 90px 1fr; }
   .row__src { display: none; }
   .row__cves { grid-column: 2; justify-content: flex-start; }
