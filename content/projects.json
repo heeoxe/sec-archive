@@ -7,21 +7,21 @@
     "status": "Live",
     "period": "2026.12 –",
     "stack": ["Python", "GitHub Actions", "GitHub Pages", "Claude API"],
-    "problem": "CVE는 하루 수백 건씩 공개되지만 출처(NVD, CISA KEV, Vulnrichment, GitHub Advisory, EPSS)가 흩어져 있고, CVSS 점수만으로는 무엇부터 대응해야 하는지 판단하기 어렵다.",
-    "role": "기획, 데이터 모델 설계, 수집기·UI 구현까지 1인 개발",
+    "problem": "CVE는 하루 수백 건씩 공개되지만 출처(NVD, CISA KEV, Vulnrichment, GitHub Advisory, EPSS)가 흩어져 있고, CVSS 점수만으로는 무엇부터 대응해야 하는지 판단하기 어려움",
+    "role": "기획, 데이터 모델 설계, 수집기 및 UI 구현",
     "approach": [
-      "CVE ID 하나당 레코드 하나로 5개 출처를 병합 — 텍스트는 출처 우선순위로 채우고 점수는 최신값으로 갱신",
+      "CVE ID 하나당 레코드 하나로 5개 출처 병합 — 텍스트는 출처 우선순위로 채우고 점수는 최신값으로 갱신",
       "일별 스냅샷 + seen 인덱스로 이력 보존, 변경 없는 재수집은 저장하지 않음 (KEV 등재 시점 같은 변화 추적 가능)",
       "CVSS보다 '실제 악용 신호'를 먼저 보는 P1~P4 우선순위 로직 (KEV·SSVC → EPSS·PoC → CVSS)",
       "출처별 실패 격리 — 한 피드가 실패해도 나머지는 수집, 상태는 meta.json으로 화면에 공개",
       "정적 사이트 보안 — 외부 문자열 전부 이스케이프, http(s) 링크만 허용, API 키는 Actions Secret에만 보관"
     ],
     "results": [
-      "첫 수집에서 CVE 2,003건 정규화 → 우선 검토 대상 P1·P2 148건(약 7%)으로 압축",
-      "국내외 보안 뉴스 5개 피드 수집, 본문 없이 제목·링크·CVE 연결만 저장",
+      "수집을 통해 CVE 정규화 → 우선 검토 대상 P1·P2 전체 10% 이하 수준으로 압축",
+      "국내외 보안 뉴스 5개 피드 수집, 제목·링크·CVE 연결 저장",
       "매일 07:00 KST 자동 수집, 서버 없이 GitHub만으로 운영"
     ],
-    "lessons": "점수(CVSS)와 위험(악용 가능성)은 다르다. 다음 단계는 P1 CVE에 탐지 룰과 대응 노트를 연결해 '수집 → 판단 → 탐지 → 대응'을 하나의 흐름으로 만드는 것.",
+    "lessons": "점수(CVSS)와 위험(악용 가능성)은 상이함 > P1 CVE에 탐지 룰과 대응 노트를 연결해 '수집 → 판단 → 탐지 → 대응'을 하나의 흐름으로 구성.",
     "links": [
       { "label": "Repository", "url": "https://github.com/heeoxe/sec-archive" }
     ]
@@ -34,7 +34,7 @@
     "status": "Building",
     "period": "2026.12 –",
     "stack": ["KEV", "SSVC", "ATT&CK"],
-    "summary": "sec-archive에서 P1로 분류된 CVE를 골라 공격 흐름, 영향 범위, 로그 관점의 탐지 포인트, 패치 전 임시 완화책을 정리한다.",
+    "summary": "sec-archive에서 P1로 분류된 CVE를 공격 흐름, 영향 범위, 로그 관점의 탐지 포인트, 패치 전 임시 완화책 정리",
     "links": [
       { "label": "Notes", "url": "https://heeoxe.github.io/sec-archive/notes.html" }
     ]
@@ -47,7 +47,7 @@
     "status": "Building",
     "period": "2026.12 –",
     "stack": ["Sigma", "pySigma", "GitHub Actions"],
-    "summary": "CVE 노트에서 나온 탐지 아이디어와 내부 정보 탈취 시나리오를 범용 Sigma 룰로 작성하고, 룰마다 탐지·오탐 가짜 로그를 붙여 GitHub Actions로 자동 검증한다. 첫 묶음: CVE-2026-145693 이후 메일 유출 행위(외부 전달 규칙, 사서함 전달, 메일 숨김) 3개.",
+    "summary": "CVE 노트에서 나온 탐지 아이디어와 내부 정보 탈취 시나리오를 범용 Sigma 룰로 작성하고, 룰마다 탐지·오탐 가짜 로그를 붙여 GitHub Actions로 자동 검증. 첫 묶음: CVE-2026-145693 이후 메일 유출 행위(외부 전달 규칙, 사서함 전달, 메일 숨김) 3개.",
     "links": [
       { "label": "Repository", "url": "https://github.com/heeoxe/detection-rules" }
     ]
