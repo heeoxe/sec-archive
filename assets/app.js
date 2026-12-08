@@ -127,6 +127,7 @@
         </div>
       </button>`).join("") || `<p class="empty">조건에 맞는 CVE가 없습니다.</p>`;
     $("cveMore").hidden = rows.length <= state.shown;
+    $("cveLess").hidden = state.shown <= PAGE;
   }
 
   /* ── news ───────────────────────── */
@@ -213,6 +214,11 @@
   $("menu").addEventListener("click", (e) => { if (e.target.closest("a")) $("menu").hidden = true; });
   $("cveSearch").addEventListener("input", (e) => { state.q = e.target.value.trim(); state.shown = PAGE; renderCves(); });
   $("cveMore").addEventListener("click", () => { state.shown += PAGE; renderCves(); });
+  $("cveLess").addEventListener("click", () => {
+    state.shown = Math.max(PAGE, state.shown - PAGE);
+    renderCves();
+    $("cvePager").scrollIntoView({ block: "end" }); // 접힌 만큼 위로 따라가 버튼 위치 유지
+  });
   $("drawerClose").addEventListener("click", closeDetail);
   $("scrim").addEventListener("click", closeDetail);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });

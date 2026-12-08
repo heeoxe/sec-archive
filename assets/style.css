@@ -141,7 +141,9 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .card__bar span:last-child { color: var(--muted); white-space: nowrap; }
 .card__bar span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .empty { grid-column: 1 / -1; color: var(--muted); padding: 40px 0; }
-.more { display: block; margin: 24px auto 0; background: var(--card); border-radius: 4px; padding: 8px 32px; }
+.pager { display: flex; justify-content: center; gap: 6px; margin-top: 24px; }
+.more { background: var(--card); border-radius: 4px; padding: 8px 32px; }
+.more:hover { background: #e6e6e9; }
 
 /* ── news rows ───────────────────────── */
 .rows { list-style: none; }
