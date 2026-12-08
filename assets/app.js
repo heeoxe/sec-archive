@@ -241,6 +241,22 @@
     renderNews();
     $("newsPager").scrollIntoView({ block: "end" });
   });
+  // 메뉴 활성 표시: 헤더 바로 아래를 지나고 있는 섹션을 따라감
+  const SECTIONS = ["dashboard", "cve", "news"];
+  function updateActive() {
+    let cur = SECTIONS[0];
+    for (const id of SECTIONS) if ($(id).getBoundingClientRect().top <= 80) cur = id;
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = SECTIONS[SECTIONS.length - 1];
+    document.querySelectorAll('.menu__item[href^="#"]').forEach((a) =>
+      a.classList.toggle("is-active", a.getAttribute("href") === `#${cur}`));
+  }
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { updateActive(); ticking = false; });
+  }, { passive: true });
+
   $("drawerClose").addEventListener("click", closeDetail);
   $("scrim").addEventListener("click", closeDetail);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
@@ -253,6 +269,6 @@
     state.meta = meta.value || {};
     state.cves = cves.value || [];
     state.news = news.value || [];
-    renderHeader(); renderBento(); renderCves(); renderNews();
+    renderHeader(); renderBento(); renderCves(); renderNews(); updateActive();
   })();
 })();
