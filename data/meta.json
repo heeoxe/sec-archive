@@ -1,66 +1,72 @@
 {
   "schema_version": 1,
-  "last_run": "2026-12-08T02:06:43Z",
+  "last_run": "2026-12-08T23:42:51Z",
   "sources": {
     "nvd": {
       "ok": true,
-      "count": 925,
-      "at": "2026-12-08T02:06:40Z"
+      "count": 3263,
+      "at": "2026-12-08T23:42:48Z"
     },
     "vulnrichment": {
       "ok": true,
-      "count": 1470,
-      "at": "2026-12-08T02:06:40Z"
+      "count": 2000,
+      "at": "2026-12-08T23:42:48Z"
     },
     "kev": {
       "ok": true,
       "count": 1,
-      "at": "2026-12-08T02:06:40Z"
+      "at": "2026-12-08T23:42:48Z"
     },
     "ghsa": {
       "ok": true,
-      "count": 18,
-      "at": "2026-12-08T02:06:40Z"
+      "count": 37,
+      "at": "2026-12-08T23:42:48Z"
     },
     "epss": {
       "ok": true,
-      "count": 1679,
-      "at": "2026-12-08T02:06:40Z"
+      "count": 2482,
+      "at": "2026-12-08T23:42:48Z"
     },
     "cve_changed": {
       "ok": true,
-      "count": 0,
-      "at": "2026-12-08T02:06:40Z"
+      "count": 4680,
+      "at": "2026-12-08T23:42:48Z"
     },
     "news:BleepingComputer": {
       "ok": true,
-      "count": 1,
-      "at": "2026-12-08T02:06:43Z"
+      "count": 15,
+      "at": "2026-12-08T23:42:51Z"
     },
     "news:The Hacker News": {
       "ok": true,
-      "count": 0,
-      "at": "2026-12-08T02:06:43Z"
+      "count": 9,
+      "at": "2026-12-08T23:42:51Z"
     },
     "news:SecurityWeek": {
       "ok": true,
-      "count": 0,
-      "at": "2026-12-08T02:06:43Z"
+      "count": 10,
+      "at": "2026-12-08T23:42:51Z"
     },
     "news_new": {
       "ok": true,
-      "count": 41,
-      "at": "2026-12-08T02:06:43Z"
+      "count": 44,
+      "at": "2026-12-08T23:42:51Z"
     },
     "news:보안뉴스 사건·사고": {
       "ok": true,
-      "count": 20,
-      "at": "2026-12-08T02:06:43Z"
+      "count": 9,
+      "at": "2026-12-08T23:42:51Z"
     },
     "news:보안뉴스 IT·과학": {
       "ok": true,
-      "count": 20,
-      "at": "2026-12-08T02:06:43Z"
+      "count": 1,
+      "at": "2026-12-08T23:42:51Z"
+    },
+    "archive": {
+      "ok": true,
+      "count": 2,
+      "bundled": 0,
+      "at": "2026-12-08T23:42:51Z"
     }
   }
 }
