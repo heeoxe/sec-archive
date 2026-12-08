@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive · sec-archive</title>
+<meta name="description" content="Daily CVE & security news archive">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="archive">
+<header class="top">
+  <button class="pill" id="menuBtn" aria-expanded="false">Menu</button>
+  <a class="logo" href="./">sec<span>—</span>archive</a>
+  <span class="pill pill--static" id="lastRun">—</span>
+</header>
+
+<nav class="menu" id="menu" hidden>
+  <a href="./#dashboard" class="menu__item" data-sec="dashboard">Dashboard</a>
+  <a href="./#cve" class="menu__item" data-sec="cve">CVE</a>
+  <a href="./#news" class="menu__item" data-sec="news">News</a>
+  <span class="menu__sep"></span>
+  <a href="projects.html" class="menu__item">Projects</a>
+  <a href="archive.html" class="menu__item is-active">Archive</a>
+  <button type="button" class="menu__item" id="contactBtn">Contact</button>
+</nav>
+
+<main>
+  <section class="sec sec--first" id="archive">
+    <div class="sec__head">
+      <h2>Archive</h2>
+      <span class="sec__count sec__count--muted">soon</span>
+    </div>
+    <p class="lead">30일이 지난 수집 데이터를 날짜별로 다시 보고, 쌓인 데이터로 추세를 분석하는 공간입니다. 데이터가 몇 주 쌓이면 공개합니다.</p>
+    <div class="pgrid">
+      <div class="pcard pcard--planned">
+        <div class="card__top"><span class="tag">Browse</span><span class="status">Planned</span></div>
+        <div class="pcard__mid"><div class="pcard__title">날짜별 조회</div><div class="pcard__sub">특정 날짜에 새로 들어오거나 바뀐 CVE · 뉴스</div></div>
+        <div class="card__bar"><span>data/cve · data/news 일별 스냅샷</span><span></span></div>
+      </div>
+      <div class="pcard pcard--planned">
+        <div class="card__top"><span class="tag">Trends</span><span class="status">Planned</span></div>
+        <div class="pcard__mid"><div class="pcard__title">추이 차트</div><div class="pcard__sub">주별 · 월별 P1/KEV 건수, 벤더, CWE 유형 변화</div></div>
+        <div class="card__bar"><span>Weekly · Monthly</span><span></span></div>
+      </div>
+      <div class="pcard pcard--planned">
+        <div class="card__top"><span class="tag">History</span><span class="status">Planned</span></div>
+        <div class="pcard__mid"><div class="pcard__title">CVE 이력 추적</div><div class="pcard__sub">최초 수집 → KEV 등재 → EPSS 변화 타임라인</div></div>
+        <div class="card__bar"><span>first_seen · last_updated</span><span></span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer" hidden>
+  <div class="drawer__bar">
+    <span class="mono" id="drawerId"></span>
+    <button class="pill" id="drawerClose">Close</button>
+  </div>
+  <div class="drawer__body" id="drawerBody"></div>
+</aside>
+
+<div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle" hidden>
+  <div class="drawer__bar">
+    <span id="contactTitle">Contact</span>
+    <button class="pill" id="contactClose">Close</button>
+  </div>
+  <div class="modal__body">
+    <div class="contact__name">조희연 <span>Cho Heeyeon</span></div>
+    <div class="contact__role">Security Manager</div>
+    <ul class="contact__links">
+      <li><span>Email</span><a id="mailLink" href="#">—</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/%ED%9D%AC%EC%97%B0-%EC%A1%B0-b7a726372" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+    </ul>
+  </div>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+
+<footer class="foot">
+  <span>sec-archive · Archive</span>
+  <a href="#">Back to top ↑</a>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
