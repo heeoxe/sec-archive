@@ -285,3 +285,34 @@ button.menu__item { text-align: left; }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .search { min-width: 0; width: 100%; }
 }
+
+/* ── notes ───────────────────────── */
+.note-row.is-draft .row__title { color: var(--muted); }
+.note-row small { font-size: 12px; background: var(--card); border-radius: 3px; padding: 2px 6px; vertical-align: 3px; }
+.note-row .row__cves { gap: 4px; align-items: center; }
+.note__meta { max-width: 760px; }
+.note__live { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 20px; }
+.note__links { display: flex; gap: 16px; margin-top: 12px; font-size: 14px; }
+.note__links a, .note__links button { text-decoration: underline; text-underline-offset: 3px; }
+.d-note { text-decoration: underline; text-underline-offset: 3px; }
+.note { max-width: 760px; margin-top: 40px; font-size: 16px; line-height: 1.7; }
+.note h2 { font-size: 28px; font-weight: 400; letter-spacing: -0.03em; margin: 48px 0 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+.note h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; margin: 28px 0 8px; }
+.note h4 { font-size: 16px; font-weight: 500; margin: 20px 0 6px; }
+.note p, .note ul, .note ol, .note blockquote, .note pre, .note__table { margin: 0 0 14px; }
+.note ul, .note ol { padding-left: 22px; }
+.note li { margin: 2px 0; }
+.note a { text-decoration: underline; text-underline-offset: 3px; }
+.note code { font-family: var(--mono); font-size: 0.88em; background: var(--card); border-radius: 3px; padding: 1px 5px; }
+.note pre { background: var(--dark); color: #eee; border-radius: var(--r); padding: 14px 16px; overflow-x: auto; }
+.note pre code { background: none; padding: 0; color: inherit; }
+.note blockquote { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; color: #555; }
+.note hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+.note__table { overflow-x: auto; }
+.note table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.note th, .note td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+.note th { font-weight: 400; color: #555; }
+.note__back { max-width: 760px; margin-top: 48px; font-size: 14px; }
+.note__back a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 860px) { .note__live { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.note-row .tag { background: var(--card); }
