@@ -216,6 +216,115 @@
     $("drawer").hidden = $("scrim").hidden = false;
   }
 
+  /* ── notes ───────────────────────── */
+  // content/notes/index.json: [{ id, title, date, status, tags }]
+  let notesP = null;
+  const getNotes = () => (notesP ||= getJSON("content/notes/index.json").catch(() => []));
+  const NOTE_ID = /^CVE-\d{4}-\d{4,}$/;
+
+  // 최소 마크다운 렌더러: 먼저 전부 이스케이프한 뒤 제한된 문법만 태그로 바꿈 (raw HTML 미지원)
+  function inlineMd(t) {
+    const codes = [];
+    t = esc(t).replace(/`([^`]+)`/g, (_, c) => `\u0000${codes.push(c) - 1}\u0000`);
+    t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, url) => {
+        const u = safeUrl(url.replace(/&amp;/g, "&"));
+        return u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${label}</a>` : label;
+      });
+    return t.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${codes[i]}</code>`);
+  }
+  function renderMd(src) {
+    const lines = src.replace(/<!--[\s\S]*?-->/g, "").replace(/\r/g, "").split("\n");
+    const out = [];
+    let i = 0;
+    const cells = (l) => l.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+    while (i < lines.length) {
+      const l = lines[i];
+      if (!l.trim()) { i++; continue; }
+      if (l.startsWith("```")) {
+        const buf = []; i++;
+        while (i < lines.length && !lines[i].startsWith("```")) buf.push(lines[i++]);
+        i++; out.push(`<pre><code>${esc(buf.join("\n"))}</code></pre>`); continue;
+      }
+      const h = l.match(/^(#{2,4})\s+(.*)/);
+      if (h) { out.push(`<h${h[1].length}>${inlineMd(h[2])}</h${h[1].length}>`); i++; continue; }
+      if (/^-{3,}\s*$/.test(l)) { out.push("<hr>"); i++; continue; }
+      if (l.startsWith(">")) {
+        const buf = [];
+        while (i < lines.length && lines[i].startsWith(">")) buf.push(lines[i++].replace(/^>\s?/, ""));
+        out.push(`<blockquote>${inlineMd(buf.join(" "))}</blockquote>`); continue;
+      }
+      if (l.trim().startsWith("|") && /^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i + 1] || "")) {
+        const head = cells(l); i += 2; const body = [];
+        while (i < lines.length && lines[i].trim().startsWith("|")) body.push(cells(lines[i++]));
+        out.push(`<div class="note__table"><table><thead><tr>${head.map((c) => `<th>${inlineMd(c)}</th>`).join("")}</tr></thead><tbody>`
+          + body.map((r) => `<tr>${r.map((c) => `<td>${inlineMd(c)}</td>`).join("")}</tr>`).join("") + "</tbody></table></div>");
+        continue;
+      }
+      const li = l.match(/^\s*([-*]|\d+\.)\s+/);
+      if (li) {
+        const tag = /\d/.test(li[1]) ? "ol" : "ul", buf = [];
+        while (i < lines.length && /^\s*([-*]|\d+\.)\s+/.test(lines[i])) buf.push(lines[i++].replace(/^\s*([-*]|\d+\.)\s+/, ""));
+        out.push(`<${tag}>${buf.map((x) => `<li>${inlineMd(x)}</li>`).join("")}</${tag}>`); continue;
+      }
+      const buf = [];
+      while (i < lines.length && lines[i].trim() && !/^(#{2,4}\s|```|>|\s*([-*]|\d+\.)\s|\s*\|)/.test(lines[i])) buf.push(lines[i++]);
+      if (!buf.length) buf.push(lines[i++]);
+      out.push(`<p>${inlineMd(buf.join(" "))}</p>`);
+    }
+    return out.join("\n");
+  }
+
+  async function renderNotesPage() {
+    const notes = (await getNotes()).filter((n) => NOTE_ID.test(n.id || ""))
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const id = (new URLSearchParams(location.search).get("id") || "").toUpperCase();
+    const idx = await getJSON("data/cve/index.json").catch(() => []);
+    state.cves = idx;
+    const live = (cid) => idx.find((r) => r.id === cid);
+
+    if (!id) {
+      $("noteCount").textContent = notes.length;
+      $("noteRows").innerHTML = notes.map((n) => {
+        const r = live(n.id);
+        return `<li class="row note-row ${n.status === "Draft" ? "is-draft" : ""}">
+          <span class="row__date">${esc(n.date || "")}</span>
+          <span class="row__src mono">${esc(n.id)}</span>
+          <a class="row__title" href="notes.html?id=${encodeURIComponent(n.id)}">${esc(n.title || n.id)}${n.status === "Draft" ? " <small>Draft</small>" : ""}</a>
+          <span class="row__cves">${r ? `<span class="prio prio--${esc(r.priority)}">${esc(r.priority)}</span>` : ""}${(n.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</span>
+        </li>`;
+      }).join("") || `<li class="empty">아직 작성된 노트가 없습니다.</li>`;
+      return;
+    }
+
+    $("noteList").hidden = true; $("noteView").hidden = false;
+    const n = notes.find((x) => x.id === id);
+    if (!NOTE_ID.test(id) || !n) { $("noteHead").textContent = "Not found"; $("noteBody").innerHTML = `<p class="empty">노트가 없습니다.</p>`; return; }
+    document.title = `${id} · Notes · sec-archive`;
+    $("noteHead").textContent = id;
+    $("noteHead").classList.add("mono");
+    const r = live(id);
+    $("noteCount").innerHTML = r ? `<span class="prio prio--${esc(r.priority)}" style="font-size:inherit;padding:2px 14px">${esc(r.priority)}</span>` : "";
+    const cell = (k, v, hl) => `<div class="d-cell ${hl ? "d-cell--hl" : ""}"><small>${k}</small><b>${esc(v ?? "–")}</b></div>`;
+    $("noteMeta").innerHTML = `
+      <h3 class="d-title">${esc(n.title || id)}</h3>
+      <p class="d-sub">작성 ${esc(n.date || "–")}${n.status === "Draft" ? " · Draft" : ""}${(n.tags || []).length ? " · " + n.tags.map(esc).join(" · ") : ""}</p>
+      ${r ? `<div class="d-grid note__live">${cell("현재 우선순위", r.priority, r.priority === "P1")}${cell("CVSS", r.cvss)}${cell("EPSS (최신)", fmtEpss(r.epss))}${cell("KEV", r.kev ? "Yes" : "No", r.kev)}</div>` : ""}
+      <p class="note__links">${r ? `<button type="button" data-cve="${esc(id)}">CVE 상세 →</button>` : ""}<a href="archive.html?cve=${encodeURIComponent(id)}#history">수집 이력 →</a></p>`;
+    try {
+      const res = await fetch(`content/notes/${id}.md`, { cache: "no-cache" });
+      if (!res.ok) throw new Error(res.status);
+      $("noteBody").innerHTML = renderMd(await res.text());
+    } catch { $("noteBody").innerHTML = `<p class="empty">노트 본문을 불러오지 못했습니다.</p>`; }
+  }
+
+  // CVE 상세 드로어 하단에 노트 링크 (노트가 있을 때만)
+  async function attachNoteLink(id) {
+    const n = (await getNotes()).find((x) => x.id === id);
+    const slot = $("noteSlot");
+    if (n && slot) slot.innerHTML = `<div class="d-block"><h4>분석 노트</h4><a class="d-note" href="notes.html?id=${encodeURIComponent(id)}">${esc(n.title || id)} →</a></div>`;
+  }
+
   /* ── detail drawer ───────────────────────── */
   async function loadDetail(id) {
     if (state.arch.recs[id]) return state.arch.recs[id];
@@ -260,6 +369,7 @@
         ${cell("Automatable", ssvc.automatable)}
         ${cell("Impact", ssvc.technical_impact)}
       </div></div>
+      <div id="noteSlot"></div>
       ${c.priority_reason ? `<div class="d-block"><h4>우선순위 근거</h4><p>${esc(c.priority_reason)}</p></div>` : ""}
       ${r.ai?.summary_ko ? `<div class="d-block"><h4>AI 요약 · ${esc(r.ai.model || "")}</h4><div class="d-ai">${esc(r.ai.summary_ko)}</div></div>` : ""}
       ${r.description ? `<div class="d-block"><h4>Description</h4><p>${esc(r.description)}</p></div>` : ""}
@@ -268,6 +378,7 @@
         ${esc((r.cwe || []).join(", "))} ${r.sources ? "· src " + esc(r.sources.join(", ")) : ""}</p></div>
       ${(r.refs || []).length ? `<div class="d-block d-refs"><h4>References</h4>${r.refs.map(safeUrl).filter(Boolean)
         .map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a>`).join("")}</div>` : ""}`;
+    if (r.id) attachNoteLink(r.id);
   }
 
   /* ── archive ───────────────────────── */
@@ -592,6 +703,8 @@
     } else if (PAGE_ID === "projects") {
       state.projects = await getJSON("content/projects.json").catch(() => []);
       renderProjects();
+    } else if (PAGE_ID === "notes") {
+      renderNotesPage();
     }
   })();
 })();
