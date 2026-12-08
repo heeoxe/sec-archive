@@ -6,20 +6,72 @@ data/archive/
   history/NN.json          {cve_id: [date, ...]}                              CVE가 저장된 날짜들 (NN = 번호 끝 두 자리)
 
 증분 처리: 오늘·어제 날짜와 아직 집계되지 않은 날짜만 다시 계산한다.
+보관 정리: 365일이 지난 달의 일별 파일은 data/<kind>/YYYY/YYYY-MM.json.gz 하나로 묶는다.
 python -m collector.build_archive [--full]
 """
 import argparse
+import gzip
+import json
 from collections import Counter
 
-from .common import DATA, days_ago_kst, load_json, save_json, utc_iso
+from .common import DATA, bundle_path, days_ago_kst, load_daily, load_json, save_json, utc_iso
 
 ARCH = DATA / "archive"
 TOP_N = 10
+BUNDLE_AFTER_DAYS = 365
 
 
 def _dates(kind: str) -> dict:
     """{date: path} — data/<kind>/YYYY/MM/YYYY-MM-DD.json"""
     return {p.stem: p for p in sorted((DATA / kind).glob("*/*/*.json"))}
+
+
+def _bundled_dates(kind: str) -> set:
+    """이미 묶인 월 파일에 들어 있는 날짜들 (--full 재계산용)"""
+    out = set()
+    for p in (DATA / kind).glob("*/*.json.gz"):
+        with gzip.open(p, "rt", encoding="utf-8") as f:
+            out |= set(json.load(f))
+    return out
+
+
+def bundle_old_months(kind: str) -> int:
+    """365일 지난 달의 일별 파일 → 월 묶음(.json.gz). 기존 묶음이 있으면 합침. 묶은 일별 파일 수 반환."""
+    cutoff_month = days_ago_kst(BUNDLE_AFTER_DAYS)[:7]
+    by_month = {}
+    for p in (DATA / kind).glob("*/*/*.json"):
+        if p.stem[:7] < cutoff_month:
+            by_month.setdefault(p.stem[:7], []).append(p)
+    moved = 0
+    for month, files in by_month.items():
+        bp = bundle_path(kind, month)
+        bundle = {}
+        if bp.exists():
+            with gzip.open(bp, "rt", encoding="utf-8") as f:
+                bundle = json.load(f)
+        for p in files:
+            bundle[p.stem] = load_json(p, [])
+        bp.parent.mkdir(parents=True, exist_ok=True)
+        with gzip.open(bp, "wt", encoding="utf-8", compresslevel=9) as f:
+            json.dump(dict(sorted(bundle.items())), f, ensure_ascii=False, separators=(",", ":"))
+        for p in files:                      # 묶음 저장이 끝난 뒤에만 원본 삭제
+            p.unlink()
+        moved += len(files)
+        if not any(p.parent.iterdir()):
+            p.parent.rmdir()
+    return moved
+
+
+def recompact(kind: str) -> int:
+    """예전에 들여쓰기로 저장된 일별 파일을 공백 없는 형태로 다시 저장 (한 번만 해당)."""
+    n = 0
+    for p in (DATA / kind).glob("*/*/*.json"):
+        with p.open("rb") as f:
+            head = f.read(2)
+        if head in (b"[\n", b"{\n"):
+            save_json(p, load_json(p, []))
+            n += 1
+    return n
 
 
 def shard_of(cid: str) -> str:
@@ -47,22 +99,24 @@ def day_stats(date: str, cves: list, news: list) -> dict:
 
 def main(full: bool = False):
     cve_files, news_files = _dates("cve"), _dates("news")
-    all_dates = sorted(set(cve_files) | set(news_files))
-
     stats = {} if full else load_json(ARCH / "stats.json", {}).get("days", {})
+    # 이미 묶인 날짜는 파일 목록에 없으므로 기존 집계(또는 --full이면 묶음 내용)로 유지
+    bundled = (_bundled_dates("cve") | _bundled_dates("news")) if full else set(stats)
+    all_dates = sorted(set(cve_files) | set(news_files) | bundled)
+
     recent = days_ago_kst(1)
     todo = [d for d in all_dates if full or d not in stats or d >= recent]
 
     shard_updates = {}
     for d in todo:
-        cves = load_json(cve_files[d], []) if d in cve_files else []
-        news = load_json(news_files[d], []) if d in news_files else []
+        cves = load_daily("cve", d)
+        news = load_daily("news", d)
         stats[d] = day_stats(d, cves, news)
         for r in cves:
             shard_updates.setdefault(shard_of(r["id"]), {}).setdefault(r["id"], set()).add(d)
 
     stats = {d: stats[d] for d in all_dates if d in stats}
-    save_json(ARCH / "stats.json", {"generated": utc_iso(), "days": stats}, compact=True)
+    save_json(ARCH / "stats.json", {"generated": utc_iso(), "days": stats})
 
     manifest = [{"date": d, "cve": stats[d]["cve_total"], "news": stats[d]["news"]} for d in all_dates if d in stats]
     save_json(ARCH / "manifest.json", {"generated": utc_iso(), "dates": manifest})
@@ -72,10 +126,13 @@ def main(full: bool = False):
         hist = {} if full else load_json(path, {})
         for cid, ds in ids.items():
             hist[cid] = sorted(set(hist.get(cid, [])) | ds)
-        save_json(path, hist, compact=True)
+        save_json(path, hist)
 
-    print(f"[archive] dates={len(all_dates)} recomputed={len(todo)} shards={len(shard_updates)}")
-    return {"ok": True, "count": len(all_dates)}
+    recompact("cve"); recompact("news")
+    moved = bundle_old_months("cve") + bundle_old_months("news")
+
+    print(f"[archive] dates={len(all_dates)} recomputed={len(todo)} shards={len(shard_updates)} bundled={moved}")
+    return {"ok": True, "count": len(all_dates), "bundled": moved}
 
 
 if __name__ == "__main__":

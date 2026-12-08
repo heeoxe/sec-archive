@@ -1,4 +1,5 @@
 """공통 유틸: 경로, 날짜(KST), JSON 입출력, HTTP, meta.json 갱신."""
+import gzip
 import hashlib
 import json
 import os
@@ -44,7 +45,8 @@ def load_json(path, default):
         return json.load(f)
 
 
-def save_json(path, obj, compact=False):
+def save_json(path, obj, compact=True):
+    """기본은 공백 없는 JSON(용량 절약). 사람이 자주 여는 파일만 compact=False."""
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
     with p.open("w", encoding="utf-8") as f:
@@ -58,6 +60,35 @@ def save_json(path, obj, compact=False):
 def daily_path(kind: str, date: str) -> Path:
     y, m, _ = date.split("-")
     return DATA / kind / y / m / f"{date}.json"
+
+
+def bundle_path(kind: str, month: str) -> Path:
+    """1년 지난 일별 파일을 월 단위로 묶은 파일: data/<kind>/YYYY/YYYY-MM.json.gz"""
+    return DATA / kind / month[:4] / f"{month}.json.gz"
+
+
+_bundles = {}
+
+
+def load_bundle(kind: str, month: str) -> dict:
+    """{date: [records]} — 없으면 빈 dict (프로세스 안에서 캐시)"""
+    key = (kind, month)
+    if key not in _bundles:
+        p = bundle_path(kind, month)
+        if p.exists():
+            with gzip.open(p, "rt", encoding="utf-8") as f:
+                _bundles[key] = json.load(f)
+        else:
+            _bundles[key] = {}
+    return _bundles[key]
+
+
+def load_daily(kind: str, date: str) -> list:
+    """일별 파일을 읽고, 이미 월 단위로 묶였으면 묶음에서 꺼냄."""
+    p = daily_path(kind, date)
+    if p.exists():
+        return load_json(p, [])
+    return load_bundle(kind, date[:7]).get(date, [])
 
 
 def gh_headers() -> dict:
@@ -90,7 +121,7 @@ def update_meta(results: dict):
     meta.setdefault("sources", {})
     for k, v in results.items():
         meta["sources"][k] = {**v, "at": utc_iso()}
-    save_json(path, meta)
+    save_json(path, meta, compact=False)
 
 
 def is_empty(v) -> bool:
