@@ -1,1 +1,3 @@
-[]
+[
+  { "id": "CVE-2026-145693", "title": "Exchange Server · OWA 저장형 XSS (패치 전 완화)", "date": "2026-12-08", "status": "Draft", "tags": ["Exchange", "XSS", "Zero-day"] }
+]
