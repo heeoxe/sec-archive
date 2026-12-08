@@ -23,6 +23,24 @@ def _cvss(metrics: dict):
     return None, None
 
 
+def _pretty(token: str) -> str:
+    """cpe 토큰(palo_alto_networks) → 표시용(Palo Alto Networks)"""
+    t = token.replace("\\", "").replace("_", " ").strip()
+    # 짧은 토큰은 약어로 보고 대문자(ibm → IBM, php → PHP), 나머지는 첫 글자만 대문자
+    return " ".join(w.upper() if len(w) <= 3 else w.capitalize() for w in t.split())
+
+
+def _cpe(configs: list):
+    """NVD 분석이 끝난 CVE의 영향 제품(CPE)에서 첫 번째 취약 벤더·제품."""
+    for cfg in configs or []:
+        for node in cfg.get("nodes", []):
+            for m in node.get("cpeMatch", []):
+                parts = m.get("criteria", "").split(":")
+                if m.get("vulnerable") and len(parts) > 4 and parts[3] not in ("*", "-"):
+                    return _pretty(parts[3]), (parts[4].replace("\\", "").replace("_", " ") if parts[4] not in ("*", "-") else None)
+    return None, None
+
+
 def fetch(start_utc: datetime, end_utc: datetime) -> dict:
     key = os.environ.get("NVD_API_KEY")
     headers = {"apiKey": key} if key else {}
@@ -47,7 +65,10 @@ def fetch(start_utc: datetime, end_utc: datetime) -> dict:
                 for d in w.get("description", [])
                 if d.get("value", "").startswith("CWE-")
             })
+            cpe_vendor, cpe_product = _cpe(c.get("configurations"))
             out[c["id"]] = {
+                "cpe_vendor": cpe_vendor,      # 벤더 표기는 CNA 원문을 우선하고, 없을 때만 이 값을 씀
+                "cpe_product": cpe_product,
                 "description": desc,
                 "published": (c.get("published") or "")[:10],
                 "cwe": cwes,
