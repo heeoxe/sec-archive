@@ -7,8 +7,8 @@ import copy
 import sys
 from datetime import datetime, timedelta, timezone
 
-from . import ai, priority
-from .common import (DATA, INDEX_DAYS, daily_path, days_ago_kst, is_empty, load_json,
+from . import ai, build_archive, priority
+from .common import (DATA, INDEX_DAYS, daily_path, days_ago_kst, is_empty, load_json, now_kst,
                      save_json, today_kst, update_meta)
 from .sources import epss, ghsa, kev, nvd, vulnrichment
 
@@ -63,6 +63,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lookback-days", type=int, default=2)
     ap.add_argument("--no-ai", action="store_true")
+    ap.add_argument("--refresh-epss", action="store_true", help="30일 목록 전체 EPSS 재조회 (기본: 매주 월요일)")
     args = ap.parse_args()
 
     today = today_kst()
@@ -124,6 +125,34 @@ def main():
         rec["computed"] = priority.compute(rec)
         changed.append(rec)
 
+    # 3-1) EPSS 주간 갱신: 30일 목록 중 오늘 안 바뀐 CVE의 EPSS를 다시 조회
+    #      우선순위가 바뀐 건만 스냅샷으로 저장하고, 나머지는 index의 epss 값만 갱신
+    epss_only = {}
+    if args.refresh_epss or now_kst().weekday() == 0:
+        changed_ids = {r["id"] for r in changed}
+        targets = [r["id"] for r in load_json(INDEX, []) if r["id"] not in changed_ids]
+        try:
+            fresh_epss = epss.fetch(targets)
+            reprio = 0
+            for cid, part in fresh_epss.items():
+                prior = prior_store.get(cid, seen.get(cid))
+                if not prior:
+                    continue
+                rec = copy.deepcopy(prior)
+                rec.setdefault("scores", {}).update(part["scores"])
+                comp = priority.compute(rec)
+                if comp["priority"] != (prior.get("computed") or {}).get("priority"):
+                    rec["computed"] = comp
+                    rec["last_updated"] = today
+                    changed.append(rec)
+                    reprio += 1
+                else:
+                    epss_only[cid] = part["scores"]["epss"]
+            status["epss_refresh"] = {"ok": True, "count": len(fresh_epss), "reprioritized": reprio}
+        except Exception as e:
+            status["epss_refresh"] = {"ok": False, "error": f"{type(e).__name__}: {e}"[:200]}
+        print(f"[epss_refresh] {status['epss_refresh']}")
+
     # 4) AI 요약 (P1/P2, 미생성 건만)
     if ai.enabled() and not args.no_ai:
         targets = [r for r in changed if r["computed"]["priority"] in ("P1", "P2") and not r.get("ai")]
@@ -153,6 +182,9 @@ def main():
     index = {r["id"]: r for r in load_json(INDEX, [])}
     for r in changed:
         index[r["id"]] = slim(r)
+    for cid, v in epss_only.items():
+        if cid in index:
+            index[cid]["epss"] = v
     rows = [r for r in index.values() if r["last_updated"] >= cutoff]
     # 정렬: 우선순위 ↑, 최근 갱신 ↓, ID ↓ (stable sort 3단)
     rows.sort(key=lambda r: r["id"], reverse=True)
@@ -161,6 +193,10 @@ def main():
     save_json(INDEX, rows)
 
     status["cve_changed"] = {"ok": True, "count": len(changed)}
+    try:
+        status["archive"] = build_archive.main()
+    except Exception as e:
+        status["archive"] = {"ok": False, "error": f"{type(e).__name__}: {e}"[:200]}
     update_meta(status)
     print(f"changed={len(changed)} index={len(rows)}")
 

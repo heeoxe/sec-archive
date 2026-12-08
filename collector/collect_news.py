@@ -10,7 +10,7 @@ from html import unescape
 
 import feedparser
 
-from . import ai
+from . import ai, build_archive
 from .common import (DATA, INDEX_DAYS, ROOT, daily_path, days_ago_kst, http_get, load_json,
                      save_json, sha1, today_kst, update_meta)
 
@@ -105,6 +105,10 @@ def main():
     save_json(INDEX, rows)
 
     status["news_new"] = {"ok": True, "count": len(new)}
+    try:
+        status["archive"] = build_archive.main()
+    except Exception as ex:
+        status["archive"] = {"ok": False, "error": f"{type(ex).__name__}: {ex}"[:200]}
     update_meta(status)
     print(f"new={len(new)} index={len(rows)}")
 
