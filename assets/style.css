@@ -1,10 +1,5 @@
-/* 로고 전용 픽셀 폰트 (둥근모꼴) */
-@font-face {
-  font-family: 'RoundedFixedsys';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff') format('woff');
-  font-weight: normal;
-  font-display: swap;
-}
+/* 로고 전용 폰트: Castoro (Google Fonts, 400 한 가지 굵기만 제공) */
+@import url('https://fonts.googleapis.com/css2?family=Castoro&display=swap');
 
 :root {
   --bg: #fff;
@@ -42,7 +37,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
   padding: var(--pad); background: var(--bg);
 }
 .top .pill:last-child { justify-self: end; }
-.logo { font-family: 'RoundedFixedsys', var(--mono); font-size: 20px; font-weight: normal; letter-spacing: 0; } 
+.logo { font-family: "Castoro", serif; font-optical-sizing: auto; font-style: normal; font-weight: 400; font-size: 20px; letter-spacing: -0.01em; }
 .logo span { color: var(--muted); }
 .pill {
   justify-self: start;
