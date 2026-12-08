@@ -15,6 +15,10 @@ data/
   cve/YYYY/MM/DATE.json  그날 신규/변경 레코드 전체
   cve/seen.json       {id: {f: first_seen, u: last_updated}} — 이전 레코드 위치
   news/...            동일 구조 (본문 미저장)
+  archive/            Archive 화면용 집계 (수집 후 자동 생성)
+    manifest.json     데이터가 있는 날짜 목록
+    stats.json        날짜별 집계 (우선순위·KEV·벤더·CWE·뉴스)
+    history/NN.json   CVE별 저장 날짜 (CVE 번호 끝 두 자리로 분할)
 ```
 
 ## Secrets
@@ -30,4 +34,7 @@ data/
 pip install -r requirements.txt
 python -m collector.collect_cve --lookback-days 2 --no-ai
 python -m collector.collect_news --no-ai
+python -m collector.build_archive --full   # 집계 전체 재생성
 ```
+
+EPSS는 매주 월요일 수집 때 30일 목록 전체를 다시 조회합니다 (`--refresh-epss`로 수동 실행).

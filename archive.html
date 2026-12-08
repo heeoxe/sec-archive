@@ -27,29 +27,63 @@
 </nav>
 
 <main>
-  <section class="sec sec--first" id="archive">
+  <section class="sec sec--first" id="trends">
     <div class="sec__head">
       <h2>Archive</h2>
-      <span class="sec__count sec__count--muted">soon</span>
+      <span class="sec__count" id="archDays">0</span>
     </div>
-    <p class="lead">30일이 지난 수집 데이터를 날짜별로 다시 보고, 쌓인 데이터로 추세를 분석하는 공간입니다. 데이터가 몇 주 쌓이면 공개합니다.</p>
-    <div class="pgrid">
-      <div class="pcard pcard--planned">
-        <div class="card__top"><span class="tag">Browse</span><span class="status">Planned</span></div>
-        <div class="pcard__mid"><div class="pcard__title">날짜별 조회</div><div class="pcard__sub">특정 날짜에 새로 들어오거나 바뀐 CVE · 뉴스</div></div>
-        <div class="card__bar"><span>data/cve · data/news 일별 스냅샷</span><span></span></div>
+    <p class="lead">매일 수집한 CVE와 뉴스를 날짜별로 보관합니다. 쌓인 데이터로 추이를 보고, 지난 날짜를 다시 조회하고, CVE 하나의 변화 이력을 추적할 수 있습니다.</p>
+    <div class="filters">
+      <div class="chips" id="rangeChips">
+        <button class="chip" data-range="14">2주</button>
+        <button class="chip is-on" data-range="28">4주</button>
+        <button class="chip" data-range="84">12주</button>
+        <button class="chip" data-range="0">전체</button>
       </div>
-      <div class="pcard pcard--planned">
-        <div class="card__top"><span class="tag">Trends</span><span class="status">Planned</span></div>
-        <div class="pcard__mid"><div class="pcard__title">추이 차트</div><div class="pcard__sub">주별 · 월별 P1/KEV 건수, 벤더, CWE 유형 변화</div></div>
-        <div class="card__bar"><span>Weekly · Monthly</span><span></span></div>
-      </div>
-      <div class="pcard pcard--planned">
-        <div class="card__top"><span class="tag">History</span><span class="status">Planned</span></div>
-        <div class="pcard__mid"><div class="pcard__title">CVE 이력 추적</div><div class="pcard__sub">최초 수집 → KEV 등재 → EPSS 변화 타임라인</div></div>
-        <div class="card__bar"><span>first_seen · last_updated</span><span></span></div>
+      <div class="chips" id="scopeChips">
+        <button class="chip is-on" data-scope="hi">P1 · P2</button>
+        <button class="chip" data-scope="all">전체</button>
+        <button class="chip" data-table="1" id="tableBtn">표로 보기</button>
       </div>
     </div>
+    <div class="atiles" id="archTiles"></div>
+    <div class="chart" id="trendChart">
+      <div class="chart__legend" id="chartLegend"></div>
+      <div class="chart__plot" id="chartPlot"></div>
+      <div class="chart__tip" id="chartTip" hidden></div>
+    </div>
+    <div class="chart-table" id="chartTable" hidden></div>
+    <div class="alists">
+      <div><h3 class="sub">Top vendors</h3><ul class="list list--sm" id="archVendors"></ul></div>
+      <div><h3 class="sub">Top CWE</h3><ul class="list list--sm" id="archCwe"></ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="browse">
+    <div class="sec__head">
+      <h2>By date</h2>
+      <span class="sec__count" id="browseDate">–</span>
+    </div>
+    <div class="months" id="dateList"></div>
+    <h3 class="sub">CVE <span id="browseCveCount"></span></h3>
+    <div class="grid" id="archGrid"></div>
+    <div class="pager" id="archPager">
+      <button class="more" id="archLess" hidden>Less</button>
+      <button class="more" id="archMore" hidden>More</button>
+    </div>
+    <h3 class="sub">News <span id="browseNewsCount"></span></h3>
+    <ol class="rows" id="archNews"></ol>
+  </section>
+
+  <section class="sec" id="history">
+    <div class="sec__head">
+      <h2>CVE history</h2>
+    </div>
+    <form class="filters" id="histForm">
+      <input class="search" id="histInput" type="search" placeholder="CVE-2026-12345" autocomplete="off">
+      <span class="field-error" id="histError" hidden></span>
+    </form>
+    <div id="histOut"></div>
   </section>
 </main>
 
