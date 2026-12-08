@@ -165,8 +165,8 @@ def main():
         rec["computed"] = priority.compute(rec)
         changed.append(rec)
 
-    # 3-1) EPSS 주간 갱신: 30일 목록 중 오늘 안 바뀜 CVE의 EPSS를 다시 조회
-    #      우선순위가 바뀜 건만 스냅샷으로 저장하고, 나머지는 index의 epss 값만 갱신
+    # 3-1) EPSS 주간 갱신: 30일 목록 중 오늘 안 바뀐 CVE의 EPSS를 다시 조회
+    #      우선순위가 바뀐 건만 스냅샷으로 저장하고, 나머지는 index의 epss 값만 갱신
     epss_only = {}
     if args.refresh_epss or now_kst().weekday() == 0:
         changed_ids = {r["id"] for r in changed}
