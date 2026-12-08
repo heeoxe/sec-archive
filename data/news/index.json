@@ -1,0 +1,625 @@
+[
+  {
+    "id": "6f738bba5922a48e9c4da81a8ca86d647b54fa22",
+    "url": "https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/",
+    "source": "BleepingComputer",
+    "title": "Hackers flood GitHub with fake Windows apps to spread infostealers",
+    "title_ko": null,
+    "published": "2026-12-07T22:32:02Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "cf2ee3bf2ebd80720d0118f2c80455e582aff745",
+    "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/",
+    "source": "BleepingComputer",
+    "title": "Hackers exploit NVIDIA driver flaws in NHN Cloud hypervisor breach",
+    "title_ko": null,
+    "published": "2026-12-07T22:15:18Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "cc94864bdd52d73a61afc5e2a036aa20bbad1480",
+    "url": "https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/",
+    "source": "BleepingComputer",
+    "title": "LG Energy Solution cyberattack disrupts global production",
+    "title_ko": null,
+    "published": "2026-12-07T20:30:40Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "4f7e68e6c7ce423f69121dd75da98681bea4a0cf",
+    "url": "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/",
+    "source": "BleepingComputer",
+    "title": "HashiCorp GitHub breach exposes keys used to publish software",
+    "title_ko": null,
+    "published": "2026-12-07T18:25:28Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "d045c31613bfc344741b06b3306a674b57ffe564",
+    "url": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html",
+    "source": "The Hacker News",
+    "title": "AI-Assisted Hacker Breaches Apereo CAS Servers, Steals About 9,000 MFA Secrets",
+    "title_ko": null,
+    "published": "2026-12-07T17:50:04Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "2859342fb0cec9d56cd905db6f2bff324770b2c0",
+    "url": "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html",
+    "source": "The Hacker News",
+    "title": "⚡ Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More",
+    "title_ko": null,
+    "published": "2026-12-07T16:12:42Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "cfee0fa1eeb2844b9414d2685dbb2c87e8dc32ea",
+    "url": "https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/",
+    "source": "BleepingComputer",
+    "title": "Grand Theft Access: How GTA VI Became a Lure in a Cybercrime Ecosystem",
+    "title_ko": null,
+    "published": "2026-12-07T15:00:10Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "a127ecd0208e7cd4d0ee4ba601348bc7198ef7f1",
+    "url": "https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/",
+    "source": "BleepingComputer",
+    "title": "DoorDash hack allegedly exposed 274 million email addresses",
+    "title_ko": null,
+    "published": "2026-12-07T14:51:42Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "770d9dc18d4eb7729cd5e7bd74b5b888ae03aa1e",
+    "url": "https://www.securityweek.com/method-security-hits-1-4-billion-valuation-with-140-million-series-b/",
+    "source": "SecurityWeek",
+    "title": "Method Security Hits $1.4 Billion Valuation With $140 Million Series B",
+    "title_ko": null,
+    "published": "2026-12-07T14:26:42Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "138887a2efe225e62155abe502551e83e084fd07",
+    "url": "https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html",
+    "source": "The Hacker News",
+    "title": "The Detection Gap AI-driven Attackers Are Exploiting—And How to Close It",
+    "title_ko": null,
+    "published": "2026-12-07T13:44:30Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "b9d4193a2377062f3e32c6fb19f8ac731f91135f",
+    "url": "https://www.securityweek.com/doj-outlines-how-prosecutors-will-assess-corporate-ai-safeguards/",
+    "source": "SecurityWeek",
+    "title": "DOJ Outlines How Prosecutors Will Assess Corporate AI Safeguards",
+    "title_ko": null,
+    "published": "2026-12-07T13:25:47Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "96c0b2e9bea558cc45db3edb87911b757eef5438",
+    "url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
+    "source": "The Hacker News",
+    "title": "TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution",
+    "title_ko": null,
+    "published": "2026-12-07T12:56:26Z",
+    "collected": "2026-12-08",
+    "related_cve": [
+      "CVE-2026-125690"
+    ],
+    "tags": []
+  },
+  {
+    "id": "7e60609c372dfc05e8287f0fe691201cdd42a7c8",
+    "url": "https://www.securityweek.com/us-power-giant-nrg-reveals-customer-data-theft/",
+    "source": "SecurityWeek",
+    "title": "US Power Giant NRG Reveals Customer Data Theft",
+    "title_ko": null,
+    "published": "2026-12-07T12:49:10Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "09617e01f3be70cde65a552b4a5fa2c239195311",
+    "url": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/",
+    "source": "BleepingComputer",
+    "title": "TeamViewer urges customers to patch max severity RCE chain",
+    "title_ko": null,
+    "published": "2026-12-07T12:21:42Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "d3d95ed5dab4dd9768b88f987e237e0412df9a9a",
+    "url": "https://www.securityweek.com/mixpanel-resets-credentials-in-response-to-cyberattack/",
+    "source": "SecurityWeek",
+    "title": "Mixpanel Resets Credentials in Response to Cyberattack",
+    "title_ko": null,
+    "published": "2026-12-07T12:00:38Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "ec95402e44e0fdfc019be2f851914f40ea8b9d6a",
+    "url": "https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html",
+    "source": "The Hacker News",
+    "title": "Poland’s PM Says NSO Group Had Full Access to Data Gathered Through Pegasus Spyware",
+    "title_ko": null,
+    "published": "2026-12-07T11:39:40Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "615ac2f8fed830af244f4ffe30def1b1d3b5ce0d",
+    "url": "https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/",
+    "source": "BleepingComputer",
+    "title": "NRG Energy discloses data breach exposing customer information",
+    "title_ko": null,
+    "published": "2026-12-07T11:18:27Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "20a6c5ae21f5ffdb1ec19118df04bbdf8bb452e5",
+    "url": "https://www.securityweek.com/cisa-adds-exploited-azure-api-management-vulnerability-to-kev/",
+    "source": "SecurityWeek",
+    "title": "CISA Adds Exploited Azure API Management Vulnerability to KEV",
+    "title_ko": null,
+    "published": "2026-12-07T11:03:36Z",
+    "collected": "2026-12-08",
+    "related_cve": [
+      "CVE-2026-139934"
+    ],
+    "tags": []
+  },
+  {
+    "id": "ade8d39d12cc983fda750b081602f8426b83bba6",
+    "url": "https://www.securityweek.com/critical-pingidm-vulnerabilities-exploited-in-attacks/",
+    "source": "SecurityWeek",
+    "title": "Critical PingIDM Vulnerabilities Exploited in Attacks",
+    "title_ko": null,
+    "published": "2026-12-07T10:49:47Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "32fe12d25744d19e1132e78f6e87bea7d8d235d7",
+    "url": "https://www.securityweek.com/openai-anthropic-confirm-cryptographic-flaws-as-browsers-move-away-from-p-256/",
+    "source": "SecurityWeek",
+    "title": "OpenAI, Anthropic Confirm Cryptographic Flaws as Browsers Move Away From P-256",
+    "title_ko": null,
+    "published": "2026-12-07T09:35:00Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "80850f42b87056b6b4d227c95fa2ad9ef4c15a5b",
+    "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/",
+    "source": "BleepingComputer",
+    "title": "CISA warns of Microsoft Azure vulnerability exploited in attacks",
+    "title_ko": null,
+    "published": "2026-12-07T09:34:17Z",
+    "collected": "2026-12-08",
+    "related_cve": [
+      "CVE-2026-139934"
+    ],
+    "tags": []
+  },
+  {
+    "id": "db9c48056cd7ae763c94e6bb66cf6487b418b725",
+    "url": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
+    "source": "BleepingComputer",
+    "title": "Microsoft warns of Exchange Server zero-day exploited in attacks",
+    "title_ko": null,
+    "published": "2026-12-07T08:30:41Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "a4330164b88186ce7677ba9ec38e873864333a4e",
+    "url": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html",
+    "source": "The Hacker News",
+    "title": "Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor",
+    "title_ko": null,
+    "published": "2026-12-07T08:28:10Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "bd7c44a80819f426d2740e78a392f8e2cdb63437",
+    "url": "https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/",
+    "source": "SecurityWeek",
+    "title": "Microsoft Warns of Exploited Exchange Zero-Day",
+    "title_ko": null,
+    "published": "2026-12-07T07:48:45Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "21cec637880ad0d79f34c7436713adb16edbca9e",
+    "url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
+    "source": "The Hacker News",
+    "title": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available",
+    "title_ko": null,
+    "published": "2026-12-07T06:16:21Z",
+    "collected": "2026-12-08",
+    "related_cve": [
+      "CVE-2026-145693"
+    ],
+    "tags": []
+  },
+  {
+    "id": "a8d91b3007eaadab950a9676c1c1b3a63af38d9e",
+    "url": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html",
+    "source": "The Hacker News",
+    "title": "Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned",
+    "title_ko": null,
+    "published": "2026-12-07T05:42:14Z",
+    "collected": "2026-12-08",
+    "related_cve": [
+      "CVE-2026-129817"
+    ],
+    "tags": []
+  },
+  {
+    "id": "def52dc26a1174f66018c7438014197597c42ff4",
+    "url": "https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/",
+    "source": "BleepingComputer",
+    "title": "ArtexPot honeypot exploits ARTEX AI flaws to hack back attackers",
+    "title_ko": null,
+    "published": "2026-12-06T21:27:55Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "aed2d28d20a6af936f47482e2faa0f702c4256a2",
+    "url": "https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/",
+    "source": "BleepingComputer",
+    "title": "Liberty Mutual investigates data breach after hackers email customers",
+    "title_ko": null,
+    "published": "2026-12-06T21:01:30Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "79b7166fde9a4797542933a9bb554451a61c6c09",
+    "url": "https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/",
+    "source": "BleepingComputer",
+    "title": "Principal Financial Group hit by cyberattack, takes systems offline",
+    "title_ko": null,
+    "published": "2026-12-06T18:36:49Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "af6bbfa027ecd5ce1f58c326698c8f1fa9114396",
+    "url": "https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/",
+    "source": "BleepingComputer",
+    "title": "FBI urges automated defenses against AI-powered cyberattacks",
+    "title_ko": null,
+    "published": "2026-12-06T17:23:14Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "3873e33ee28e048a559816676ff1654140992ff0",
+    "url": "https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/",
+    "source": "BleepingComputer",
+    "title": "Monash IVF data breach exposes fertility, patient data",
+    "title_ko": null,
+    "published": "2026-12-06T15:13:25Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "9926459b9adc0e5378d3fb7a333c2cd1907927fc",
+    "url": "https://www.securityweek.com/british-spy-chief-warns-of-ais-catastrophic-risks-and-cyber-disruption-ahead/",
+    "source": "SecurityWeek",
+    "title": "British Spy Chief Warns of AI’s ‘Catastrophic Risks’ and Cyber Disruption Ahead",
+    "title_ko": null,
+    "published": "2026-12-05T18:48:22Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "50afcaf81d82fd0a708a85f16fda73aaafd2d354",
+    "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
+    "source": "The Hacker News",
+    "title": "OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing",
+    "title_ko": null,
+    "published": "2026-12-05T18:12:30Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "adfec11ac3ac94f20c98af0b9b1b5c5579c614f6",
+    "url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html",
+    "source": "The Hacker News",
+    "title": "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure",
+    "title_ko": null,
+    "published": "2026-12-05T17:28:53Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "2ce1bfce29ede572db8932fc5fed85dca2aa335f",
+    "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+    "source": "The Hacker News",
+    "title": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns",
+    "title_ko": null,
+    "published": "2026-12-05T11:17:01Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "615036abdf2c70e102d4371702763bdbb4877f06",
+    "url": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
+    "source": "The Hacker News",
+    "title": "The State of Cybersecurity in the Age of AI",
+    "title_ko": null,
+    "published": "2026-12-05T11:16:48Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "d4d78b40951e2af825604860b04b96b28f7e94c9",
+    "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
+    "source": "The Hacker News",
+    "title": "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks",
+    "title_ko": null,
+    "published": "2026-12-05T11:04:59Z",
+    "collected": "2026-12-08",
+    "related_cve": [
+      "CVE-2026-58072"
+    ],
+    "tags": []
+  },
+  {
+    "id": "bf5b1116b5d1b399016486d9d5898222b552f621",
+    "url": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
+    "source": "The Hacker News",
+    "title": "Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months",
+    "title_ko": null,
+    "published": "2026-12-05T05:55:22Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "a1ce6eda0fee6ace3170622e254c74f78cbacb1b",
+    "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+    "source": "The Hacker News",
+    "title": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
+    "title_ko": null,
+    "published": "2026-12-05T05:51:09Z",
+    "collected": "2026-12-08",
+    "related_cve": [
+      "CVE-2026-80325"
+    ],
+    "tags": []
+  },
+  {
+    "id": "7609e1ac9654ef9f515c0ac59ee7535558f5887b",
+    "url": "https://thehackernews.com/2026/12/hackers-target-russia-and-belarus-with.html",
+    "source": "The Hacker News",
+    "title": "Hackers Target Russia and Belarus With EAGERBEE Backdoor Featuring 52-Command Spy Plugin",
+    "title_ko": null,
+    "published": "2026-12-04T16:16:11Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "4edf83fff5e5c78cc699fb2ce310b17bdcae4310",
+    "url": "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/",
+    "source": "SecurityWeek",
+    "title": "In Other News: Exploited Veeam Bugs, AI-Assisted Linux Hacking, PLC2Shell Vulnerabilities",
+    "title_ko": null,
+    "published": "2026-12-04T15:13:53Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "ee7a726909462928fccaaa7461fd314ffc8a1984",
+    "url": "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html",
+    "source": "The Hacker News",
+    "title": "GitHub Commit History Exposes 80,409 Espionage Commands From Chinese-Speaking Hackers",
+    "title_ko": null,
+    "published": "2026-12-04T12:02:04Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "6b07480ef2f13f43ee64b104f6436617370a2a29",
+    "url": "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html",
+    "source": "The Hacker News",
+    "title": "Alibaba Cloud Got Caught Prompt-Injecting AI Agents With Requests for Sensitive Local Data",
+    "title_ko": null,
+    "published": "2026-12-04T11:36:14Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "2bfe74fb19d503b2e2d166ffb72fee2a9dbc78cb",
+    "url": "https://thehackernews.com/2026/12/artex-was-taken-down-but-7596-new.html",
+    "source": "The Hacker News",
+    "title": "ARTEX Was Taken Down But 7,596 New Consoles Showed Up Anyway",
+    "title_ko": null,
+    "published": "2026-12-04T11:01:47Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "d90d73473f8a4743c822e4c416c48a64677aa873",
+    "url": "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html",
+    "source": "The Hacker News",
+    "title": "New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets",
+    "title_ko": null,
+    "published": "2026-12-04T07:26:58Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "f826bc33c8c8176e6072f08b8a66f365fbd09448",
+    "url": "https://thehackernews.com/2026/12/uk-to-ban-hospitals-schools-and.html",
+    "source": "The Hacker News",
+    "title": "U.K. to Ban Hospitals, Schools, and Critical Infrastructure From Paying Ransomware Gangs",
+    "title_ko": null,
+    "published": "2026-12-04T07:08:57Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "00eb51171ea8a03ce2df67c28947199f8f7c7799",
+    "url": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html",
+    "source": "The Hacker News",
+    "title": "Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign",
+    "title_ko": null,
+    "published": "2026-12-04T04:19:14Z",
+    "collected": "2026-12-08",
+    "related_cve": [
+      "CVE-2026-87887"
+    ],
+    "tags": []
+  },
+  {
+    "id": "bfc8b50758ad7c2662378907e2ab3040333ac2de",
+    "url": "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html",
+    "source": "The Hacker News",
+    "title": "Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets",
+    "title_ko": null,
+    "published": "2026-12-03T18:23:43Z",
+    "collected": "2026-12-08",
+    "related_cve": [
+      "CVE-2026-139281"
+    ],
+    "tags": []
+  },
+  {
+    "id": "8ec3d30069e3d515fdf2ba270bf38c01e8119105",
+    "url": "https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html",
+    "source": "The Hacker News",
+    "title": "ThreatsDay: AI Attacks Hit 100+ Firms, GPU Root Exploit, Hackers Hack Hackers + 17 More Stories",
+    "title_ko": null,
+    "published": "2026-12-03T17:45:35Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "958f70a8eb98c649d64a72dc545aa70542e9600c",
+    "url": "https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html",
+    "source": "The Hacker News",
+    "title": "Critical CODESYS Flaw Lets Hackers Take Over Industrial Controllers Without a Password",
+    "title_ko": null,
+    "published": "2026-12-03T17:43:10Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "a6e8cbd7c6ce9b77ff2dd66a3ee14df1b3a7bd80",
+    "url": "https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html",
+    "source": "The Hacker News",
+    "title": "8 Malicious PyPI Packages Use Python Dependencies as Keys to Unlock Hidden Malware",
+    "title_ko": null,
+    "published": "2026-12-03T17:24:41Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "e1d559ef09a52fd48fe7cccbeab987be8eafec41",
+    "url": "https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html",
+    "source": "The Hacker News",
+    "title": "Fake MCP Servers on GitHub Target Claude and Cursor Users with Crypto-Stealing Malware",
+    "title_ko": null,
+    "published": "2026-12-03T17:04:49Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "91ce0a264489b2ee7a630ed12eb6a50abdb6088c",
+    "url": "https://thehackernews.com/2026/12/lunex-stealer-targets-european.html",
+    "source": "The Hacker News",
+    "title": "Lunex Stealer Targets European Hospitality Firms With Fake Google Translate Extension",
+    "title_ko": null,
+    "published": "2026-12-03T14:13:09Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "e3a15fa83a76555004b8c55dc9d50d953f77e983",
+    "url": "https://thehackernews.com/2026/12/how-hackers-exploit-mfa-webinar-reveals.html",
+    "source": "The Hacker News",
+    "title": "How Hackers Exploit MFA: Webinar Reveals Lessons From 6,000 Real-World Attacks",
+    "title_ko": null,
+    "published": "2026-12-03T12:34:55Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  },
+  {
+    "id": "ce0c4fb6008b8270a5aa3d89feffea28e5b33a76",
+    "url": "https://thehackernews.com/2026/12/patches-take-weeks-heres-what-to-do.html",
+    "source": "The Hacker News",
+    "title": "Patches Take Weeks, Here's What to Do Until Then",
+    "title_ko": null,
+    "published": "2026-12-03T12:03:32Z",
+    "collected": "2026-12-08",
+    "related_cve": [],
+    "tags": []
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "last_run": "2026-12-08T01:22:59Z",
+  "sources": {
+    "nvd": {
+      "ok": true,
+      "count": 925,
+      "at": "2026-12-08T01:22:58Z"
+    },
+    "vulnrichment": {
+      "ok": true,
+      "count": 1470,
+      "at": "2026-12-08T01:22:58Z"
+    },
+    "kev": {
+      "ok": true,
+      "count": 1,
+      "at": "2026-12-08T01:22:58Z"
+    },
+    "ghsa": {
+      "ok": true,
+      "count": 18,
+      "at": "2026-12-08T01:22:58Z"
+    },
+    "epss": {
+      "ok": true,
+      "count": 1679,
+      "at": "2026-12-08T01:22:58Z"
+    },
+    "cve_changed": {
+      "ok": true,
+      "count": 2003,
+      "at": "2026-12-08T01:22:58Z"
+    },
+    "news:BleepingComputer": {
+      "ok": true,
+      "count": 15,
+      "at": "2026-12-08T01:22:59Z"
+    },
+    "news:The Hacker News": {
+      "ok": true,
+      "count": 30,
+      "at": "2026-12-08T01:22:59Z"
+    },
+    "news:SecurityWeek": {
+      "ok": true,
+      "count": 10,
+      "at": "2026-12-08T01:22:59Z"
+    },
+    "news_new": {
+      "ok": true,
+      "count": 55,
+      "at": "2026-12-08T01:22:59Z"
+    }
+  }
+}
