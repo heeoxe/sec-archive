@@ -373,9 +373,29 @@
       </div></div>`).join("") || `<p class="empty--box">아직 보관된 날짜가 없습니다. 매일 07:00 수집 후 자동으로 추가됩니다.</p>`;
   }
 
+  // 1년 지난 달은 data/<kind>/YYYY/YYYY-MM.json.gz 하나로 묶여 있음 → 일별 파일이 없으면 묶음에서 꺼냄
+  async function getBundle(kind, month) {
+    const k = `${kind}:${month}`;
+    if (!(k in state.arch.files)) {
+      state.arch.files[k] = (async () => {
+        const r = await fetch(`data/${kind}/${month.slice(0, 4)}/${month}.json.gz`, { cache: "no-cache" });
+        if (!r.ok) return {};
+        const buf = new Uint8Array(await r.arrayBuffer());
+        const gz = buf[0] === 0x1f && buf[1] === 0x8b; // 서버가 이미 풀어서 보낸 경우 대비
+        const text = gz ? await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).text()
+                        : new TextDecoder().decode(buf);
+        return JSON.parse(text);
+      })().catch(() => ({}));
+    }
+    return state.arch.files[k];
+  }
+
   async function dailyFile(kind, date) {
     const k = `${kind}:${date}`;
-    if (!(k in state.arch.files)) state.arch.files[k] = await getJSON(dailyPath(kind, date)).catch(() => []);
+    if (!(k in state.arch.files)) {
+      state.arch.files[k] = await getJSON(dailyPath(kind, date))
+        .catch(async () => ((await getBundle(kind, date.slice(0, 7)))[date] || []));
+    }
     return state.arch.files[k];
   }
 
