@@ -30,18 +30,11 @@
 <main>
   <section class="sec sec--first" id="notes">
     <div class="sec__head">
-      <h2 id="noteHead">Notes</h2>
+      <h2>Notes</h2>
       <span class="sec__count" id="noteCount">0</span>
     </div>
-    <div id="noteList">
-      <p class="lead">P1 CVE를 골라 영향 범위, 악용 현황, 탐지 아이디어, 대응·조치 확인 방법을 정리한 노트입니다.</p>
-      <ul class="rows" id="noteRows"></ul>
-    </div>
-    <div id="noteView" hidden>
-      <div class="note__meta" id="noteMeta"></div>
-      <article class="note" id="noteBody"></article>
-      <p class="note__back"><a href="notes.html">← 노트 목록</a></p>
-    </div>
+    <p class="lead">P1 CVE를 골라 영향 범위, 악용 현황, 탐지 아이디어, 대응·조치 확인 방법을 정리한 노트입니다.</p>
+    <ul class="rows" id="noteRows"></ul>
   </section>
 </main>
 
@@ -52,6 +45,14 @@
   </div>
   <div class="drawer__body" id="drawerBody"></div>
 </aside>
+
+<div class="modal modal--note" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="noteModalId" hidden>
+  <div class="drawer__bar">
+    <span class="mono" id="noteModalId"></span>
+    <button class="pill" id="noteClose">Close</button>
+  </div>
+  <div class="modal__scroll" id="noteModalBody"></div>
+</div>
 
 <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle" hidden>
   <div class="drawer__bar">
