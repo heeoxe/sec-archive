@@ -114,6 +114,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .sec__count { font-size: clamp(40px, 5vw, 64px); letter-spacing: -0.04em; line-height: 1; }
 
 .filters { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: var(--gap); }
+.filters--end { justify-content: flex-end; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .chip { background: var(--card); border-radius: 4px; padding: 6px 14px; font-size: 14px; }
 .chip.is-on { background: var(--fg); color: var(--bg); }

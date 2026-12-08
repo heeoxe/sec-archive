@@ -4,8 +4,13 @@
   "use strict";
 
   const PAGE = 24;
+  const NEWS_PAGE = 20;
   const PRIO = ["P1", "P2", "P3", "P4"];
-  const state = { cves: [], news: [], meta: {}, filter: "all", q: "", shown: PAGE, detail: {} };
+  const state = {
+    cves: [], news: [], meta: {}, detail: {},
+    filter: "all", q: "", shown: PAGE,
+    newsQ: "", newsShown: NEWS_PAGE,
+  };
   const $ = (id) => document.getElementById(id);
 
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) =>
@@ -131,9 +136,19 @@
   }
 
   /* ── news ───────────────────────── */
+  function filteredNews() {
+    const q = state.newsQ.toLowerCase();
+    if (!q) return state.news;
+    return state.news.filter((x) =>
+      [x.title, x.title_ko, x.source, ...(x.related_cve || [])].some((v) => (v || "").toLowerCase().includes(q)));
+  }
+
   function renderNews() {
-    $("newsCount").textContent = state.news.length;
-    $("newsList").innerHTML = state.news.slice(0, 50).map((x) => {
+    const rows = filteredNews();
+    $("newsCount").textContent = rows.length;
+    $("newsMore").hidden = rows.length <= state.newsShown;
+    $("newsLess").hidden = state.newsShown <= NEWS_PAGE;
+    $("newsList").innerHTML = rows.slice(0, state.newsShown).map((x) => {
       const url = safeUrl(x.url);
       const title = esc(x.title_ko || x.title);
       return `<li class="row">
@@ -143,7 +158,7 @@
           ${x.title_ko && x.title_ko !== x.title ? `<span class="row__sum">${esc(x.title)}</span>` : ""}</span>
         <span class="row__cves">${(x.related_cve || []).map((c) => `<button data-cve="${esc(c)}">${esc(c)}</button>`).join("")}</span>
       </li>`;
-    }).join("") || `<li class="empty">수집된 뉴스가 없습니다.</li>`;
+    }).join("") || `<li class="empty">${state.newsQ ? "검색 결과가 없습니다." : "수집된 뉴스가 없습니다."}</li>`;
   }
 
   /* ── detail drawer ───────────────────────── */
@@ -218,6 +233,13 @@
     state.shown = Math.max(PAGE, state.shown - PAGE);
     renderCves();
     $("cvePager").scrollIntoView({ block: "end" }); // 접힌 만큼 위로 따라가 버튼 위치 유지
+  });
+  $("newsSearch").addEventListener("input", (e) => { state.newsQ = e.target.value.trim(); state.newsShown = NEWS_PAGE; renderNews(); });
+  $("newsMore").addEventListener("click", () => { state.newsShown += NEWS_PAGE; renderNews(); });
+  $("newsLess").addEventListener("click", () => {
+    state.newsShown = Math.max(NEWS_PAGE, state.newsShown - NEWS_PAGE);
+    renderNews();
+    $("newsPager").scrollIntoView({ block: "end" });
   });
   $("drawerClose").addEventListener("click", closeDetail);
   $("scrim").addEventListener("click", closeDetail);
