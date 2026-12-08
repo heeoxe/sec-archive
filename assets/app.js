@@ -275,47 +275,56 @@
     return out.join("\n");
   }
 
+  // 노트 목록은 항상 표시하고, 노트 본문은 가운데 팝업으로 연다. ?id= 로 들어오면 팝업을 바로 연다.
   async function renderNotesPage() {
     const notes = (await getNotes()).filter((n) => NOTE_ID.test(n.id || ""))
       .sort((a, b) => String(b.date).localeCompare(String(a.date)));
-    const id = (new URLSearchParams(location.search).get("id") || "").toUpperCase();
     const idx = await getJSON("data/cve/index.json").catch(() => []);
     state.cves = idx;
-    const live = (cid) => idx.find((r) => r.id === cid);
+    state.notes = notes;
+    $("noteCount").textContent = notes.length;
+    $("noteRows").innerHTML = notes.map((n) => {
+      const r = idx.find((x) => x.id === n.id);
+      return `<li class="row note-row ${n.status === "Draft" ? "is-draft" : ""}">
+        <span class="row__date">${esc(n.date || "")}</span>
+        <span class="row__src mono">${esc(n.id)}</span>
+        <a class="row__title" href="notes.html?id=${encodeURIComponent(n.id)}" data-note="${esc(n.id)}">${esc(n.title || n.id)}${n.status === "Draft" ? " <small>Draft</small>" : ""}</a>
+        <span class="row__cves">${r ? `<span class="prio prio--${esc(r.priority)}">${esc(r.priority)}</span>` : ""}${(n.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</span>
+      </li>`;
+    }).join("") || `<li class="empty">아직 작성된 노트가 없습니다.</li>`;
+    const id = (new URLSearchParams(location.search).get("id") || "").toUpperCase();
+    if (id) openNote(id, false);
+  }
 
-    if (!id) {
-      $("noteCount").textContent = notes.length;
-      $("noteRows").innerHTML = notes.map((n) => {
-        const r = live(n.id);
-        return `<li class="row note-row ${n.status === "Draft" ? "is-draft" : ""}">
-          <span class="row__date">${esc(n.date || "")}</span>
-          <span class="row__src mono">${esc(n.id)}</span>
-          <a class="row__title" href="notes.html?id=${encodeURIComponent(n.id)}">${esc(n.title || n.id)}${n.status === "Draft" ? " <small>Draft</small>" : ""}</a>
-          <span class="row__cves">${r ? `<span class="prio prio--${esc(r.priority)}">${esc(r.priority)}</span>` : ""}${(n.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</span>
-        </li>`;
-      }).join("") || `<li class="empty">아직 작성된 노트가 없습니다.</li>`;
-      return;
-    }
-
-    $("noteList").hidden = true; $("noteView").hidden = false;
-    const n = notes.find((x) => x.id === id);
-    if (!NOTE_ID.test(id) || !n) { $("noteHead").textContent = "Not found"; $("noteBody").innerHTML = `<p class="empty">노트가 없습니다.</p>`; return; }
+  async function openNote(id, push = true) {
+    const n = (state.notes || []).find((x) => x.id === id);
+    const r = state.cves.find((x) => x.id === id);
+    if (push) history.pushState(null, "", `notes.html?id=${encodeURIComponent(id)}`);
+    $("noteModalId").textContent = id;
+    $("noteModal").hidden = $("scrim").hidden = false;
+    $("noteModalBody").scrollTop = 0;
+    if (!NOTE_ID.test(id) || !n) { $("noteModalBody").innerHTML = `<p class="empty">노트가 없습니다.</p>`; return; }
     document.title = `${id} · Notes · sec-archive`;
-    $("noteHead").textContent = id;
-    $("noteHead").classList.add("mono");
-    const r = live(id);
-    $("noteCount").innerHTML = r ? `<span class="prio prio--${esc(r.priority)}" style="font-size:inherit;padding:2px 14px">${esc(r.priority)}</span>` : "";
     const cell = (k, v, hl) => `<div class="d-cell ${hl ? "d-cell--hl" : ""}"><small>${k}</small><b>${esc(v ?? "–")}</b></div>`;
-    $("noteMeta").innerHTML = `
+    $("noteModalBody").innerHTML = `
       <h3 class="d-title">${esc(n.title || id)}</h3>
       <p class="d-sub">작성 ${esc(n.date || "–")}${n.status === "Draft" ? " · Draft" : ""}${(n.tags || []).length ? " · " + n.tags.map(esc).join(" · ") : ""}</p>
       ${r ? `<div class="d-grid note__live">${cell("현재 우선순위", r.priority, r.priority === "P1")}${cell("CVSS", r.cvss)}${cell("EPSS (최신)", fmtEpss(r.epss))}${cell("KEV", r.kev ? "Yes" : "No", r.kev)}</div>` : ""}
-      <p class="note__links">${r ? `<button type="button" data-cve="${esc(id)}">CVE 상세 →</button>` : ""}<a href="archive.html?cve=${encodeURIComponent(id)}#history">수집 이력 →</a></p>`;
+      <p class="note__links">${r ? `<button type="button" data-cve="${esc(id)}">CVE 상세 →</button>` : ""}<a href="archive.html?cve=${encodeURIComponent(id)}#history">수집 이력 →</a></p>
+      <article class="note"><p class="empty">Loading…</p></article>`;
     try {
       const res = await fetch(`content/notes/${id}.md`, { cache: "no-cache" });
       if (!res.ok) throw new Error(res.status);
-      $("noteBody").innerHTML = renderMd(await res.text());
-    } catch { $("noteBody").innerHTML = `<p class="empty">노트 본문을 불러오지 못했습니다.</p>`; }
+      const html = renderMd(await res.text());
+      if ($("noteModalId").textContent === id) $("noteModalBody").querySelector(".note").innerHTML = html;
+    } catch { $("noteModalBody").querySelector(".note").innerHTML = `<p class="empty">노트 본문을 불러오지 못했습니다.</p>`; }
+  }
+
+  function closeNote() {
+    if (!$("noteModal") || $("noteModal").hidden) return;
+    $("noteModal").hidden = true;
+    document.title = "Notes · sec-archive";
+    if (location.search) history.replaceState(null, "", "notes.html");
   }
 
   // CVE 상세 드로어 하단에 노트 링크 (노트가 있을 때만)
@@ -574,9 +583,16 @@
   const PAGE_ID = document.body.dataset.page || "dashboard";
   const closeMenu = () => { $("menu").hidden = true; $("menuBtn").setAttribute("aria-expanded", "false"); };
   const openContact = () => { closeMenu(); $("contactModal").hidden = $("scrim").hidden = false; $("contactClose").focus(); };
-  const closeOverlays = () => { $("drawer").hidden = $("contactModal").hidden = $("scrim").hidden = true; };
+  const closeOverlays = () => {
+    const noteOpen = $("noteModal") && !$("noteModal").hidden;
+    if (noteOpen && !$("drawer").hidden) { $("drawer").hidden = true; return; } // 노트 위에 뜬 CVE 상세만 닫기
+    closeNote();
+    $("drawer").hidden = $("contactModal").hidden = $("scrim").hidden = true;
+  };
 
   document.addEventListener("click", (e) => {
+    const note = e.target.closest("[data-note]");
+    if (note && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); openNote(note.dataset.note); return; }
     const proj = e.target.closest("[data-project]");
     if (proj) { openProject(proj.dataset.project); return; }
     const cve = e.target.closest("[data-cve]");
@@ -704,7 +720,12 @@
       state.projects = await getJSON("content/projects.json").catch(() => []);
       renderProjects();
     } else if (PAGE_ID === "notes") {
-      renderNotesPage();
+      await renderNotesPage();
+      window.addEventListener("popstate", () => {
+        const id = (new URLSearchParams(location.search).get("id") || "").toUpperCase();
+        if (id) openNote(id, false); else { closeNote(); $("drawer").hidden = $("scrim").hidden = true; }
+      });
+      $("noteClose").addEventListener("click", closeOverlays);
     }
   })();
 })();
