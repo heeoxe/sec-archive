@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 from . import ai, build_archive, priority
 from .common import (DATA, INDEX_DAYS, daily_path, days_ago_kst, is_empty, load_daily, load_json,
                      now_kst, save_json, today_kst, update_meta)
-from .sources import epss, ghsa, kev, nvd, vulnrichment
+from .sources import cvelist, epss, ghsa, kev, nvd, vulnrichment
 
 SEEN = DATA / "cve" / "seen.json"     # {cve_id: {"f": first_seen, "u": last_updated}}
 INDEX = DATA / "cve" / "index.json"
@@ -18,6 +18,7 @@ SOURCE_ORDER = ["nvd", "vulnrichment", "kev", "ghsa"]  # 텍스트 필드는 앞
 MAX_AI = 40
 PRIO_RANK = {"P1": 0, "P2": 1, "P3": 2, "P4": 3}
 TRACKED = ("title", "description", "vendor", "product", "published", "cwe", "refs", "scores", "sources")
+TMP_KEYS = ("cpe_vendor", "cpe_product")  # 병합 중에만 쓰고 저장하지 않음
 
 
 def fill(rec: dict, part: dict):
@@ -48,12 +49,22 @@ class PriorStore:
         return copy.deepcopy(rec) if rec else None
 
 
+def _neg_id(cid: str) -> tuple:
+    _, y, n = cid.split("-")
+    return (-int(y), -int(n))
+
+
+def _neg_date(d: str) -> int:
+    return -int((d or "0").replace("-", ""))
+
+
 def slim(rec: dict) -> dict:
     s = rec.get("scores", {})
     return {
         "id": rec["id"], "title": rec.get("title"), "vendor": rec.get("vendor"),
         "product": rec.get("product"), "cvss": s.get("cvss"), "epss": s.get("epss"),
         "kev": bool(s.get("kev")), "priority": rec["computed"]["priority"],
+        "published": rec.get("published"),
         "first_seen": rec["first_seen"], "last_updated": rec["last_updated"],
         "tags": (rec.get("ai") or {}).get("tags", []),
     }
@@ -82,6 +93,8 @@ def main():
         try:
             per_source[name] = jobs[name]()
             status[name] = {"ok": True, "count": len(per_source[name])}
+            if name == "vulnrichment" and vulnrichment.LAST["truncated"]:
+                status[name]["truncated"] = True  # 상한에 걸려 일부 누락 가능 → 화면에 경고
         except Exception as e:  # 한 출처 실패가 전체를 막지 않게
             per_source[name] = {}
             status[name] = {"ok": False, "error": f"{type(e).__name__}: {e}"[:200]}
@@ -95,6 +108,35 @@ def main():
             fill(rec, part)
             rec["sources"].append(name)
 
+    # 1-1) 벤더 보완: 벤더가 빈 CVE는 CVE List(CNA 원문)에서, 그래도 없으면 NVD CPE에서 채움
+    #      30일 목록에 벤더 없이 남아 있는 예전 CVE도 같이 보완 대상에 넣음 (하루 상한 내에서 점차 채워짐)
+    seen = load_json(SEEN, {})
+    prior_store = PriorStore()
+    index_rows = load_json(INDEX, [])
+    need = {cid for cid, r in fresh.items() if is_empty(r.get("vendor"))}
+    need |= {r["id"] for r in index_rows if not r.get("vendor")}
+    try:
+        found, cut = cvelist.fetch(need)
+        for cid, part in found.items():
+            if cid not in fresh:  # 오늘 수집분이 아닌 예전 CVE: 이전 레코드 기준으로 보완
+                prior = prior_store.get(cid, seen.get(cid))
+                if not prior:
+                    continue
+                fresh[cid] = {"id": cid, "sources": []}
+            fill(fresh[cid], part)
+            fresh[cid]["sources"].append("cvelist")
+        status["cvelist"] = {"ok": True, "count": len(found), **({"truncated": True} if cut else {})}
+    except Exception as e:
+        status["cvelist"] = {"ok": False, "error": f"{type(e).__name__}: {e}"[:200]}
+    print(f"[cvelist] {status['cvelist']}")
+    for r in fresh.values():
+        if is_empty(r.get("vendor")) and r.get("cpe_vendor"):
+            r["vendor"] = r["cpe_vendor"]
+            if is_empty(r.get("product")):
+                r["product"] = r.get("cpe_product")
+        for k in TMP_KEYS:
+            r.pop(k, None)
+
     # 2) EPSS
     try:
         scores = epss.fetch(fresh.keys())
@@ -106,8 +148,6 @@ def main():
     print(f"[epss] {status['epss']}")
 
     # 3) 이전 레코드와 병합, 변경 없는 재수집은 제외
-    seen = load_json(SEEN, {})
-    prior_store = PriorStore()
     changed = []
     for cid, new in fresh.items():
         prior = prior_store.get(cid, seen.get(cid))
@@ -125,8 +165,8 @@ def main():
         rec["computed"] = priority.compute(rec)
         changed.append(rec)
 
-    # 3-1) EPSS 주간 갱신: 30일 목록 중 오늘 안 바뀐 CVE의 EPSS를 다시 조회
-    #      우선순위가 바뀐 건만 스냅샷으로 저장하고, 나머지는 index의 epss 값만 갱신
+    # 3-1) EPSS 주간 갱신: 30일 목록 중 오늘 안 바뀜 CVE의 EPSS를 다시 조회
+    #      우선순위가 바뀜 건만 스냅샷으로 저장하고, 나머지는 index의 epss 값만 갱신
     epss_only = {}
     if args.refresh_epss or now_kst().weekday() == 0:
         changed_ids = {r["id"] for r in changed}
@@ -180,16 +220,18 @@ def main():
 
     cutoff = days_ago_kst(INDEX_DAYS)
     index = {r["id"]: r for r in load_json(INDEX, [])}
+    for cid, row in index.items():  # 예전 index 행에 published가 없으면 이전 레코드에서 채움 (1회성 이전)
+        if "published" not in row:
+            prior = prior_store.get(cid, seen.get(cid))
+            row["published"] = (prior or {}).get("published")
     for r in changed:
         index[r["id"]] = slim(r)
     for cid, v in epss_only.items():
         if cid in index:
             index[cid]["epss"] = v
     rows = [r for r in index.values() if r["last_updated"] >= cutoff]
-    # 정렬: 우선순위 ↑, 최근 갱신 ↓, ID ↓ (stable sort 3단)
-    rows.sort(key=lambda r: r["id"], reverse=True)
-    rows.sort(key=lambda r: r["last_updated"], reverse=True)
-    rows.sort(key=lambda r: PRIO_RANK[r["priority"]])
+    # 정렬: 우선순위 ↑, 처음 수집일 ↓, CVE 번호 ↓ (번호는 문자열이 아닌 숫자로 비교)
+    rows.sort(key=lambda r: (PRIO_RANK[r["priority"]], _neg_date(r["first_seen"]), *_neg_id(r["id"])))
     save_json(INDEX, rows)
 
     status["cve_changed"] = {"ok": True, "count": len(changed)}
