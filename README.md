@@ -1,0 +1,33 @@
+# sec-archive
+
+매일 07:00 KST에 CVE(NVD·CISA KEV·Vulnrichment·GitHub Advisory + EPSS)와 보안 뉴스(RSS)를 수집해 `data/`에 누적합니다.
+
+## 구조
+```
+collector/            수집기 (python -m collector.collect_cve / collect_news)
+  sources/            출처별 fetch → {cve_id: 부분 레코드}
+  priority.py         자체 우선순위(P1~P4) 로직
+  ai.py               Claude 요약 (P1/P2 CVE, 신규 뉴스)
+config/news_sources.json   RSS 목록
+data/
+  meta.json           마지막 실행, 출처별 성공/실패
+  cve/index.json      최근 30일 목록(화면용)
+  cve/YYYY/MM/DATE.json  그날 신규/변경 레코드 전체
+  cve/seen.json       {id: {f: first_seen, u: last_updated}} — 이전 레코드 위치
+  news/...            동일 구조 (본문 미저장)
+```
+
+## Secrets
+| 이름 | 필수 | 용도 |
+|---|---|---|
+| `NVD_API_KEY` | 권장 | NVD rate limit 완화 |
+| `ANTHROPIC_API_KEY` | 선택 | 없으면 AI 요약 생략 |
+
+`GITHUB_TOKEN`은 Actions 기본 토큰 사용. 모델은 `AI_MODEL` 환경변수로 변경.
+
+## 로컬 실행
+```
+pip install -r requirements.txt
+python -m collector.collect_cve --lookback-days 2 --no-ai
+python -m collector.collect_news --no-ai
+```
