@@ -290,13 +290,12 @@ button.menu__item { text-align: left; }
 .note-row.is-draft .row__title { color: var(--muted); }
 .note-row small { font-size: 12px; background: var(--card); border-radius: 3px; padding: 2px 6px; vertical-align: 3px; }
 .note-row .row__cves { gap: 4px; align-items: center; }
-.note__meta { max-width: 760px; }
 .note__live { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 20px; }
 .note__links { display: flex; gap: 16px; margin-top: 12px; font-size: 14px; }
 .note__links a, .note__links button { text-decoration: underline; text-underline-offset: 3px; }
 .d-note { text-decoration: underline; text-underline-offset: 3px; }
-.note { max-width: 760px; margin-top: 40px; font-size: 16px; line-height: 1.7; }
-.note h2 { font-size: 28px; font-weight: 400; letter-spacing: -0.03em; margin: 48px 0 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+.note { margin-top: 32px; font-size: 16px; line-height: 1.7; }
+.note h2 { font-size: 24px; font-weight: 400; letter-spacing: -0.03em; margin: 40px 0 12px; padding-top: 16px; border-top: 1px solid var(--line); }
 .note h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; margin: 28px 0 8px; }
 .note h4 { font-size: 16px; font-weight: 500; margin: 20px 0 6px; }
 .note p, .note ul, .note ol, .note blockquote, .note pre, .note__table { margin: 0 0 14px; }
@@ -312,7 +311,9 @@ button.menu__item { text-align: left; }
 .note table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .note th, .note td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
 .note th { font-weight: 400; color: #555; }
-.note__back { max-width: 760px; margin-top: 48px; font-size: 14px; }
-.note__back a { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 860px) { .note__live { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .note-row .tag { background: var(--card); }
+/* 노트 팝업: 화면 가운데, 내용만 스크롤 (드로어 z-index 50 보다 아래라 CVE 상세가 위에 뜸) */
+.modal--note { z-index: 45; width: min(880px, calc(100% - 16px)); max-height: calc(100vh - 32px); display: flex; flex-direction: column; }
+.modal__scroll { overflow-y: auto; padding: 28px 32px 48px; }
+@media (max-width: 560px) { .modal__scroll { padding: 20px 16px 40px; } }
