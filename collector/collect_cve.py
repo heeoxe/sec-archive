@@ -8,8 +8,8 @@ import sys
 from datetime import datetime, timedelta, timezone
 
 from . import ai, build_archive, priority
-from .common import (DATA, INDEX_DAYS, daily_path, days_ago_kst, is_empty, load_json, now_kst,
-                     save_json, today_kst, update_meta)
+from .common import (DATA, INDEX_DAYS, daily_path, days_ago_kst, is_empty, load_daily, load_json,
+                     now_kst, save_json, today_kst, update_meta)
 from .sources import epss, ghsa, kev, nvd, vulnrichment
 
 SEEN = DATA / "cve" / "seen.json"     # {cve_id: {"f": first_seen, "u": last_updated}}
@@ -43,7 +43,7 @@ class PriorStore:
             return None
         date = entry["u"]
         if date not in self.cache:
-            self.cache[date] = {r["id"]: r for r in load_json(daily_path("cve", date), [])}
+            self.cache[date] = {r["id"]: r for r in load_daily("cve", date)}
         rec = self.cache[date].get(cid)
         return copy.deepcopy(rec) if rec else None
 
@@ -176,7 +176,7 @@ def main():
 
     for r in changed:
         seen[r["id"]] = {"f": r["first_seen"], "u": today}
-    save_json(SEEN, seen, compact=True)
+    save_json(SEEN, seen)
 
     cutoff = days_ago_kst(INDEX_DAYS)
     index = {r["id"]: r for r in load_json(INDEX, [])}

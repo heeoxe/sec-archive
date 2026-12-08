@@ -90,7 +90,7 @@ def main():
     keep_from = days_ago_kst(SEEN_KEEP_DAYS)
     seen = {k: v for k, v in seen.items() if v >= keep_from}
     seen.update({n["id"]: today for n in new})
-    save_json(SEEN, seen, compact=True)
+    save_json(SEEN, seen)
 
     cutoff = days_ago_kst(INDEX_DAYS)
     index = {n["id"]: n for n in load_json(INDEX, [])}
