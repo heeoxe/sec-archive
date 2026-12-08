@@ -44,9 +44,12 @@
     "title": "Detection-as-Code",
     "subtitle": "내부 정보 유출 시나리오 탐지 룰 (Sigma)",
     "category": "Detection Engineering",
-    "status": "Planned",
-    "period": "",
-    "stack": ["Sigma", "Python", "Sample logs"],
-    "summary": "생성형 AI를 활용한 내부 정보 탈취 시나리오를 범용 Sigma 룰로 작성하고, 가짜 로그로 탐지·오탐 테스트를 자동화한다."
+    "status": "Building",
+    "period": "2026.12 –",
+    "stack": ["Sigma", "pySigma", "GitHub Actions"],
+    "summary": "CVE 노트에서 나온 탐지 아이디어와 내부 정보 탈취 시나리오를 범용 Sigma 룰로 작성하고, 룰마다 탐지·오탐 가짜 로그를 붙여 GitHub Actions로 자동 검증한다. 첫 묶음: CVE-2026-145693 이후 메일 유출 행위(외부 전달 규칙, 사서함 전달, 메일 숨김) 3개.",
+    "links": [
+      { "label": "Repository", "url": "https://github.com/heeoxe/detection-rules" }
+    ]
   }
 ]
