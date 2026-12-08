@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes · sec-archive</title>
+<meta name="description" content="Daily CVE & security news archive">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="notes">
+<header class="top">
+  <button class="pill" id="menuBtn" aria-expanded="false">Menu</button>
+  <a class="logo" href="./">sec<span>—</span>archive</a>
+  <span class="pill pill--static" id="lastRun">—</span>
+</header>
+
+<nav class="menu" id="menu" hidden>
+  <a href="./#dashboard" class="menu__item" data-sec="dashboard">Dashboard</a>
+  <a href="./#cve" class="menu__item" data-sec="cve">CVE</a>
+  <a href="./#news" class="menu__item" data-sec="news">News</a>
+  <span class="menu__sep"></span>
+  <a href="projects.html" class="menu__item">Projects</a>
+  <a href="notes.html" class="menu__item is-active">Notes</a>
+  <a href="archive.html" class="menu__item">Archive</a>
+  <button type="button" class="menu__item" id="contactBtn">Contact</button>
+</nav>
+
+<main>
+  <section class="sec sec--first" id="notes">
+    <div class="sec__head">
+      <h2 id="noteHead">Notes</h2>
+      <span class="sec__count" id="noteCount">0</span>
+    </div>
+    <div id="noteList">
+      <p class="lead">P1 CVE를 골라 영향 범위, 악용 현황, 탐지 아이디어, 대응·조치 확인 방법을 정리한 노트입니다.</p>
+      <ul class="rows" id="noteRows"></ul>
+    </div>
+    <div id="noteView" hidden>
+      <div class="note__meta" id="noteMeta"></div>
+      <article class="note" id="noteBody"></article>
+      <p class="note__back"><a href="notes.html">← 노트 목록</a></p>
+    </div>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer" hidden>
+  <div class="drawer__bar">
+    <span class="mono" id="drawerId"></span>
+    <button class="pill" id="drawerClose">Close</button>
+  </div>
+  <div class="drawer__body" id="drawerBody"></div>
+</aside>
+
+<div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle" hidden>
+  <div class="drawer__bar">
+    <span id="contactTitle">Contact</span>
+    <button class="pill" id="contactClose">Close</button>
+  </div>
+  <div class="modal__body">
+    <div class="contact__name">조희연 <span>Cho Heeyeon</span></div>
+    <div class="contact__role">Security Manager</div>
+    <ul class="contact__links">
+      <li><span>Email</span><a id="mailLink" href="#">—</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/%ED%9D%AC%EC%97%B0-%EC%A1%B0-b7a726372" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+    </ul>
+  </div>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+
+<footer class="foot">
+  <span>sec-archive · Notes</span>
+  <a href="#">Back to top ↑</a>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

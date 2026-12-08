@@ -19,7 +19,16 @@ data/
     manifest.json     데이터가 있는 날짜 목록
     stats.json        날짜별 집계 (우선순위·KEV·벤더·CWE·뉴스)
     history/NN.json   CVE별 저장 날짜 (CVE 번호 끝 두 자리로 분할)
+content/
+  projects.json       Projects 페이지
+  notes/index.json    CVE 분석 노트 목록 (수동 관리)
+  notes/CVE-*.md      노트 본문 — _template.md 복사해서 작성
 ```
+
+## CVE 분석 노트 추가
+1. `content/notes/_template.md`를 `content/notes/CVE-YYYY-NNNNN.md`로 복사해 작성
+2. `content/notes/index.json`에 `{ "id", "title", "date", "status": "Draft|Published", "tags" }` 추가
+3. 노트가 있는 CVE는 상세 드로어에 "분석 노트" 링크가 자동으로 붙음
 
 ## Secrets
 | 이름 | 필수 | 용도 |

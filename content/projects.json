@@ -31,10 +31,13 @@
     "title": "P1 CVE 대응 노트",
     "subtitle": "악용 확인 취약점의 영향 분석 · 탐지 아이디어 · 대응 절차",
     "category": "Vulnerability Analysis",
-    "status": "Planned",
-    "period": "",
+    "status": "Building",
+    "period": "2026.12 –",
     "stack": ["KEV", "SSVC", "ATT&CK"],
-    "summary": "sec-archive에서 P1로 분류된 CVE를 골라 공격 흐름, 영향 범위, 로그 관점의 탐지 포인트, 패치 전 임시 완화책을 정리한다."
+    "summary": "sec-archive에서 P1로 분류된 CVE를 골라 공격 흐름, 영향 범위, 로그 관점의 탐지 포인트, 패치 전 임시 완화책을 정리한다.",
+    "links": [
+      { "label": "Notes", "url": "https://heeoxe.github.io/sec-archive/notes.html" }
+    ]
   },
   {
     "id": "detection-as-code",
