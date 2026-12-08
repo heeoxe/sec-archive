@@ -1,56 +1,66 @@
 {
   "schema_version": 1,
-  "last_run": "2026-12-08T01:22:59Z",
+  "last_run": "2026-12-08T02:06:43Z",
   "sources": {
     "nvd": {
       "ok": true,
       "count": 925,
-      "at": "2026-12-08T01:22:58Z"
+      "at": "2026-12-08T02:06:40Z"
     },
     "vulnrichment": {
       "ok": true,
       "count": 1470,
-      "at": "2026-12-08T01:22:58Z"
+      "at": "2026-12-08T02:06:40Z"
     },
     "kev": {
       "ok": true,
       "count": 1,
-      "at": "2026-12-08T01:22:58Z"
+      "at": "2026-12-08T02:06:40Z"
     },
     "ghsa": {
       "ok": true,
       "count": 18,
-      "at": "2026-12-08T01:22:58Z"
+      "at": "2026-12-08T02:06:40Z"
     },
     "epss": {
       "ok": true,
       "count": 1679,
-      "at": "2026-12-08T01:22:58Z"
+      "at": "2026-12-08T02:06:40Z"
     },
     "cve_changed": {
       "ok": true,
-      "count": 2003,
-      "at": "2026-12-08T01:22:58Z"
+      "count": 0,
+      "at": "2026-12-08T02:06:40Z"
     },
     "news:BleepingComputer": {
       "ok": true,
-      "count": 15,
-      "at": "2026-12-08T01:22:59Z"
+      "count": 1,
+      "at": "2026-12-08T02:06:43Z"
     },
     "news:The Hacker News": {
       "ok": true,
-      "count": 30,
-      "at": "2026-12-08T01:22:59Z"
+      "count": 0,
+      "at": "2026-12-08T02:06:43Z"
     },
     "news:SecurityWeek": {
       "ok": true,
-      "count": 10,
-      "at": "2026-12-08T01:22:59Z"
+      "count": 0,
+      "at": "2026-12-08T02:06:43Z"
     },
     "news_new": {
       "ok": true,
-      "count": 55,
-      "at": "2026-12-08T01:22:59Z"
+      "count": 41,
+      "at": "2026-12-08T02:06:43Z"
+    },
+    "news:보안뉴스 사건·사고": {
+      "ok": true,
+      "count": 20,
+      "at": "2026-12-08T02:06:43Z"
+    },
+    "news:보안뉴스 IT·과학": {
+      "ok": true,
+      "count": 20,
+      "at": "2026-12-08T02:06:43Z"
     }
   }
 }
