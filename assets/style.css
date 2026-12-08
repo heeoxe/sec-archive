@@ -15,7 +15,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; } /* sticky 헤더 높이만큼 앵커 위치 보정 */
 body {
   font: 400 16px/1.5 var(--sans);
   letter-spacing: -0.01em;
