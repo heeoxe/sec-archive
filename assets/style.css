@@ -70,8 +70,8 @@ button.menu__item { text-align: left; }
   grid-template-rows: repeat(3, minmax(160px, auto));
   grid-template-areas:
     "p1   prio board today  status"
-    "p1   prio board vendor status"
-    "epss epss board vendor tvendor";
+    "p1   prio board tvendor status"
+    "epss epss board tvendor vendor";
 }
 .tile {
   background: var(--bg); border-radius: var(--r); padding: 18px 20px;
@@ -268,14 +268,14 @@ button.menu__item { text-align: left; }
     grid-template-rows: none;
     grid-template-areas:
       "p1 prio board" "p1 prio board" "today status board"
-      "vendor status tvendor" "vendor epss epss";
+      "tvendor status vendor" "tvendor epss epss";
   }
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .list--scroll { flex: none; max-height: 220px; } /* 행 높이가 고정되지 않는 배치에서는 높이를 직접 지정 */
+  .list--scroll { min-height: 220px; } /* 행 높이가 내용에 따라 정해지는 배치: 최소 높이를 주고 남는 칸은 채움 */
 }
 @media (max-width: 860px) {
   .bento-wrap { padding: 16px; }
-  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "p1 prio" "board board" "today status" "vendor status" "epss epss" "tvendor tvendor"; }
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "p1 prio" "board board" "today status" "tvendor status" "epss epss" "vendor vendor"; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pgrid { grid-template-columns: minmax(0, 1fr); }
   .atiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -288,6 +288,7 @@ button.menu__item { text-align: left; }
 }
 @media (max-width: 560px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
+  .tile__mid { font-size: 40px; } /* 좁은 화면에서 Today 숫자가 칸을 넘지 않게 */
   .search { min-width: 0; width: 100%; }
 }
 
