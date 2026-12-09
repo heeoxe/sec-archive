@@ -104,9 +104,11 @@ def http_get(url, params=None, headers=None, retries=3, timeout=30):
     h.update(headers or {})
     for i in range(retries):
         r = requests.get(url, params=params, headers=h, timeout=timeout)
-        if r.status_code in (429, 500, 502, 503, 504) and i < retries - 1:
+        # NVD는 요청 한도를 넘으면 429가 아니라 403을 돌려줌 → NVD에 한해 403도 잠시 쉬었다 재시도
+        throttled = r.status_code in (429, 500, 502, 503, 504) or (r.status_code == 403 and "nvd.nist.gov" in url)
+        if throttled and i < retries - 1:
             wait = r.headers.get("Retry-After")
-            time.sleep(int(wait) if wait and wait.isdigit() else 5 * (i + 1))
+            time.sleep(int(wait) if wait and wait.isdigit() else (30 if r.status_code == 403 else 5) * (i + 1))
             continue
         r.raise_for_status()
         return r
