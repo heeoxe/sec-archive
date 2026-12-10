@@ -257,6 +257,12 @@ button.menu__item { text-align: left; }
 .d-cell--hl { background: var(--accent); }
 .d-refs a { display: block; font-size: 13px; color: #555; padding: 4px 0; border-bottom: 1px solid var(--line); word-break: break-all; }
 .d-refs a:hover { color: var(--fg); }
+.d-muted { font-size: 13px; color: var(--muted); }
+.d-pre { white-space: pre-line; font-size: 14px; max-height: 320px; overflow-y: auto; } /* CVE 원문의 줄바꿈 유지, 길면 스크롤 */
+.d-block .d-ai + .d-ai, .d-block .d-ai + .d-refs, .d-block .d-refs + div { margin-top: 8px; }
+.d-refs--adv a { color: var(--fg); }
+.d-block .htable { margin-top: 0; }
+.d-block .htable small { color: #555; }
 
 /* ── footer ───────────────────────── */
 .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 96px var(--pad) 0; padding: 16px 0 24px; border-top: 1px solid var(--line); font-size: 13px; color: #555; }
