@@ -1,7 +1,9 @@
 """Archive 집계: 일별 파일 → manifest / stats / history 샤드.
 
 data/archive/
-  manifest.json            {"generated", "dates": [{"date", "cve", "news"}]}  날짜 목록
+  manifest.json            {"generated", "dates": [{"date", "cve", "cve_new", "cve_pub", "news"}]}  날짜 목록
+                           cve: 그날 저장된 전체(처음 수집 + 기존 갱신), cve_new: 처음 수집,
+                           cve_pub: 처음 수집 중 최근 2일 안에 공개된 것(= 그날의 신규 공개)
   stats.json               {"days": {date: {...}}}                            날짜별 집계
   history/NN.json          {cve_id: [date, ...]}                              CVE가 저장된 날짜들 (NN = 번호 끝 두 자리)
 
@@ -13,6 +15,7 @@ import argparse
 import gzip
 import json
 from collections import Counter
+from datetime import date as _date, timedelta
 
 from .common import DATA, bundle_path, days_ago_kst, load_daily, load_json, save_json, utc_iso
 
@@ -84,9 +87,11 @@ def day_stats(date: str, cves: list, news: list) -> dict:
     prio_new = Counter((r.get("computed") or {}).get("priority", "P4") for r in cves if r.get("first_seen") == date)
     vendors = Counter(r["vendor"] for r in cves if r.get("vendor"))
     cwes = Counter(c for r in cves for c in (r.get("cwe") or []))
+    since = (_date.fromisoformat(date) - timedelta(days=2)).isoformat()
     return {
         "cve_total": len(cves),
         "cve_new": sum(1 for r in cves if r.get("first_seen") == date),
+        "cve_pub": sum(1 for r in cves if r.get("first_seen") == date and (r.get("published") or "") >= since),
         "prio": {p: prio.get(p, 0) for p in ("P1", "P2", "P3", "P4")},          # 그날 저장된 전체(신규+변경)
         "prio_new": {p: prio_new.get(p, 0) for p in ("P1", "P2", "P3", "P4")},  # 그날 처음 수집된 것만
         "kev_new": sum(1 for r in cves if (r.get("scores") or {}).get("kev_date_added") == date),
@@ -105,7 +110,8 @@ def main(full: bool = False):
     all_dates = sorted(set(cve_files) | set(news_files) | bundled)
 
     recent = days_ago_kst(1)
-    todo = [d for d in all_dates if full or d not in stats or d >= recent]
+    # cve_pub이 없는 예전 집계도 다시 계산 (필드 추가 이전 날짜 1회성 보정)
+    todo = [d for d in all_dates if full or d not in stats or d >= recent or "cve_pub" not in stats[d]]
 
     shard_updates = {}
     for d in todo:
@@ -118,7 +124,8 @@ def main(full: bool = False):
     stats = {d: stats[d] for d in all_dates if d in stats}
     save_json(ARCH / "stats.json", {"generated": utc_iso(), "days": stats})
 
-    manifest = [{"date": d, "cve": stats[d]["cve_total"], "news": stats[d]["news"]} for d in all_dates if d in stats]
+    manifest = [{"date": d, "cve": stats[d]["cve_total"], "cve_new": stats[d].get("cve_new"),
+                 "cve_pub": stats[d].get("cve_pub"), "news": stats[d]["news"]} for d in all_dates if d in stats]
     save_json(ARCH / "manifest.json", {"generated": utc_iso(), "dates": manifest})
 
     for shard, ids in shard_updates.items():
