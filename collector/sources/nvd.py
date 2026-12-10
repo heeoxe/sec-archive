@@ -6,6 +6,7 @@ from datetime import datetime
 from ..common import http_get
 
 NVD_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
+ADVISORY_TAGS = {"Vendor Advisory", "Patch", "Mitigation"}
 
 
 def _fmt(dt: datetime) -> str:
@@ -73,6 +74,9 @@ def fetch(start_utc: datetime, end_utc: datetime) -> dict:
                 "published": (c.get("published") or "")[:10],
                 "cwe": cwes,
                 "refs": [r["url"] for r in c.get("references", [])][:10],
+                # NVD가 '벤더 권고·패치·완화' 태그를 붙인 링크만 따로 (상세 패널의 조치 방안에 먼저 표시)
+                "advisories": [r["url"] for r in c.get("references", [])
+                               if set(r.get("tags") or []) & ADVISORY_TAGS][:5],
                 "scores": {"cvss": score, "cvss_vector": vec},
             }
         per_page = j.get("resultsPerPage", 0)

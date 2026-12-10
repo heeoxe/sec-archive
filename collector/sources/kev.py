@@ -21,6 +21,7 @@ def fetch(since_date: str) -> dict:
                 "kev_date_added": v.get("dateAdded"),
                 "kev_due_date": v.get("dueDate"),
                 "kev_ransomware": v.get("knownRansomwareCampaignUse") == "Known",
+                "kev_action": v.get("requiredAction"),   # CISA가 요구하는 조치 문구
             },
         }
     return out
