@@ -394,6 +394,13 @@
         ${cell("Impact", ssvc.technical_impact)}
       </div></div>
       <div id="noteSlot"></div>
+      <div class="d-block"><h4>조치 방안</h4>
+        ${s.kev_action ? `<div class="d-ai"><b>CISA 요구 조치</b>${s.kev_due_date ? ` · 기한 ${esc(s.kev_due_date)}` : ""}<br>${esc(s.kev_action)}</div>` : ""}
+        ${(r.advisories || []).length ? `<div class="d-refs d-refs--adv">${r.advisories.map(safeUrl).filter(Boolean)
+          .map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">벤더 권고·패치 ↗ ${esc(u)}</a>`).join("")}</div>` : ""}
+        <div id="fixSlot"><p class="d-muted">CVE 원문에서 해결책을 확인하는 중…</p></div>
+      </div>
+      <div class="d-block"><h4>영향 대상</h4><div id="affSlot"><p class="d-muted">불러오는 중…</p></div></div>
       ${c.priority_reason ? `<div class="d-block"><h4>우선순위 근거</h4><p>${esc(c.priority_reason)}</p></div>` : ""}
       ${r.ai?.summary_ko ? `<div class="d-block"><h4>AI 요약 · ${esc(r.ai.model || "")}</h4><div class="d-ai">${esc(r.ai.summary_ko)}</div></div>` : ""}
       ${r.description ? `<div class="d-block"><h4>Description</h4><p>${esc(r.description)}</p></div>` : ""}
@@ -402,7 +409,52 @@
         ${esc((r.cwe || []).join(", "))} ${r.sources ? "· src " + esc(r.sources.join(", ")) : ""}</p></div>
       ${(r.refs || []).length ? `<div class="d-block d-refs"><h4>References</h4>${r.refs.map(safeUrl).filter(Boolean)
         .map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a>`).join("")}</div>` : ""}`;
-    if (r.id) attachNoteLink(r.id);
+    if (r.id) { attachNoteLink(r.id); attachCveRecord(r.id, !!(s.kev_action || (r.advisories || []).length)); }
+  }
+
+  // CVE 공식 레코드(CVE List)를 브라우저에서 바로 읽어 영향 제품·버전과 해결책/우회책을 표시 (저장하지 않음)
+  const cveRecP = {};
+  const getCveRecord = (id) => (cveRecP[id] ||= (async () => {
+    const [, y, n] = id.split("-");
+    const res = await fetch(`https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/${y}/${Math.floor(+n / 1000)}xxx/${id}.json`);
+    if (!res.ok) throw new Error(res.status);
+    return res.json();
+  })());
+  const verText = (v) => {
+    const base = !v.version || v.version === "-" || v.version === "0" || v.version === "*" ? "" : v.version;
+    if (v.lessThan) return `${base || "처음"} ~ ${v.lessThan} 미만`;
+    if (v.lessThanOrEqual) return `${base || "처음"} ~ ${v.lessThanOrEqual} 이하`;
+    return base || "버전 정보 없음";
+  };
+  async function attachCveRecord(id, hasFix) {
+    let cna;
+    try { cna = (await getCveRecord(id)).containers?.cna || {}; }
+    catch { cna = null; }
+    if ($("drawerBody").querySelector("#affSlot") === null || !$("drawerId").textContent.startsWith(id)) return; // 다른 CVE로 바뀐 경우
+    const aff = $("affSlot"), fix = $("fixSlot");
+    if (!cna) {
+      aff.innerHTML = `<p class="d-muted">CVE 원문을 불러오지 못했습니다.</p>`;
+      fix.innerHTML = hasFix ? "" : `<p class="d-muted">조치 정보가 없습니다. 아래 References의 벤더 링크를 확인하세요.</p>`;
+      return;
+    }
+    // 커밋 해시 범위(versionType git, 예: Linux 커널)는 읽기 어려워 제외하고, 버전 번호 범위가 있는 항목을 우선 표시
+    const readable = (cna.affected || []).map((a) => ({ ...a, versions: (a.versions || []).filter((v) => v.versionType !== "git") }))
+      .filter((a, _, all) => a.versions.length || !all.some((x) => x.versions.length) );
+    const rows = readable.slice(0, 20).map((a) => {
+      const all = a.versions.filter((v) => v.status !== "unaffected").map(verText);
+      const vs = all.length > 6 ? [...all.slice(0, 6), `외 ${all.length - 6}개`] : all;
+      const fixed = a.versions.filter((v) => v.status === "unaffected")
+        .map((v) => (v.lessThan || v.lessThanOrEqual ? verText(v) : v.version)).filter(Boolean).slice(0, 8);
+      const vtxt = vs.length ? vs.join(", ") : a.defaultStatus === "affected" ? "전체 (기본값: 영향 있음)" : "버전 정보 없음";
+      return `<tr><td>${esc([a.vendor, a.product].filter((x) => x && x !== "n/a").join(" · ") || "–")}</td><td>${esc(vtxt)}${fixed.length ? `<br><small>수정/영향 없음: ${esc(fixed.join(", "))}</small>` : ""}</td></tr>`;
+    });
+    aff.innerHTML = rows.length ? `<table class="htable"><thead><tr><th>제품</th><th>영향 버전</th></tr></thead><tbody>${rows.join("")}</tbody></table>`
+      : `<p class="d-muted">등록 기관이 영향 제품을 적지 않았습니다.</p>`;
+    const texts = (arr) => (arr || []).map((x) => (x.value || "").replace(/\n\s*\n+/g, "\n").trim()).filter(Boolean); // 연속 빈 줄 정리
+    const sol = texts(cna.solutions), wa = texts(cna.workarounds);
+    fix.innerHTML = (sol.length ? `<div class="d-ai d-pre"><b>해결책 (CVE 원문)</b><br>${sol.map(esc).join("<br>")}</div>` : "")
+      + (wa.length ? `<div class="d-ai d-pre"><b>우회책 (CVE 원문)</b><br>${wa.map(esc).join("<br>")}</div>` : "")
+      || (hasFix ? "" : `<p class="d-muted">조치 정보가 없습니다. 아래 References의 벤더 링크를 확인하세요.</p>`);
   }
 
   /* ── archive ───────────────────────── */
