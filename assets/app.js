@@ -499,12 +499,16 @@
     $("archCwe").innerHTML = li(top((b) => b.cwe));
   }
 
+  // 날짜 칩: 숫자는 그날 신규 공개 CVE, 마우스를 올리면 처음 수집·기존 갱신까지 표시
+  const dayTip = (d) => d.cve_pub == null ? `저장 ${d.cve.toLocaleString()}`
+    : `신규 공개 ${d.cve_pub.toLocaleString()} · 처음 수집 ${d.cve_new.toLocaleString()} · 기존 갱신 ${(d.cve - d.cve_new).toLocaleString()}`;
+
   function renderDateList() {
     const A = state.arch, byMonth = {};
     for (const d of [...A.dates].reverse()) (byMonth[d.date.slice(0, 7)] ||= []).push(d);
     $("dateList").innerHTML = Object.entries(byMonth).map(([m, ds]) => `
       <div class="month"><span>${m.replace("-", ".")}</span><div class="chips">
-        ${ds.map((d) => `<button class="chip ${d.date === A.date ? "is-on" : ""}" data-date="${d.date}">${d.date.slice(8)}<small>${d.cve.toLocaleString()}</small></button>`).join("")}
+        ${ds.map((d) => `<button class="chip ${d.date === A.date ? "is-on" : ""}" data-date="${d.date}" title="${dayTip(d)}">${d.date.slice(8)}<small>${(d.cve_pub ?? d.cve).toLocaleString()}</small></button>`).join("")}
       </div></div>`).join("") || `<p class="empty--box">아직 보관된 날짜가 없습니다. 매일 07:00 수집 후 자동으로 추가됩니다.</p>`;
   }
 
@@ -544,7 +548,8 @@
     if (A.date !== date) return; // 그 사이 다른 날짜를 누른 경우
     A.recs = Object.fromEntries(cves.map((r) => [r.id, r]));
     A.cards = cves.map(toRow).sort((a, b) => PRANK[a.priority] - PRANK[b.priority] || idNum(b.id) - idNum(a.id));
-    $("browseCveCount").textContent = `· ${A.cards.length.toLocaleString()}`;
+    const day = A.dates.find((x) => x.date === date) || {};
+    $("browseCveCount").textContent = `· 저장 ${A.cards.length.toLocaleString()}` + (day.cve_pub != null ? ` (신규 공개 ${day.cve_pub.toLocaleString()} · 기존 갱신 ${(day.cve - day.cve_new).toLocaleString()})` : "");
     $("browseNewsCount").textContent = `· ${news.length}`;
     renderArchCards();
     $("archNews").innerHTML = news.map(newsRowHTML).join("") || `<li class="empty">이 날 수집된 뉴스가 없습니다.</li>`;
