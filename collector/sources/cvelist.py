@@ -5,7 +5,7 @@ NVD는 분석 전까지 벤더 정보가 비어 있고 제목 필드도 없다. 
 """
 from concurrent.futures import ThreadPoolExecutor
 
-from ..common import http_get
+from ..common import http_get, pick_affected
 
 RAW = "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves"
 MAX_IDS = 3000
@@ -24,8 +24,7 @@ def _one(cid: str):
     except Exception:
         return cid, None
     cna = j.get("containers", {}).get("cna", {})
-    aff = next((a for a in cna.get("affected") or []
-                if str(a.get("vendor", "")).strip().lower() not in EMPTY), {})
+    aff = pick_affected(cna)
     rec = {
         "title": cna.get("title"),
         "vendor": (aff.get("vendor") or "").strip() or None,

@@ -128,3 +128,17 @@ def update_meta(results: dict):
 
 def is_empty(v) -> bool:
     return v is None or v == "" or v == [] or v == {}
+
+
+NO_VENDOR = {"", "n/a", "unknown", "unspecified"}
+
+
+def pick_affected(cna: dict) -> dict:
+    """CVE 레코드 affected 목록에서 대표 제품 1개 선택.
+
+    CNA가 '영향 없음' 제품을 앞에 적는 경우가 있음 (예: Palo Alto는 Cloud NGFW를 영향 없음으로 맨 앞에 둠)
+    → 실제로 영향 있는 항목을 우선하고, 영향 표시가 아예 없는 레코드(예: Mozilla는 수정 버전만 적음)는 첫 항목을 씀.
+    """
+    cands = [a for a in cna.get("affected") or [] if str(a.get("vendor") or "").strip().lower() not in NO_VENDOR]
+    hit = lambda a: a.get("defaultStatus") == "affected" or any(v.get("status") == "affected" for v in a.get("versions") or [])
+    return next((a for a in cands if hit(a)), cands[0] if cands else {})

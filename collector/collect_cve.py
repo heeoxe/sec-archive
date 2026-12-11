@@ -6,6 +6,7 @@ import argparse
 import copy
 import sys
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from . import ai, build_archive, priority
 from .common import (DATA, INDEX_DAYS, daily_path, days_ago_kst, is_empty, load_daily, load_json,
@@ -70,12 +71,49 @@ def slim(rec: dict) -> dict:
     }
 
 
+FIXES = Path(__file__).parent / "fixes_product_2026-12.json"
+
+
+def apply_product_fixes():
+    """1회성 보정: 대표 제품을 '영향 없음' 항목으로 잘못 고른 기존 레코드 수정 (pick_affected 도입 전 수집분).
+    파일 형식 {cve_id: [잘못된 제품, 올바른 제품]}. 저장된 값이 잘못된 값일 때만 바꾸므로 여러 번 실행돼도 안전. 30일이 지나면 이 함수와 파일은 삭제해도 됨."""
+    fixes = load_json(FIXES, {})
+    if not fixes:
+        return
+    seen = load_json(SEEN, {})
+    by_date = {}
+    for cid, f in fixes.items():
+        if cid in seen:
+            by_date.setdefault(seen[cid]["u"], {})[cid] = f
+    n = 0
+    for date, fx in by_date.items():
+        rows = load_daily("cve", date)
+        hit = False
+        for r in rows:
+            f = fx.get(r["id"])
+            if f and r.get("product") == f[0]:
+                r["product"] = f[1]
+                hit = True
+                n += 1
+        if hit:
+            save_json(daily_path("cve", date), rows)
+    index = load_json(INDEX, [])
+    if any(r["id"] in fixes and r.get("product") == fixes[r["id"]][0] for r in index):
+        for r in index:
+            f = fixes.get(r["id"])
+            if f and r.get("product") == f[0]:
+                r["product"] = f[1]
+        save_json(INDEX, index)
+    print(f"[fix] product 보정 {n}건")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lookback-days", type=int, default=2)
     ap.add_argument("--no-ai", action="store_true")
     ap.add_argument("--refresh-epss", action="store_true", help="30일 목록 전체 EPSS 재조회 (기본: 매주 월요일)")
     args = ap.parse_args()
+    apply_product_fixes()
 
     today = today_kst()
     since_date = days_ago_kst(args.lookback_days)

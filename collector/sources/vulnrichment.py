@@ -1,7 +1,7 @@
 """CISA Vulnrichment: since 이후 커밋에서 변경된 CVE 파일만 읽어 SSVC/ADP 정보 추출."""
 from concurrent.futures import ThreadPoolExecutor
 
-from ..common import gh_headers, http_get
+from ..common import gh_headers, http_get, pick_affected
 
 REPO = "cisagov/vulnrichment"
 API = f"https://api.github.com/repos/{REPO}"
@@ -56,7 +56,7 @@ def _parse(j: dict):
         take_cvss(adp.get("metrics"))
     take_cvss(cna.get("metrics"))
 
-    affected = (cna.get("affected") or [{}])[0]
+    affected = pick_affected(cna)
     desc = next((d["value"] for d in cna.get("descriptions", []) if d.get("lang", "").startswith("en")), None)
     cwes = sorted({
         d["cweId"]
