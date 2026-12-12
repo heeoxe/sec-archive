@@ -474,10 +474,12 @@
     const map = new Map();
     for (const d of days) {
       const k = weekly ? weekStart(d) : d, st = A.stats[d];
-      const b = map.get(k) || { key: k, prio: {}, cve_new: 0, kev_new: 0, news: 0, vendors: {}, cwe: {} };
-      sumInto(b.prio, st.prio_new || {});
-      b.cve_new += st.cve_new || 0; b.kev_new += st.kev_new || 0; b.news += st.news || 0;
-      sumInto(b.vendors, st.vendors); sumInto(b.cwe, st.cwe);
+      // 신규 공개 기준(*_pub). 예전 집계에 없으면 처음 수집 기준으로 대체
+      const b = map.get(k) || { key: k, prio: {}, cve_pub: 0, cve_new: 0, kev_new: 0, news: 0, vendors: {}, cwe: {} };
+      sumInto(b.prio, st.prio_pub || st.prio_new || {});
+      b.cve_pub += st.cve_pub ?? st.cve_new ?? 0; b.cve_new += st.cve_new || 0;
+      b.kev_new += st.kev_new || 0; b.news += st.news || 0;
+      sumInto(b.vendors, st.vendors_pub || st.vendors); sumInto(b.cwe, st.cwe_pub || st.cwe);
       map.set(k, b);
     }
     return { buckets: [...map.values()], weekly };
@@ -485,13 +487,13 @@
 
   function renderTrends() {
     const A = state.arch, { buckets, weekly } = archBuckets();
-    const tot = buckets.reduce((t, b) => ({ cve: t.cve + b.cve_new, p1: t.p1 + (b.prio.P1 || 0), p2: t.p2 + (b.prio.P2 || 0), kev: t.kev + b.kev_new, news: t.news + b.news }), { cve: 0, p1: 0, p2: 0, kev: 0, news: 0 });
+    const tot = buckets.reduce((t, b) => ({ cve: t.cve + b.cve_pub, p1: t.p1 + (b.prio.P1 || 0), p2: t.p2 + (b.prio.P2 || 0), kev: t.kev + b.kev_new, news: t.news + b.news }), { cve: 0, p1: 0, p2: 0, kev: 0, news: 0 });
     const tile = (k, v, acc) => `<div class="atile ${acc ? "atile--accent" : ""}"><small>${k}</small><b>${v.toLocaleString()}</b></div>`;
-    $("archTiles").innerHTML = tile("신규 CVE", tot.cve) + tile("P1 신규", tot.p1, true) + tile("P2 신규", tot.p2) + tile("KEV 등재", tot.kev) + tile("뉴스", tot.news);
+    $("archTiles").innerHTML = tile("신규 공개 CVE", tot.cve) + tile("P1 신규", tot.p1, true) + tile("P2 신규", tot.p2) + tile("KEV 등재", tot.kev) + tile("뉴스", tot.news);
 
     const keys = A.scope === "hi" ? ["P1", "P2"] : ["P1", "P2", "P3", "P4"];
     $("chartLegend").innerHTML = keys.map((k) => `<span><i style="background:${PCOLOR[k]}"></i>${k}</span>`).join("")
-      + `<span style="margin-left:auto">${weekly ? "주별 · 신규 CVE" : "일별 · 신규 CVE"}</span>`;
+      + `<span style="margin-left:auto">${weekly ? "주별 · 신규 공개 CVE" : "일별 · 신규 공개 CVE"}</span>`;
 
     const plot = $("chartPlot");
     if (!buckets.length) { plot.innerHTML = `<div class="chart-empty">아직 집계된 날짜가 없습니다.</div>`; }
@@ -501,7 +503,7 @@
       const step = Math.pow(10, Math.floor(Math.log10(max))), nice = Math.ceil(max / step) * step;
       const slot = (W - L) / buckets.length, bw = Math.max(2, Math.min(28, slot - 4));
       const y = (v) => T + (H - T - B) * (1 - v / nice);
-      let svg = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${weekly ? "주별" : "일별"} 신규 CVE 우선순위별 막대 차트">`;
+      let svg = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${weekly ? "주별" : "일별"} 신규 공개 CVE 우선순위별 막대 차트">`;
       for (const g of [0, nice / 2, nice]) {
         svg += `<line x1="${L}" x2="${W}" y1="${y(g)}" y2="${y(g)}" stroke="#333" stroke-width="1"/><text x="${L - 6}" y="${y(g) + 4}" text-anchor="end">${Math.round(g).toLocaleString()}</text>`;
       }
@@ -527,7 +529,7 @@
         if (!t) { tip.hidden = true; return; }
         const b = buckets[+t.dataset.bi];
         tip.innerHTML = `<b>${weekly ? b.key + " 주" : b.key}</b><br>` + keys.map((k) => `${k} ${b.prio[k] || 0}`).join(" · ")
-          + `<br>신규 ${b.cve_new} · KEV ${b.kev_new} · 뉴스 ${b.news}`;
+          + `<br>신규 공개 ${b.cve_pub} · 처음 수집 ${b.cve_new}<br>KEV ${b.kev_new} · 뉴스 ${b.news}`;
         tip.hidden = false;
         const box = $("trendChart").getBoundingClientRect();
         tip.style.left = Math.min(e.clientX - box.left + 12, box.width - tip.offsetWidth - 8) + "px";
@@ -540,8 +542,8 @@
     $("tableBtn").classList.toggle("is-on", A.table);
     $("tableBtn").textContent = A.table ? "표 닫기" : "표로 보기";
     if (A.table) {
-      $("chartTable").innerHTML = `<table><thead><tr><th>${weekly ? "주 시작일" : "날짜"}</th><th>신규</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>KEV</th><th>뉴스</th></tr></thead><tbody>`
-        + buckets.map((b) => `<tr><td class="mono">${b.key}</td><td>${b.cve_new}</td><td>${b.prio.P1 || 0}</td><td>${b.prio.P2 || 0}</td><td>${b.prio.P3 || 0}</td><td>${b.prio.P4 || 0}</td><td>${b.kev_new}</td><td>${b.news}</td></tr>`).join("")
+      $("chartTable").innerHTML = `<table><thead><tr><th>${weekly ? "주 시작일" : "날짜"}</th><th>신규 공개</th><th>처음 수집</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>KEV</th><th>뉴스</th></tr></thead><tbody>`
+        + buckets.map((b) => `<tr><td class="mono">${b.key}</td><td>${b.cve_pub}</td><td>${b.cve_new}</td><td>${b.prio.P1 || 0}</td><td>${b.prio.P2 || 0}</td><td>${b.prio.P3 || 0}</td><td>${b.prio.P4 || 0}</td><td>${b.kev_new}</td><td>${b.news}</td></tr>`).join("")
         + `</tbody></table>`;
     }
 
