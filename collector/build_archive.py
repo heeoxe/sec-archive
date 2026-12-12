@@ -5,6 +5,7 @@ data/archive/
                            cve: 그날 저장된 전체(처음 수집 + 기존 갱신), cve_new: 처음 수집,
                            cve_pub: 처음 수집 중 최근 2일 안에 공개된 것(= 그날의 신규 공개)
   stats.json               {"days": {date: {...}}}                            날짜별 집계
+                           *_pub(prio_pub, vendors_pub, cwe_pub): 신규 공개 기준 — Archive Trends가 사용
   history/NN.json          {cve_id: [date, ...]}                              CVE가 저장된 날짜들 (NN = 번호 끝 두 자리)
 
 증분 처리: 오늘·어제 날짜와 아직 집계되지 않은 날짜만 다시 계산한다.
@@ -88,10 +89,16 @@ def day_stats(date: str, cves: list, news: list) -> dict:
     vendors = Counter(r["vendor"] for r in cves if r.get("vendor"))
     cwes = Counter(c for r in cves for c in (r.get("cwe") or []))
     since = (_date.fromisoformat(date) - timedelta(days=2)).isoformat()
+    # 신규 공개: 그날 처음 수집 + 최근 2일 안에 공개 (예전 CVE가 뒤늦게 대량 유입돼도 추이가 튀지 않게 Trends는 이 기준 사용)
+    pub = [r for r in cves if r.get("first_seen") == date and (r.get("published") or "") >= since]
+    prio_pub = Counter((r.get("computed") or {}).get("priority", "P4") for r in pub)
     return {
         "cve_total": len(cves),
         "cve_new": sum(1 for r in cves if r.get("first_seen") == date),
-        "cve_pub": sum(1 for r in cves if r.get("first_seen") == date and (r.get("published") or "") >= since),
+        "cve_pub": len(pub),
+        "prio_pub": {p: prio_pub.get(p, 0) for p in ("P1", "P2", "P3", "P4")},
+        "vendors_pub": dict(Counter(r["vendor"] for r in pub if r.get("vendor")).most_common(TOP_N)),
+        "cwe_pub": dict(Counter(c for r in pub for c in (r.get("cwe") or [])).most_common(TOP_N)),
         "prio": {p: prio.get(p, 0) for p in ("P1", "P2", "P3", "P4")},          # 그날 저장된 전체(신규+변경)
         "prio_new": {p: prio_new.get(p, 0) for p in ("P1", "P2", "P3", "P4")},  # 그날 처음 수집된 것만
         "kev_new": sum(1 for r in cves if (r.get("scores") or {}).get("kev_date_added") == date),
@@ -110,8 +117,8 @@ def main(full: bool = False):
     all_dates = sorted(set(cve_files) | set(news_files) | bundled)
 
     recent = days_ago_kst(1)
-    # cve_pub이 없는 예전 집계도 다시 계산 (필드 추가 이전 날짜 1회성 보정)
-    todo = [d for d in all_dates if full or d not in stats or d >= recent or "cve_pub" not in stats[d]]
+    # 신규 공개 집계(prio_pub)가 없는 예전 집계도 다시 계산 (필드 추가 이전 날짜 1회성 보정)
+    todo = [d for d in all_dates if full or d not in stats or d >= recent or "prio_pub" not in stats[d]]
 
     shard_updates = {}
     for d in todo:
