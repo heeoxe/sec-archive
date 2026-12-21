@@ -10,7 +10,7 @@
     cves: [], news: [], projects: [], meta: {}, detail: {},
     filter: "all", q: "", shown: PAGE,
     newsQ: "", newsShown: NEWS_PAGE,
-    arch: { dates: [], stats: {}, range: 28, scope: "hi", table: false, recs: {}, cards: [], shown: PAGE, files: {} },
+    arch: { dates: [], stats: {}, pub: {}, kev: {}, range: 28, scope: "hi", table: false, recs: {}, cards: [], shown: PAGE, files: {} },
   };
   const $ = (id) => document.getElementById(id);
 
@@ -44,10 +44,13 @@
     const c = state.cves;
     const today = c.reduce((m, r) => (r.first_seen > m ? r.first_seen : m), "");
     const cnt = Object.fromEntries(PRIO.map((p) => [p, c.filter((r) => r.priority === p).length]));
-    // Today: 처음 수집한 CVE 중 최근 2일 안에 공개된 것만 "신규 공개"로 셈 (나머지는 예전 CVE를 이번에 처음 수집한 것)
+    // Today: 이번 수집에서 가장 많이 들어온 공개일(UTC)을 기준일로 잡고, 그날 공개된 CVE 수를 셈
+    //        (아침 7시 KST 수집 = UTC 전날 공개분. 수집이 늦어져도 공개일 기준이라 숫자가 흔들리지 않음)
     const firstToday = c.filter((r) => r.first_seen === today);
-    const since = today ? addDays(today, -2) : "";
-    const newPub = firstToday.filter((r) => r.published && r.published >= since).length;
+    const pubCnt = firstToday.reduce((m, r) => { if (r.published) m[r.published] = (m[r.published] || 0) + 1; return m; }, {});
+    const pubDay = Object.entries(pubCnt).sort((a, b) => b[1] - a[1] || b[0].localeCompare(a[0]))[0]?.[0] || "";
+    const pubRows = c.filter((r) => r.published === pubDay);
+    const oldFirst = firstToday.filter((r) => !r.published || r.published < addDays(pubDay, -1)).length;
 
     const board = c.filter((r) => r.priority === "P1")
       .sort((a, b) => b.last_updated.localeCompare(a.last_updated)).slice(0, 8);
@@ -56,7 +59,7 @@
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     const vendors = countVendors(c.filter((r) => r.vendor)).slice(0, 5);
     // 오늘 신규 CVE의 벤더 전체. 벤더 정보가 없는 CVE는 Unknown으로 묶어 맨 아래에 둠
-    const todayVendors = countVendors(c.filter((r) => r.first_seen === today))
+    const todayVendors = countVendors(pubRows)
       .sort((x, y) => (x[0] === "Unknown") - (y[0] === "Unknown"));
     const todayVendorCount = todayVendors.filter(([v]) => v !== "Unknown").length;
 
@@ -87,9 +90,9 @@
         </ul>
       </div>
       <div class="tile t-today">
-        <span class="tile__label">Today · ${esc(mmdd(today)) || "–"} · 신규 공개</span>
-        <span class="tile__mid">+${newPub.toLocaleString()}</span>
-        <span class="tile__note">처음 수집 ${firstToday.length.toLocaleString()} (예전 CVE ${(firstToday.length - newPub).toLocaleString()} 포함)</span>
+        <span class="tile__label">Today · ${esc(mmdd(pubDay)) || "–"} 공개 (UTC)</span>
+        <span class="tile__mid">+${pubRows.length.toLocaleString()}</span>
+        <span class="tile__note">${esc(mmdd(today))} 수집 ${firstToday.length.toLocaleString()}건 중 예전 공개 CVE ${oldFirst.toLocaleString()}건 별도</span>
       </div>
       <div class="tile t-status">
         <span class="tile__label">Sources</span>
@@ -111,7 +114,7 @@
         </div>
       </div>
       <div class="tile t-tvendor">
-        <span class="tile__label">Today vendors · ${todayVendorCount}</span>
+        <span class="tile__label">Today vendors · ${esc(mmdd(pubDay))} 공개 · ${todayVendorCount}</span>
         <ul class="list list--sm list--scroll">
           ${todayVendors.map(([v, k]) => `<li><span>${esc(v)}</span><span>${k}</span></li>`).join("") || "<li><span>–</span></li>"}
         </ul>
@@ -464,8 +467,10 @@
   const sumInto = (a, b) => { for (const [k, v] of Object.entries(b || {})) a[k] = (a[k] || 0) + v; return a; };
 
   // 선택 기간의 날짜별 집계 → 버킷(일 또는 주) 배열
+  // 공개일(UTC) 기준 집계(stats.pub). KEV는 등재일 기준(stats.kev), 뉴스는 날짜별 집계(stats.days)에서 같은 날짜로 가져옴
   function archBuckets() {
-    const A = state.arch, all = Object.keys(A.stats).sort();
+    const A = state.arch, usePub = Object.keys(A.pub).length > 0;
+    const all = Object.keys(usePub ? A.pub : A.stats).sort();
     if (!all.length) return { buckets: [], weekly: false };
     const last = all[all.length - 1];
     const from = A.range ? addDays(last, -(A.range - 1)) : all[0];
@@ -473,13 +478,13 @@
     const weekly = A.range === 0 ? days.length > 42 : A.range > 42;
     const map = new Map();
     for (const d of days) {
-      const k = weekly ? weekStart(d) : d, st = A.stats[d];
-      // 신규 공개 기준(*_pub). 예전 집계에 없으면 처음 수집 기준으로 대체
-      const b = map.get(k) || { key: k, prio: {}, cve_pub: 0, cve_new: 0, kev_new: 0, news: 0, vendors: {}, cwe: {} };
-      sumInto(b.prio, st.prio_pub || st.prio_new || {});
-      b.cve_pub += st.cve_pub ?? st.cve_new ?? 0; b.cve_new += st.cve_new || 0;
-      b.kev_new += st.kev_new || 0; b.news += st.news || 0;
-      sumInto(b.vendors, st.vendors_pub || st.vendors); sumInto(b.cwe, st.cwe_pub || st.cwe);
+      const k = weekly ? weekStart(d) : d, st = A.stats[d] || {};
+      const pv = usePub ? A.pub[d] : { n: st.cve_pub ?? st.cve_new ?? 0, prio: st.prio_pub || st.prio_new, vendors: st.vendors_pub || st.vendors, cwe: st.cwe_pub || st.cwe };
+      const b = map.get(k) || { key: k, prio: {}, cve: 0, kev_new: 0, news: 0, vendors: {}, cwe: {} };
+      sumInto(b.prio, pv.prio || {});
+      b.cve += pv.n || 0;
+      b.kev_new += usePub ? A.kev[d] || 0 : st.kev_new || 0; b.news += st.news || 0;
+      sumInto(b.vendors, pv.vendors); sumInto(b.cwe, pv.cwe);
       map.set(k, b);
     }
     return { buckets: [...map.values()], weekly };
@@ -487,13 +492,13 @@
 
   function renderTrends() {
     const A = state.arch, { buckets, weekly } = archBuckets();
-    const tot = buckets.reduce((t, b) => ({ cve: t.cve + b.cve_pub, p1: t.p1 + (b.prio.P1 || 0), p2: t.p2 + (b.prio.P2 || 0), kev: t.kev + b.kev_new, news: t.news + b.news }), { cve: 0, p1: 0, p2: 0, kev: 0, news: 0 });
+    const tot = buckets.reduce((t, b) => ({ cve: t.cve + b.cve, p1: t.p1 + (b.prio.P1 || 0), p2: t.p2 + (b.prio.P2 || 0), kev: t.kev + b.kev_new, news: t.news + b.news }), { cve: 0, p1: 0, p2: 0, kev: 0, news: 0 });
     const tile = (k, v, acc) => `<div class="atile ${acc ? "atile--accent" : ""}"><small>${k}</small><b>${v.toLocaleString()}</b></div>`;
-    $("archTiles").innerHTML = tile("신규 공개 CVE", tot.cve) + tile("P1 신규", tot.p1, true) + tile("P2 신규", tot.p2) + tile("KEV 등재", tot.kev) + tile("뉴스", tot.news);
+    $("archTiles").innerHTML = tile("공개 CVE", tot.cve) + tile("P1", tot.p1, true) + tile("P2", tot.p2) + tile("KEV 등재", tot.kev) + tile("뉴스", tot.news);
 
     const keys = A.scope === "hi" ? ["P1", "P2"] : ["P1", "P2", "P3", "P4"];
     $("chartLegend").innerHTML = keys.map((k) => `<span><i style="background:${PCOLOR[k]}"></i>${k}</span>`).join("")
-      + `<span style="margin-left:auto">${weekly ? "주별 · 신규 공개 CVE" : "일별 · 신규 공개 CVE"}</span>`;
+      + `<span style="margin-left:auto">${weekly ? "주별" : "일별"} · 공개일(UTC) 기준 · 최근 하루는 집계 중</span>`;
 
     const plot = $("chartPlot");
     if (!buckets.length) { plot.innerHTML = `<div class="chart-empty">아직 집계된 날짜가 없습니다.</div>`; }
@@ -503,7 +508,7 @@
       const step = Math.pow(10, Math.floor(Math.log10(max))), nice = Math.ceil(max / step) * step;
       const slot = (W - L) / buckets.length, bw = Math.max(2, Math.min(28, slot - 4));
       const y = (v) => T + (H - T - B) * (1 - v / nice);
-      let svg = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${weekly ? "주별" : "일별"} 신규 공개 CVE 우선순위별 막대 차트">`;
+      let svg = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${weekly ? "주별" : "일별"} 공개 CVE 우선순위별 막대 차트">`;
       for (const g of [0, nice / 2, nice]) {
         svg += `<line x1="${L}" x2="${W}" y1="${y(g)}" y2="${y(g)}" stroke="#333" stroke-width="1"/><text x="${L - 6}" y="${y(g) + 4}" text-anchor="end">${Math.round(g).toLocaleString()}</text>`;
       }
@@ -529,7 +534,7 @@
         if (!t) { tip.hidden = true; return; }
         const b = buckets[+t.dataset.bi];
         tip.innerHTML = `<b>${weekly ? b.key + " 주" : b.key}</b><br>` + keys.map((k) => `${k} ${b.prio[k] || 0}`).join(" · ")
-          + `<br>신규 공개 ${b.cve_pub} · 처음 수집 ${b.cve_new}<br>KEV ${b.kev_new} · 뉴스 ${b.news}`;
+          + `<br>공개 ${b.cve.toLocaleString()} · KEV ${b.kev_new} · 뉴스 ${b.news}`;
         tip.hidden = false;
         const box = $("trendChart").getBoundingClientRect();
         tip.style.left = Math.min(e.clientX - box.left + 12, box.width - tip.offsetWidth - 8) + "px";
@@ -542,8 +547,8 @@
     $("tableBtn").classList.toggle("is-on", A.table);
     $("tableBtn").textContent = A.table ? "표 닫기" : "표로 보기";
     if (A.table) {
-      $("chartTable").innerHTML = `<table><thead><tr><th>${weekly ? "주 시작일" : "날짜"}</th><th>신규 공개</th><th>처음 수집</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>KEV</th><th>뉴스</th></tr></thead><tbody>`
-        + buckets.map((b) => `<tr><td class="mono">${b.key}</td><td>${b.cve_pub}</td><td>${b.cve_new}</td><td>${b.prio.P1 || 0}</td><td>${b.prio.P2 || 0}</td><td>${b.prio.P3 || 0}</td><td>${b.prio.P4 || 0}</td><td>${b.kev_new}</td><td>${b.news}</td></tr>`).join("")
+      $("chartTable").innerHTML = `<table><thead><tr><th>${weekly ? "주 시작일" : "날짜"}</th><th>공개</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>KEV</th><th>뉴스</th></tr></thead><tbody>`
+        + buckets.map((b) => `<tr><td class="mono">${b.key}</td><td>${b.cve}</td><td>${b.prio.P1 || 0}</td><td>${b.prio.P2 || 0}</td><td>${b.prio.P3 || 0}</td><td>${b.prio.P4 || 0}</td><td>${b.kev_new}</td><td>${b.news}</td></tr>`).join("")
         + `</tbody></table>`;
     }
 
@@ -553,16 +558,20 @@
     $("archCwe").innerHTML = li(top((b) => b.cwe));
   }
 
-  // 날짜 칩: 숫자는 그날 신규 공개 CVE, 마우스를 올리면 처음 수집·기존 갱신까지 표시
-  const dayTip = (d) => d.cve_pub == null ? `저장 ${d.cve.toLocaleString()}`
-    : `신규 공개 ${d.cve_pub.toLocaleString()} · 처음 수집 ${d.cve_new.toLocaleString()} · 기존 갱신 ${(d.cve - d.cve_new).toLocaleString()}`;
+  // 날짜 칩: 숫자는 그 날짜(UTC)에 공개된 CVE 수. 칩을 누르면 그날 수집한 레코드 목록
+  const pubN = (date) => state.arch.pub[date]?.n;
+  const dayTip = (d) => {
+    const n = pubN(d.date), saved = d.cve_new == null ? `저장 ${d.cve.toLocaleString()}`
+      : `처음 수집 ${d.cve_new.toLocaleString()} · 기존 갱신 ${(d.cve - d.cve_new).toLocaleString()}`;
+    return `${n == null ? "공개일 집계 전" : `${d.date} 공개 ${n.toLocaleString()}`} / 이 날 수집: ${saved}`;
+  };
 
   function renderDateList() {
     const A = state.arch, byMonth = {};
     for (const d of [...A.dates].reverse()) (byMonth[d.date.slice(0, 7)] ||= []).push(d);
     $("dateList").innerHTML = Object.entries(byMonth).map(([m, ds]) => `
       <div class="month"><span>${m.replace("-", ".")}</span><div class="chips">
-        ${ds.map((d) => `<button class="chip ${d.date === A.date ? "is-on" : ""}" data-date="${d.date}" title="${dayTip(d)}">${d.date.slice(8)}<small>${(d.cve_pub ?? d.cve).toLocaleString()}</small></button>`).join("")}
+        ${ds.map((d) => `<button class="chip ${d.date === A.date ? "is-on" : ""}" data-date="${d.date}" title="${dayTip(d)}">${d.date.slice(8)}<small>${pubN(d.date)?.toLocaleString() ?? "–"}</small></button>`).join("")}
       </div></div>`).join("") || `<p class="empty--box">아직 보관된 날짜가 없습니다. 매일 07:00 수집 후 자동으로 추가됩니다.</p>`;
   }
 
@@ -603,7 +612,7 @@
     A.recs = Object.fromEntries(cves.map((r) => [r.id, r]));
     A.cards = cves.map(toRow).sort((a, b) => PRANK[a.priority] - PRANK[b.priority] || idNum(b.id) - idNum(a.id));
     const day = A.dates.find((x) => x.date === date) || {};
-    $("browseCveCount").textContent = `· 저장 ${A.cards.length.toLocaleString()}` + (day.cve_pub != null ? ` (신규 공개 ${day.cve_pub.toLocaleString()} · 기존 갱신 ${(day.cve - day.cve_new).toLocaleString()})` : "");
+    $("browseCveCount").textContent = `· 이 날 수집 ${A.cards.length.toLocaleString()}` + (day.cve_new != null ? ` (처음 수집 ${day.cve_new.toLocaleString()} · 기존 갱신 ${(day.cve - day.cve_new).toLocaleString()})` : "");
     $("browseNewsCount").textContent = `· ${news.length}`;
     renderArchCards();
     $("archNews").innerHTML = news.map(newsRowHTML).join("") || `<li class="empty">이 날 수집된 뉴스가 없습니다.</li>`;
@@ -784,6 +793,8 @@
       ]);
       state.arch.dates = man.dates || [];
       state.arch.stats = st.days || {};
+      state.arch.pub = st.pub || {};
+      state.arch.kev = st.kev || {};
       $("archDays").textContent = `${state.arch.dates.length}d`;
       renderTrends(); renderDateList();
       if (state.arch.dates.length) selectDate(state.arch.dates[state.arch.dates.length - 1].date);
