@@ -1,4 +1,5 @@
 [
+  { "id": "CVE-2026-142748", "title": "NemesIIS · ASP.NET 런타임 컴파일 코드 삽입 RCE (+IIS2Bleed)", "date": "2026-12-21", "status": "Draft", "tags": [".NET", "IIS", "RCE", "Worm"] },
   { "id": "CVE-2026-0342", "title": "PAN-OS · SAML 서명 검증 미흡 (DoS·내부 요청 위조)", "date": "2026-12-11", "status": "Draft", "tags": ["PAN-OS", "SAML", "DoS", "SSRF"] },
   { "id": "CVE-2026-145693", "title": "Exchange Server · OWA 저장형 XSS (패치 전 완화)", "date": "2026-12-08", "status": "Draft", "tags": ["Exchange", "XSS", "Zero-day"] }
 ]
