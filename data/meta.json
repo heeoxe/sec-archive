@@ -1,83 +1,83 @@
 {
   "schema_version": 1,
-  "last_run": "2026-12-20T00:19:29Z",
+  "last_run": "2026-12-21T00:52:44Z",
   "sources": {
     "nvd": {
       "ok": true,
-      "count": 601,
-      "at": "2026-12-20T00:19:26Z"
+      "count": 522,
+      "at": "2026-12-21T00:52:41Z"
     },
     "vulnrichment": {
       "ok": true,
-      "count": 4979,
-      "at": "2026-12-20T00:19:26Z"
+      "count": 5480,
+      "at": "2026-12-21T00:52:41Z"
     },
     "kev": {
       "ok": true,
-      "count": 10,
-      "at": "2026-12-20T00:19:26Z"
+      "count": 0,
+      "at": "2026-12-21T00:52:41Z"
     },
     "ghsa": {
       "ok": true,
-      "count": 7,
-      "at": "2026-12-20T00:19:26Z"
+      "count": 0,
+      "at": "2026-12-21T00:52:41Z"
     },
     "epss": {
       "ok": true,
-      "count": 5361,
-      "at": "2026-12-20T00:19:26Z"
+      "count": 6065,
+      "at": "2026-12-21T00:52:41Z"
     },
     "cve_changed": {
       "ok": true,
-      "count": 5354,
-      "at": "2026-12-20T00:19:26Z"
+      "count": 6002,
+      "at": "2026-12-21T00:52:41Z"
     },
     "news:BleepingComputer": {
       "ok": true,
-      "count": 2,
-      "at": "2026-12-20T00:19:29Z"
+      "count": 1,
+      "at": "2026-12-21T00:52:44Z"
     },
     "news:The Hacker News": {
       "ok": true,
-      "count": 3,
-      "at": "2026-12-20T00:19:29Z"
+      "count": 0,
+      "at": "2026-12-21T00:52:44Z"
     },
     "news:SecurityWeek": {
       "ok": true,
-      "count": 2,
-      "at": "2026-12-20T00:19:29Z"
+      "count": 1,
+      "at": "2026-12-21T00:52:44Z"
     },
     "news_new": {
       "ok": true,
-      "count": 12,
-      "at": "2026-12-20T00:19:29Z"
+      "count": 5,
+      "at": "2026-12-21T00:52:44Z"
     },
     "news:보안뉴스 사건·사고": {
       "ok": true,
-      "count": 5,
-      "at": "2026-12-20T00:19:29Z"
+      "count": 3,
+      "at": "2026-12-21T00:52:44Z"
     },
     "news:보안뉴스 IT·과학": {
       "ok": true,
       "count": 0,
-      "at": "2026-12-20T00:19:29Z"
+      "at": "2026-12-21T00:52:44Z"
     },
     "archive": {
       "ok": true,
-      "count": 13,
+      "count": 14,
       "bundled": 0,
-      "at": "2026-12-20T00:19:29Z"
+      "at": "2026-12-21T00:52:44Z"
     },
     "cvelist": {
       "ok": true,
-      "count": 415,
-      "at": "2026-12-20T00:19:26Z"
+      "count": 725,
+      "at": "2026-12-21T00:52:41Z"
     },
     "epss_refresh": {
       "ok": true,
-      "count": 8066,
+      "count": 13405,
       "reprioritized": 0,
-      "at": "2026-12-14T09:47:55Z"
+      "at": "2026-12-21T00:52:41Z"
     }
   }
 }
