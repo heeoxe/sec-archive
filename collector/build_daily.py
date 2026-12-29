@@ -156,6 +156,7 @@ def build_one(date: str, no_ai: bool = False) -> dict:
             })
         except Exception as e:
             print(f"[daily] AI 실패: {e}")
+            brief["ai_error"] = f"{utc_iso()} {type(e).__name__}: {e}"[:400]  # 화면엔 안 씀, 원인 확인용
     if "ai" not in brief and (old.get("ai") or {}).get("headline"):
         brief["ai"] = old["ai"]  # AI 실패 시 이전 총평 유지
 
@@ -167,7 +168,10 @@ def build_one(date: str, no_ai: bool = False) -> dict:
     index.sort(key=lambda d: d["date"], reverse=True)
     save_json(OUT / "index.json", index, compact=False)
     print(f"[daily] {date} n={c['n']} P1={c['P1']} P2={c['P2']} KEV={c['kev']} up={c['up']} ai={'ai' in brief}")
-    return {"ok": True, "count": c["n"], "date": date}
+    out = {"ok": True, "count": c["n"], "date": date}
+    if brief.get("ai_error"):
+        out["ai_error"] = brief["ai_error"]
+    return out
 
 
 if __name__ == "__main__":
