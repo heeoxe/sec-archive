@@ -2,7 +2,7 @@ name: collect
 
 on:
   schedule:
-    - cron: "0 22 * * *"   # 매일 07:00 KST (UTC 22:00)
+    - cron: "13 0 * * *"   # 매일 09:13 KST (UTC 00:13)
   workflow_dispatch:
     inputs:
       lookback_days:
