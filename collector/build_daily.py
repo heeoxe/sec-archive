@@ -101,6 +101,8 @@ def build(date: str) -> dict:
     p2 = sorted((r for r in pub if r["priority"] == "P2"), key=key)
     up_from = {u[0]: u[1] for u in ups}
     up_rows = sorted((by_id[u[0]] for u in ups if u[0] not in {r["id"] for r in must}), key=key)
+    # 중요 CVE 기준 P1·P2 수 (그날 공개분 + 그날 KEV 등재 + 예전 CVE 격상, 화면 상한과 무관하게 전체)
+    imp = {r["id"]: r["priority"] for r in [*must, *up_rows, *p2]}
     candidates = must + up_rows[:MAX_LIST] + p2[:MAX_LIST]  # 화면의 '중요 CVE' 전체 = AI 설명 대상
 
     all_news = [n for n in load_json(DATA / "news" / "index.json", []) if (n.get("published") or "")[:10] == date]
@@ -111,7 +113,8 @@ def build(date: str) -> dict:
     return {
         "date": date,
         "generated": utc_iso(),
-        "counts": {"n": len(pub), **{p: prio.get(p, 0) for p in PRANK}, "kev": len(kev), "up": len(ups)},
+        "counts": {"n": len(pub), **{p: prio.get(p, 0) for p in PRANK}, "kev": len(kev), "up": len(ups),
+                   "imp_P1": sum(v == "P1" for v in imp.values()), "imp_P2": sum(v == "P2" for v in imp.values())},
         "vendors": dict(Counter(r["vendor"] for r in pub if r.get("vendor")).most_common(5)),
         "must": [_row(r) for r in must],
         "upgrades": [{**_row(r), "from": up_from[r["id"]], "published": r.get("published")} for r in up_rows[:MAX_LIST]],
@@ -158,7 +161,7 @@ def build_one(date: str, no_ai: bool = False) -> dict:
     index = [d for d in load_json(OUT / "index.json", []) if d["date"] != date]
     c = brief["counts"]
     index.append({"date": date, "headline": (brief.get("ai") or {}).get("headline", ""),
-                  "n": c["n"], "p1": c["P1"], "p2": c["P2"], "kev": c["kev"], "up": c["up"]})
+                  "n": c["n"], "p1": c["imp_P1"], "p2": c["imp_P2"], "kev": c["kev"], "up": c["up"]})
     index.sort(key=lambda d: d["date"], reverse=True)
     save_json(OUT / "index.json", index, compact=False)
     print(f"[daily] {date} n={c['n']} P1={c['P1']} P2={c['P2']} KEV={c['kev']} up={c['up']} ai={'ai' in brief}")
