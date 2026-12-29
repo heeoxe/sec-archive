@@ -149,10 +149,10 @@
     const tile = (k, v, acc) => `<div class="atile ${acc ? "atile--accent" : ""}"><small>${k}</small><b>${(v ?? 0).toLocaleString()}</b></div>`;
     const cveLi = (r) => {
       const sub = why[r.id] ? `<b>${esc(why[r.id])}</b>` : esc(r.title || "");
-      const old = r.from === "new" ? (r.published ? ` · ${r.published} 공개` : "") : r.from ? ` · ${r.from} → ${r.priority}` : "";
-      const meta = [r.vendor, r.product].filter(Boolean).join(" · ") + old + (r.kev ? " · KEV" : "");
+      const old = r.from === "new" ? (r.published ? `${r.published} 공개` : "") : r.from ? `${r.from} → ${r.priority}` : "";
+      const meta = [r.vendor, r.product, old, r.kev && "KEV"].filter(Boolean).join(" · ");
       return `<li><span class="prio prio--${esc(r.priority)}">${esc(r.priority)}</span>
-        <span><button class="mono" data-cve="${esc(r.id)}">${esc(r.id)}</button><small>${esc(meta)}</small><small>${sub}</small></span></li>`;
+        <span><button class="mono" data-cve="${esc(r.id)}">${esc(r.id)}</button><small>${esc(meta)}</small>${sub ? `<span class="dlist__why">${sub}</span>` : ""}</span></li>`;
     };
     const newsLi = (n) => {
       const u = safeUrl(n.url), t = esc(n.title_ko || n.title);
@@ -166,7 +166,7 @@
       ${ai?.headline ? `<blockquote class="daily__ai"><small>AI 총평</small><h3>${esc(ai.headline)}</h3>${ai.summary_ko ? `<p>${esc(ai.summary_ko)}</p>` : ""}</blockquote>` : ""}
       <div class="atiles">${tile(`${mmdd(b.date)} 공개 (UTC)`, c.n)}${tile("P1", c.imp_P1 ?? c.P1, true)}${tile("P2", c.imp_P2 ?? c.P2)}${tile("KEV 등재", c.kev)}${tile("예전 CVE 격상", c.up)}</div>
       <div class="daily__cols">
-        <div><h3 class="sub">중요 CVE <span>· ${all.length}</span></h3>
+        <div><h3 class="sub">주요 CVE <span>· ${all.length}</span></h3>
           <ul class="dlist">${rows.map(cveLi).join("") || `<li><span></span><span class="d-muted">P1·P2 해당 없음</span></li>`}</ul>
           ${all.length > 10 ? `<div class="pager"><button class="more" data-dmore>${state.daily.more ? "접기" : `더 보기 (+${all.length - 10})`}</button></div>` : ""}</div>
         <div>${ai?.news_trend?.length ? `<h3 class="sub">뉴스 동향 <span>· 기사 ${(b.news_total ?? 0).toLocaleString()}건 기준</span></h3>${Array.isArray(ai.news_trend)
