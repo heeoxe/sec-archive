@@ -1,4 +1,4 @@
-"""CVE 수집 → 출처 병합 → 이전 레코드와 병합 → 우선순위/AI → 일별 파일·index·seen 저장.
+"""CVE 수집 → 출처 병합 → 이전 레코드와 병합 → 우선순위 → 일별 파일·index·seen 저장.
 
 python -m collector.collect_cve [--lookback-days 2] [--no-ai]
 """
@@ -8,7 +8,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from . import ai, build_archive, priority
+from . import build_archive, priority
 from .common import (DATA, INDEX_DAYS, daily_path, days_ago_kst, is_empty, load_daily, load_json,
                      now_kst, save_json, today_kst, update_meta)
 from .sources import cvelist, epss, ghsa, kev, nvd, vulnrichment
@@ -17,7 +17,6 @@ SEEN = DATA / "cve" / "seen.json"     # {cve_id: {"f": first_seen, "u": last_upd
 INDEX = DATA / "cve" / "index.json"
 UPGRADES = DATA / "cve" / "upgrades.json"  # {수집일: [[cve_id, 이전 우선순위, 새 우선순위], ...]} 최근 14일 — 일일 브리프용
 SOURCE_ORDER = ["nvd", "vulnrichment", "kev", "ghsa"]  # 텍스트 필드는 앞 출처 우선
-MAX_AI = 100
 PRIO_RANK = {"P1": 0, "P2": 1, "P3": 2, "P4": 3}
 TRACKED = ("title", "description", "vendor", "product", "published", "cwe", "refs", "scores", "sources")
 TMP_KEYS = ("cpe_vendor", "cpe_product")  # 병합 중에만 쓰고 저장하지 않음
@@ -122,7 +121,7 @@ def apply_product_fixes():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lookback-days", type=int, default=2)
-    ap.add_argument("--no-ai", action="store_true")
+    ap.add_argument("--no-ai", action="store_true", help="(호환용) CVE별 AI 요약은 제거됨 — 일일 브리프에서만 AI 사용")
     ap.add_argument("--refresh-epss", action="store_true", help="30일 목록 전체 EPSS 재조회 (기본: 매주 월요일)")
     args = ap.parse_args()
     apply_product_fixes()
@@ -244,19 +243,6 @@ def main():
         except Exception as e:
             status["epss_refresh"] = {"ok": False, "error": f"{type(e).__name__}: {e}"[:200]}
         print(f"[epss_refresh] {status['epss_refresh']}")
-
-    # 4) AI 요약 (P1/P2, 미생성 건만)
-    if ai.enabled() and not args.no_ai:
-        targets = [r for r in changed if r["computed"]["priority"] in ("P1", "P2") and not r.get("ai")]
-        targets.sort(key=lambda r: PRIO_RANK[r["computed"]["priority"]])
-        done = 0
-        for r in targets[:MAX_AI]:
-            try:
-                r["ai"] = ai.summarize_cve(r)
-                done += 1
-            except Exception as e:
-                print(f"[ai] {r['id']} 실패: {e}")
-        status["ai_cve"] = {"ok": True, "count": done}
 
     # 5) 저장: 일별 파일(같은 날 재실행 시 병합) → seen → index
     dpath = daily_path("cve", today)
