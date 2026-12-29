@@ -10,6 +10,7 @@
     cves: [], news: [], projects: [], meta: {}, detail: {},
     filter: "all", q: "", shown: PAGE,
     newsQ: "", newsShown: NEWS_PAGE,
+    daily: { index: [], i: 0, files: {} },
     arch: { dates: [], stats: {}, pub: {}, kev: {}, range: 28, scope: "hi", table: false, recs: {}, cards: [], shown: PAGE, files: {} },
   };
   const $ = (id) => document.getElementById(id);
@@ -118,6 +119,53 @@
         <ul class="list list--sm list--scroll">
           ${todayVendors.map(([v, k]) => `<li><span>${esc(v)}</span><span>${k}</span></li>`).join("") || "<li><span>–</span></li>"}
         </ul>
+      </div>`;
+  }
+
+  /* ── daily brief ───────────────────────── */
+  // data/daily/index.json(최신순) + data/daily/<date>.json. 날짜는 공개일(UTC)
+  async function showDaily(i) {
+    const D = state.daily, d = D.index[i];
+    if (!d) { $("dailyBody").innerHTML = `<p class="empty--box">아직 생성된 일일 브리프가 없습니다. 다음 수집 후 만들어집니다.</p>`; return; }
+    D.i = i;
+    $("dailyDate").textContent = mmdd(d.date);
+    $("dailyPrev").disabled = i >= D.index.length - 1;
+    $("dailyNext").disabled = i <= 0;
+    const b = D.files[d.date] ||= await getJSON(`data/daily/${d.date}.json`).catch(() => null);
+    if (D.i !== i) return;
+    if (!b) { $("dailyBody").innerHTML = `<p class="empty">브리프를 불러오지 못했습니다.</p>`; return; }
+    renderDaily(b);
+  }
+
+  function renderDaily(b) {
+    const c = b.counts || {}, ai = b.ai;
+    const why = Object.fromEntries((ai?.picks || []).map((x) => [x.id, x.why]));
+    const pool = new Map([...(b.must || []), ...(b.upgrades || []), ...(b.p2 || [])].map((r) => [r.id, r]));
+    const order = [...Object.keys(why), ...(b.must || []).map((r) => r.id), ...(b.upgrades || []).map((r) => r.id), ...(b.p2 || []).map((r) => r.id)];
+    const rows = [...new Set(order)].filter((id) => pool.has(id)).slice(0, 10).map((id) => pool.get(id));
+    const tile = (k, v, acc) => `<div class="atile ${acc ? "atile--accent" : ""}"><small>${k}</small><b>${(v ?? 0).toLocaleString()}</b></div>`;
+    const cveLi = (r) => {
+      const sub = why[r.id] ? `<b>${esc(why[r.id])}</b>` : esc(r.title || "");
+      const meta = [r.vendor, r.product].filter(Boolean).join(" · ") + (r.from ? ` · ${r.from} → ${r.priority}` : "") + (r.kev ? " · KEV" : "");
+      return `<li><span class="prio prio--${esc(r.priority)}">${esc(r.priority)}</span>
+        <span><button class="mono" data-cve="${esc(r.id)}">${esc(r.id)}</button><small>${esc(meta)}</small><small>${sub}</small></span></li>`;
+    };
+    const newsLi = (n) => {
+      const u = safeUrl(n.url), t = esc(n.title_ko || n.title);
+      return `<li><span>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}</a>` : t}
+        <small>${esc(n.source || "")}</small>
+        ${n.summary_ko ? `<small>${esc(n.summary_ko)}</small>` : ""}
+        ${(n.related_cve || []).length ? `<small>${n.related_cve.map((x) => `<button class="mono" data-cve="${esc(x)}">${esc(x)}</button>`).join(" ")}</small>` : ""}</span></li>`;
+    };
+    $("dailyBody").innerHTML = `
+      ${ai?.headline ? `<div class="daily__ai"><h3>${esc(ai.headline)}</h3>${ai.summary_ko ? `<p>${esc(ai.summary_ko)}</p>` : ""}
+        <small>AI 총평 · ${esc(ai.model || "")} · ${esc(kst(ai.generated_at, { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }))} 생성</small></div>` : ""}
+      <div class="atiles">${tile(`${mmdd(b.date)} 공개 (UTC)`, c.n)}${tile("P1", c.P1, true)}${tile("P2", c.P2)}${tile("KEV 등재", c.kev)}${tile("우선순위 상승", c.up)}</div>
+      <div class="daily__cols">
+        <div><h3 class="sub">꼭 볼 CVE <span>· P1·KEV → 우선순위 상승 → P2</span></h3>
+          <ul class="dlist">${rows.map(cveLi).join("") || `<li><span></span><span class="d-muted">P1·P2 해당 없음</span></li>`}</ul></div>
+        <div><h3 class="sub">관련 뉴스 <span>· ${(b.news || []).length}</span></h3>
+          <ul class="dlist dlist--news">${(b.news || []).map(newsLi).join("") || `<li><span class="d-muted">이 날 공개된 뉴스가 없습니다.</span></li>`}</ul></div>
       </div>`;
   }
 
@@ -709,7 +757,7 @@
   }
 
   // 메뉴 활성 표시: 헤더 바로 아래를 지나고 있는 섹션을 따라감
-  const SECTIONS = ["dashboard", "cve", "news"];
+  const SECTIONS = ["dashboard", "daily", "cve", "news"];
   function updateActive() {
     let cur = SECTIONS[0];
     for (const id of SECTIONS) if ($(id).getBoundingClientRect().top <= 80) cur = id;
@@ -749,6 +797,8 @@
   }
 
   if (PAGE_ID === "dashboard") {
+    $("dailyPrev").addEventListener("click", () => showDaily(state.daily.i + 1));
+    $("dailyNext").addEventListener("click", () => showDaily(state.daily.i - 1));
     $("cveSearch").addEventListener("input", (e) => { state.q = e.target.value.trim(); state.shown = PAGE; renderCves(); });
     $("cveMore").addEventListener("click", () => { state.shown += PAGE; renderCves(); });
     $("cveLess").addEventListener("click", () => {
@@ -782,6 +832,8 @@
       state.cves = cves.value || [];
       state.news = news.value || [];
       renderBento(); renderCves(); renderNews();
+      state.daily.index = await getJSON("data/daily/index.json").catch(() => []);
+      await showDaily(0);
       // 다른 페이지에서 ./#cve 등으로 들어온 경우: 데이터 렌더 후 높이가 바뀌므로 다시 위치 맞춤
       const target = location.hash && document.getElementById(location.hash.slice(1));
       if (target) target.scrollIntoView({ behavior: "instant" });
