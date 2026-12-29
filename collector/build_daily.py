@@ -115,7 +115,17 @@ def build(date: str) -> dict:
 
 
 def main(date: str = None, no_ai: bool = False) -> dict:
-    date = date or base_date()
+    """기준일 브리프 생성. 날짜를 지정하지 않으면 전날 브리프도 숫자·목록을 다시 계산
+    (전날 마지막 몇 시간(UTC) 공개분은 이번 수집에서 들어오므로). 전날 AI 총평은 그대로 유지"""
+    if date is None:
+        prev = (datetime.fromisoformat(base_date()) - timedelta(days=1)).date().isoformat()
+        if (OUT / f"{prev}.json").exists():
+            build_one(prev, no_ai=True)
+        return build_one(base_date(), no_ai)
+    return build_one(date, no_ai)
+
+
+def build_one(date: str, no_ai: bool = False) -> dict:
     brief = build(date)
     cands = brief.pop("_candidates")
     titles = brief.pop("_news_titles")
