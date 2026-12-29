@@ -127,7 +127,7 @@
   async function showDaily(i) {
     const D = state.daily, d = D.index[i];
     if (!d) { $("dailyBody").innerHTML = `<p class="empty--box">아직 생성된 일일 브리프가 없습니다. 다음 수집 후 만들어집니다.</p>`; return; }
-    if (D.i !== i) D.more = false;  // 날짜를 바꾸면 접힌 상태로
+    if (D.i !== i) D.more = D.lateOpen = false;  // 날짜를 바꾸면 접힌 상태로
     D.i = i;
     $("dailyDate").textContent = mmdd(d.date);
     $("dailyPrev").disabled = i >= D.index.length - 1;
@@ -142,14 +142,19 @@
     const c = b.counts || {}, ai = b.ai;
     const why = Object.fromEntries([...(ai?.notes || []), ...(ai?.picks || [])].filter((x) => x.why).map((x) => [x.id, x.why]));
     const picked = (ai?.picks || []).map((x) => x.id);
-    const pool = new Map([...(b.must || []), ...(b.upgrades || []), ...(b.p2 || [])].map((r) => [r.id, r]));
-    const order = [...picked, ...(b.must || []).map((r) => r.id), ...(b.upgrades || []).map((r) => r.id), ...(b.p2 || []).map((r) => r.id)];
-    const all = [...new Set(order)].filter((id) => pool.has(id)).map((id) => pool.get(id));
+    // 예전 브리프는 from:"new"(예전 CVE 신규 수집)가 upgrades에 섞여 있음 → late로 분리
+    const lateRows = [...(b.late || []), ...(b.upgrades || []).filter((r) => r.from === "new")];
+    const pool = new Map([...(b.must || []), ...(b.upgrades || []).filter((r) => r.from !== "new"), ...(b.p2 || [])].map((r) => [r.id, r]));
+    const order = [...(b.must || []), ...(b.upgrades || []), ...(b.p2 || [])].map((r) => r.id);
+    // 정렬: 우선순위(P1 → P2)가 먼저, 같은 우선순위 안에서는 AI가 고른 것 → 원래 순서
+    const rank = (r) => PRANK[r.priority] * 2 + (picked.includes(r.id) ? 0 : 1);
+    const all = [...new Set(order)].filter((id) => pool.has(id)).map((id) => pool.get(id))
+      .map((r, i) => [r, i]).sort((x, y) => rank(x[0]) - rank(y[0]) || x[1] - y[1]).map(([r]) => r);
     const rows = state.daily.more ? all : all.slice(0, 10);
     const tile = (k, v, acc) => `<div class="atile ${acc ? "atile--accent" : ""}"><small>${k}</small><b>${(v ?? 0).toLocaleString()}</b></div>`;
     const cveLi = (r) => {
       const sub = why[r.id] ? `<b>${esc(why[r.id])}</b>` : esc(r.title || "");
-      const old = r.from === "new" ? (r.published ? `${r.published} 공개` : "") : r.from ? `${r.from} → ${r.priority}` : "";
+      const old = r.from === "new" || r.late ? (r.published ? `${r.published} 공개` : "") : r.from ? `${r.from} → ${r.priority}` : "";
       const meta = [r.vendor, r.product, old, r.kev && "KEV"].filter(Boolean).join(" · ");
       return `<li><span class="prio prio--${esc(r.priority)}">${esc(r.priority)}</span>
         <span><button class="mono" data-cve="${esc(r.id)}">${esc(r.id)}</button><small>${esc(meta)}</small>${sub ? `<span class="dlist__why">${sub}</span>` : ""}</span></li>`;
@@ -168,7 +173,10 @@
       <div class="daily__cols">
         <div><h3 class="sub">주요 CVE <span>· ${all.length}</span></h3>
           <ul class="dlist">${rows.map(cveLi).join("") || `<li><span></span><span class="d-muted">P1·P2 해당 없음</span></li>`}</ul>
-          ${all.length > 10 ? `<div class="pager"><button class="more" data-dmore>${state.daily.more ? "접기" : `더 보기 (+${all.length - 10})`}</button></div>` : ""}</div>
+          ${all.length > 10 ? `<div class="pager"><button class="more" data-dmore>${state.daily.more ? "접기" : `더 보기 (+${all.length - 10})`}</button></div>` : ""}
+          ${lateRows.length ? `<h3 class="sub daily__late">예전 CVE 신규 수집 <span>· ${(c.late ?? lateRows.length).toLocaleString()} · 공개는 예전이지만 이번에 처음 수집된 P1·P2 (CISA 재분석 등)</span></h3>
+            ${state.daily.lateOpen ? `<ul class="dlist">${lateRows.map((r) => cveLi({ ...r, late: true })).join("")}</ul>` : ""}
+            <div class="pager"><button class="more" data-dlate>${state.daily.lateOpen ? "접기" : "펼치기"}</button></div>` : ""}</div>
         <div>${ai?.news_trend?.length ? `<h3 class="sub">뉴스 동향 <span>· 기사 ${(b.news_total ?? 0).toLocaleString()}건 기준</span></h3>${Array.isArray(ai.news_trend)
             ? `<ul class="daily__trend">${ai.news_trend.map((t) => { const [h, ...r] = t.split(":"); return `<li>${r.length ? `<b>${esc(h)}</b>:${esc(r.join(":"))}` : esc(t)}</li>`; }).join("")}</ul>`
             : `<p class="daily__trend">${esc(ai.news_trend)}</p>`}` : ""}
@@ -806,8 +814,9 @@
 
   if (PAGE_ID === "dashboard") {
     $("dailyBody").addEventListener("click", (e) => {
-      if (!e.target.closest("[data-dmore]")) return;
-      state.daily.more = !state.daily.more;
+      if (e.target.closest("[data-dlate]")) state.daily.lateOpen = !state.daily.lateOpen;
+      else if (e.target.closest("[data-dmore]")) state.daily.more = !state.daily.more;
+      else return;
       showDaily(state.daily.i);
     });
     $("dailyPrev").addEventListener("click", () => showDaily(state.daily.i + 1));
