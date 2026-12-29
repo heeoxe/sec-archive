@@ -149,7 +149,7 @@
     const tile = (k, v, acc) => `<div class="atile ${acc ? "atile--accent" : ""}"><small>${k}</small><b>${(v ?? 0).toLocaleString()}</b></div>`;
     const cveLi = (r) => {
       const sub = why[r.id] ? `<b>${esc(why[r.id])}</b>` : esc(r.title || "");
-      const old = r.from === "new" ? ` · ${r.published || "예전"} 공개, 이번에 처음 수집` : r.from ? ` · ${r.from} → ${r.priority}` : "";
+      const old = r.from === "new" ? (r.published ? ` · ${r.published} 공개` : "") : r.from ? ` · ${r.from} → ${r.priority}` : "";
       const meta = [r.vendor, r.product].filter(Boolean).join(" · ") + old + (r.kev ? " · KEV" : "");
       return `<li><span class="prio prio--${esc(r.priority)}">${esc(r.priority)}</span>
         <span><button class="mono" data-cve="${esc(r.id)}">${esc(r.id)}</button><small>${esc(meta)}</small><small>${sub}</small></span></li>`;
