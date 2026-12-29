@@ -1,6 +1,6 @@
 {
   "date": "2026-12-19",
-  "generated": "2026-12-29T01:03:41Z",
+  "generated": "2026-12-29T01:14:20Z",
   "counts": {
     "n": 24,
     "P1": 0,
@@ -8,7 +8,9 @@
     "P3": 16,
     "P4": 8,
     "kev": 0,
-    "up": 6
+    "up": 6,
+    "imp_P1": 0,
+    "imp_P2": 6
   },
   "vendors": {
     "Hewlett Packard Enterprise (HPE)": 4,

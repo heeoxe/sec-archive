@@ -1,6 +1,6 @@
 {
   "date": "2026-12-21",
-  "generated": "2026-12-29T01:03:42Z",
+  "generated": "2026-12-29T01:14:20Z",
   "counts": {
     "n": 675,
     "P1": 3,
@@ -8,7 +8,9 @@
     "P3": 204,
     "P4": 396,
     "kev": 0,
-    "up": 79
+    "up": 79,
+    "imp_P1": 7,
+    "imp_P2": 129
   },
   "vendors": {
     "Apache Software Foundation": 30,
