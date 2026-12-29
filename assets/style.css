@@ -357,3 +357,4 @@ ul.daily__trend li::before { content: ""; position: absolute; left: 0; top: 14px
 ul.daily__trend b { font-weight: 500; color: var(--fg); }
 .dlist--news li { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 860px) { .daily__cols { grid-template-columns: minmax(0, 1fr); } }
+.daily__late { margin-top: 32px; }

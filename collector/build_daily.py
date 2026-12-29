@@ -20,6 +20,7 @@ OUT = DATA / "daily"
 PRANK = {"P1": 0, "P2": 1, "P3": 2, "P4": 3}
 MAX_LIST = 15   # 우선순위 상승·P2 각각 저장하는 최대 수 (P1·KEV는 전부)
 MAX_NEWS = 10
+MAX_LATE = 10   # 예전 CVE 신규 수집 중 AI 설명을 붙이는 수
 MAX_NEWS_AI = 60  # 뉴스 동향 요약에 넣는 그날 기사 제목 수
 GENERIC = {"inc", "inc.", "ltd", "ltd.", "llc", "corp", "corporation", "co.", "the", "project",
            "software", "systems", "networks", "foundation", "technologies", "group", "n/a"}
@@ -89,36 +90,39 @@ def build(date: str) -> dict:
            if u[0] in by_id and (by_id[u[0]].get("published") or "") < date]
     # 뒤늦게 처음 수집된 예전 CVE 중 P1·P2 (예: CISA가 2024년 CVE를 재분석해 KEV·SSVC를 붙여서 이번에 처음 들어온 경우)
     # 이전 레코드가 없어 '상승'으로는 잡히지 않으므로, 이 수집일에 처음 들어온 레코드에서 따로 찾음
+    # → 그날 소식이 아니라 '예전 CVE 신규 수집'으로 따로 묶음 (주요 CVE 본목록·P1/P2 수에는 넣지 않음)
     seen_up = {u[0] for u in ups}
-    for r in load_daily("cve", run_day):
-        pri = (r.get("computed") or {}).get("priority")
-        if (r.get("first_seen") == run_day and pri in ("P1", "P2") and r["id"] in by_id
-                and r["id"] not in seen_up and (r.get("published") or "") < date):
-            ups.append([r["id"], "new", pri])
+    late_ids = [r["id"] for r in load_daily("cve", run_day)
+                if r.get("first_seen") == run_day and (r.get("computed") or {}).get("priority") in ("P1", "P2")
+                and r["id"] in by_id and r["id"] not in seen_up and (r.get("published") or "") < date]
 
     key = lambda r: (PRANK[r["priority"]], -(r.get("epss") or 0), -(r.get("cvss") or 0))
     must = sorted({r["id"]: r for r in [*kev, *(r for r in pub if r["priority"] == "P1")]}.values(), key=key)
     p2 = sorted((r for r in pub if r["priority"] == "P2"), key=key)
     up_from = {u[0]: u[1] for u in ups}
-    up_rows = sorted((by_id[u[0]] for u in ups if u[0] not in {r["id"] for r in must}), key=key)
-    # 중요 CVE 기준 P1·P2 수 (그날 공개분 + 그날 KEV 등재 + 예전 CVE 격상, 화면 상한과 무관하게 전체)
+    must_ids = {r["id"] for r in must}
+    up_rows = sorted((by_id[u[0]] for u in ups if u[0] not in must_ids), key=key)
+    late = sorted((by_id[c] for c in late_ids if c not in must_ids), key=key)
+    # 주요 CVE 기준 P1·P2 수 (그날 공개분 + 그날 KEV 등재 + 예전 CVE 격상, 화면 상한과 무관하게 전체)
     imp = {r["id"]: r["priority"] for r in [*must, *up_rows, *p2]}
-    candidates = must + up_rows[:MAX_LIST] + p2[:MAX_LIST]  # 화면의 '중요 CVE' 전체 = AI 설명 대상
+    # AI 설명 대상 = 화면의 주요 CVE 전체 + 예전 CVE 신규 수집 일부
+    candidates = must + up_rows[:MAX_LIST] + p2[:MAX_LIST] + late[:MAX_LATE]
 
     all_news = [n for n in load_json(DATA / "news" / "index.json", []) if (n.get("published") or "")[:10] == date]
-    related = [n for n in all_news if _related(n, candidates)]
+    related = [n for n in all_news if _related(n, candidates[:len(candidates) - min(len(late), MAX_LATE)] or candidates)]
     related.sort(key=lambda n: not n.get("related_cve"))
     news = [{k: n.get(k) for k in ("title", "title_ko", "summary_ko", "url", "source", "related_cve")} for n in related[:MAX_NEWS]]
 
     return {
         "date": date,
         "generated": utc_iso(),
-        "counts": {"n": len(pub), **{p: prio.get(p, 0) for p in PRANK}, "kev": len(kev), "up": len(ups),
+        "counts": {"n": len(pub), **{p: prio.get(p, 0) for p in PRANK}, "kev": len(kev), "up": len(ups), "late": len(late),
                    "imp_P1": sum(v == "P1" for v in imp.values()), "imp_P2": sum(v == "P2" for v in imp.values())},
         "vendors": dict(Counter(r["vendor"] for r in pub if r.get("vendor")).most_common(5)),
         "must": [_row(r) for r in must],
         "upgrades": [{**_row(r), "from": up_from[r["id"]], "published": r.get("published")} for r in up_rows[:MAX_LIST]],
         "p2": [_row(r) for r in p2[:MAX_LIST]],
+        "late": [{**_row(r), "published": r.get("published")} for r in late[:MAX_LIST]],
         "news": news,
         "news_total": len(all_news),
         "_candidates": [_row(r) for r in candidates],
