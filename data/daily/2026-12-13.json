@@ -1,0 +1,224 @@
+{
+  "date": "2026-12-13",
+  "generated": "2026-12-29T00:19:09Z",
+  "counts": {
+    "n": 182,
+    "P1": 0,
+    "P2": 16,
+    "P3": 41,
+    "P4": 125,
+    "kev": 0,
+    "up": 0
+  },
+  "vendors": {
+    "FFmpeg": 28,
+    "modified": 11,
+    "SourceCodester": 6,
+    "D-Link": 5,
+    "Arcadia Technology, LLC": 5
+  },
+  "must": [],
+  "upgrades": [],
+  "p2": [
+    {
+      "id": "CVE-2026-151084",
+      "title": "Image::ExifTool versions from 13.20 before 13.68 for Perl evaluate Perl code from a JSON object in image metadata when copying tags",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.11291,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-151073",
+      "title": "D-Link DIR-820LW through 1.01ALB12 OS Command Injection via api_page",
+      "vendor": "D-Link",
+      "product": "DIR-820LW",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.06092,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150724",
+      "title": "D-Link E15 DHMAPI httpd nf_handle_time os command injection",
+      "vendor": "D-Link",
+      "product": "E15",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.03635,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-151067",
+      "title": "pypiserver through 2.4.3 Denial of Service via Unbounded XML-RPC Request in /RPC2",
+      "vendor": "pypiserver",
+      "product": "pypiserver",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.01195,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150725",
+      "title": "D-Link E15 DHMAPI Login Action httpd null pointer dereference",
+      "vendor": "D-Link",
+      "product": "E15",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.01132,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150458",
+      "title": "BlackVue K970X Plus blackvue_gps.cgi main stack-based overflow",
+      "vendor": "BlackVue",
+      "product": "K970X Plus",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.01122,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150457",
+      "title": "BlackVue DR590X-2CH main_app os command injection",
+      "vendor": "BlackVue",
+      "product": "DR590X-2CH",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01122,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-151060",
+      "title": "Higress 2.0.0 before 2.2.8 Authentication Bypass via X-Mse-Consumer Header Spoofing",
+      "vendor": "higress-group",
+      "product": "higress",
+      "priority": "P2",
+      "cvss": 7.2,
+      "epss": 0.00932,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-151064",
+      "title": "Question2Answer through 1.8.8 Weak Password Recovery via Reusable Unsubscribe emailcode",
+      "vendor": "q2a",
+      "product": "question2answer",
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.00845,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150454",
+      "title": "NASA Core Flight System to_lab_dispatch.c TO_LAB_ProcessGroundCommand input validation",
+      "vendor": "NASA",
+      "product": "Core Flight System",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.00824,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150737",
+      "title": "Tenda AC8 setWifi stack-based overflow",
+      "vendor": "Tenda",
+      "product": "AC8",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.00735,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150765",
+      "title": "changedetection.io before 0.71.3 Information Disclosure via Wildcard CORS Policy",
+      "vendor": "dgtlmoon",
+      "product": "changedetection.io",
+      "priority": "P2",
+      "cvss": 7.1,
+      "epss": 0.00564,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-151068",
+      "title": "Celery through 5.7.0 Cleartext Credential Transmission via CouchDB Result Backend",
+      "vendor": "celery",
+      "product": "celery",
+      "priority": "P2",
+      "cvss": 8.2,
+      "epss": 0.00543,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-151061",
+      "title": "OpenIDEA 0.1.57 before 0.1.58 Command Execution via Agent Plugin LSP Server",
+      "vendor": "l0ng-ai",
+      "product": "openidea",
+      "priority": "P2",
+      "cvss": 8.5,
+      "epss": 0.0048,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-151063",
+      "title": "SD.Next through 2026-12-01 CSRF to Code Execution via /sdapi/v1/upload",
+      "vendor": "vladmandic",
+      "product": "sdnext",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.00464,
+      "kev": false
+    }
+  ],
+  "news": [
+    {
+      "title": "Cloudflare to stop its 1.1.1.1 DNS service in Belgium on January 2",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "식약처, 공공데이터 개방 과정서 개인정보 118건 노출",
+      "title_ko": "식약처, 공공데이터 개방 과정서 개인정보 118건 노출",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=147965",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "직원 사칭한 해커에 클라우드 기록 털려... 미국 텍사스 은행, 고객정보 유출에 금전 협박까지",
+      "title_ko": "직원 사칭한 해커에 클라우드 기록 털려... 미국 텍사스 은행, 고객정보 유출에 금전 협박까지",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=147899",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "클라우드플레어, 저작권 차단 명령에 벨기에에서 1.1.1.1 철수",
+      "title_ko": "클라우드플레어, 저작권 차단 명령에 벨기에에서 1.1.1.1 철수",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=147933",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "결함 공개 직후 미끼 서버에 날아든 악성 요청... 이반티 ITSM 겨냥 공격 시도 포착",
+      "title_ko": "결함 공개 직후 미끼 서버에 날아든 악성 요청... 이반티 ITSM 겨냥 공격 시도 포착",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=147898",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign Targeting Over 200",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html",
+      "source": "The Hacker News",
+      "related_cve": []
+    }
+  ]
+}

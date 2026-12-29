@@ -1,0 +1,363 @@
+{
+  "date": "2026-12-09",
+  "generated": "2026-12-29T00:19:08Z",
+  "counts": {
+    "n": 1291,
+    "P1": 6,
+    "P2": 124,
+    "P3": 471,
+    "P4": 690,
+    "kev": 6,
+    "up": 0
+  },
+  "vendors": {
+    "Google": 394,
+    "openemr": 85,
+    "GitLab": 29,
+    "Huawei": 24,
+    "PicPeak": 20
+  },
+  "must": [
+    {
+      "id": "CVE-2026-142748",
+      "title": ".NET Framework Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft .NET Framework 3.5",
+      "priority": "P1",
+      "cvss": 9.8,
+      "epss": 0.9984,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-142383",
+      "title": "Fortinet FortiWeb Path Traversal Vulnerability",
+      "vendor": "Fortinet",
+      "product": "FortiWeb",
+      "priority": "P1",
+      "cvss": 9.8,
+      "epss": 0.78185,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-145717",
+      "title": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+      "vendor": "F5",
+      "product": "BIG-IP APM",
+      "priority": "P1",
+      "cvss": 9.8,
+      "epss": 0.21494,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-147577",
+      "title": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+      "vendor": "Fortinet",
+      "product": "FortiAnalyzer",
+      "priority": "P1",
+      "cvss": 9.6,
+      "epss": 0.12421,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-131530",
+      "title": "Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability",
+      "vendor": "Cisco",
+      "product": "Secure Email Gateway",
+      "priority": "P1",
+      "cvss": 6.5,
+      "epss": 0.11921,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-144435",
+      "title": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+      "vendor": "F5",
+      "product": "AI Guardrails and Red Team",
+      "priority": "P1",
+      "cvss": 6.5,
+      "epss": 0.05105,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-0342",
+      "title": "PAN-OS: Improper Signature Validation Vulnerability",
+      "vendor": "Palo Alto Networks",
+      "product": "PAN-OS",
+      "priority": "P1",
+      "cvss": 8.3,
+      "epss": 0.05104,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-23871",
+      "title": "Meta Platforms WhatsApp Improper Input Validation Vulnerability",
+      "vendor": "Facebook",
+      "product": "WhatsApp Business for Android",
+      "priority": "P1",
+      "cvss": 3.5,
+      "epss": 0.02656,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-52910",
+      "title": "bpf: Free reuseport cBPF prog after RCU grace period.",
+      "vendor": "Linux",
+      "product": "Linux",
+      "priority": "P1",
+      "cvss": 7.8,
+      "epss": 0.00668,
+      "kev": true
+    }
+  ],
+  "upgrades": [],
+  "p2": [
+    {
+      "id": "CVE-2026-147791",
+      "title": "OpenL Studio < 7.0.0 Unauthenticated Remote Code Execution via Jakarta EL Injection",
+      "vendor": "OpenL Tablets",
+      "product": "OpenL Studio",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.09508,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149132",
+      "title": "OmniRoute before 3.8.52 Command Injection via Tokenizer Backslash-Folding",
+      "vendor": "cheaper-inference",
+      "product": "OmniRoute",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.03887,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-147792",
+      "title": "OpenL Studio < 7.0.0 Unauthenticated Code Injection via Anonymous Excel Comparison Endpoint",
+      "vendor": "OpenL Tablets",
+      "product": "OpenL Studio",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.02752,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-144942",
+      "title": "PDF for Ninja Forms + Drag and Drop Template Builder <= 7.2.0 - Unauthenticated Deserialization of Untrusted Data to Arbitrary File Deletion via Ninja Forms Paragraph Field Value",
+      "vendor": "addonsorg",
+      "product": "PDF for Ninja Forms + Drag and Drop Template Builder",
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.02368,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149137",
+      "title": null,
+      "vendor": "Fortinet",
+      "product": "FortiAnalyzer",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.02221,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-86329",
+      "title": "Noobaa-core: noobaa-core: authentication bypass via unauthenticated account creation in account_api",
+      "vendor": "Red Hat",
+      "product": "Red Hat Openshift Data Foundation 4",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.02156,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-104071",
+      "title": "ACS Plugin for SPIP < 4.3.7 Unauthenticated PHP File Inclusion via wrap Action",
+      "vendor": "SPIP Contrib",
+      "product": "ACS (Agence Composants SPIP)",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01897,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-81191",
+      "title": "Micronaut gRPC JSON proxy aggregates unbounded server-streaming responses into memory",
+      "vendor": "micronaut-projects",
+      "product": "micronaut-grpc",
+      "priority": "P2",
+      "cvss": 7.5,
+      "epss": 0.01678,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-146629",
+      "title": "Nav Menu Manager <= 3.2.7.1 - Unauthenticated Privilege Escalation to Administrator Account Creation via 'nmm_menu' Shortcode",
+      "vendor": "rnoakes3rd",
+      "product": "Nav Menu Manager",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01578,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-96630",
+      "title": "AdminNeo: RCE via SQLite VACUUM INTO (ATTACH Blocklist Bypass)",
+      "vendor": "adminneo-org",
+      "product": "adminneo",
+      "priority": "P2",
+      "cvss": 7.2,
+      "epss": 0.01573,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-83804",
+      "title": "MagnusBilling: Unauthenticated RCE via CRLF injection into Asterisk call files",
+      "vendor": "magnussolution",
+      "product": "magnusbilling7",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01518,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-126674",
+      "title": "HelpGent < 3.1.6 - Unauthenticated Arbitrary File Upload",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01515,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-147423",
+      "title": "Io.netty/netty-codec-http2: netty: http/2 header name used as a format string in hpackdecoder allows cpu and memory amplification",
+      "vendor": "Red Hat",
+      "product": "Exploit Intelligence",
+      "priority": "P2",
+      "cvss": 7.5,
+      "epss": 0.01508,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149091",
+      "title": "Witsy through 3.5.2 Code Execution via HTML Artifact Iframe Preload API Access",
+      "vendor": "Kochava-Studios",
+      "product": "witsy",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.01497,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-148923",
+      "title": "OpenEMR before 8.6.0 Missing Authorization in Patient Search and AJAX Endpoints",
+      "vendor": "openemr",
+      "product": "openemr",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.01489,
+      "kev": false
+    }
+  ],
+  "news": [
+    {
+      "title": "Microsoft ‘NemesIIS’ Vulnerability Exploited Within Hours of Disclosure",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/",
+      "source": "SecurityWeek",
+      "related_cve": [
+        "CVE-2026-142748"
+      ]
+    },
+    {
+      "title": "Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-142748"
+      ]
+    },
+    {
+      "title": "NemesIIS flaw exposes Microsoft IIS servers to zero-click attacks",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/",
+      "source": "BleepingComputer",
+      "related_cve": [
+        "CVE-2026-142748"
+      ]
+    },
+    {
+      "title": "Microsoft Patches Critical ASP.NET Flaw (9.8) Enabling Unauthenticated RCE via One HTTP Request",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/critical-microsoft-aspnet-flaw-enables.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-142748"
+      ]
+    },
+    {
+      "title": "Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/",
+      "source": "BleepingComputer",
+      "related_cve": [
+        "CVE-2026-145705"
+      ]
+    },
+    {
+      "title": "26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-136270"
+      ]
+    },
+    {
+      "title": "국민대 연구팀, 20년간 못 찾았던 국제 오픈소스 VPN 취약점 찾았다",
+      "title_ko": "국민대 연구팀, 20년간 못 찾았던 국제 오픈소스 VPN 취약점 찾았다",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=147881",
+      "source": "보안뉴스 IT·과학",
+      "related_cve": [
+        "CVE-2026-132818"
+      ]
+    },
+    {
+      "title": "조작 메일 열면 악성 코드 실행될 수도... 마이크로소프트 익스체인지 결함 악용 중",
+      "title_ko": "조작 메일 열면 악성 코드 실행될 수도... 마이크로소프트 익스체인지 결함 악용 중",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=147840",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": [
+        "CVE-2026-145693"
+      ]
+    },
+    {
+      "title": "HashiCorp confirms Terraform cloud breach, suspends services",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "The Hidden Cost of Bias in Cybersecurity",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.securityweek.com/the-hidden-cost-of-bias-in-cybersecurity/",
+      "source": "SecurityWeek",
+      "related_cve": []
+    }
+  ]
+}

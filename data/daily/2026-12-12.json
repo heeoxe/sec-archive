@@ -1,0 +1,256 @@
+{
+  "date": "2026-12-12",
+  "generated": "2026-12-29T00:19:09Z",
+  "counts": {
+    "n": 186,
+    "P1": 0,
+    "P2": 23,
+    "P3": 61,
+    "P4": 102,
+    "kev": 0,
+    "up": 0
+  },
+  "vendors": {
+    "Red Hat": 22,
+    "nvm-sh": 10,
+    "lxc": 6,
+    "elixir-mint": 6,
+    "GitroomHQ": 5
+  },
+  "must": [],
+  "upgrades": [],
+  "p2": [
+    {
+      "id": "CVE-2026-150640",
+      "title": "Soul before 0.14.3 Denial of Service via Unhandled WebSocket Error Event",
+      "vendor": "thevahidal",
+      "product": "soul",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.0136,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150511",
+      "title": "Wiki.js 3.0.0 before 3.3.1 RCE via Git Storage Symlink Following",
+      "vendor": "requarks",
+      "product": "Wiki.js",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.01083,
+      "kev": false
+    },
+    {
+      "id": "CVE-2025-8387",
+      "title": "Zombify <= 1.7.5 - Unauthenticated Arbitrary File Upload",
+      "vendor": "PX-lab",
+      "product": "Zombify",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01028,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150421",
+      "title": "WAVLINK WL-WN570HA1-B/WL-WN570HA2 Login protocol.csp missing authentication",
+      "vendor": "WAVLINK",
+      "product": "WL-WN570HA1-B",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.01008,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150705",
+      "title": "goshs 2.1.1 through 2.1.9 Authorization Bypass via ?bulk Download",
+      "vendor": "goshs-labs",
+      "product": "goshs",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.00968,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150641",
+      "title": "Soul before 0.14.3 Resource Exhaustion via Unlimited WebSocket Subscriptions",
+      "vendor": "thevahidal",
+      "product": "soul",
+      "priority": "P2",
+      "cvss": 7.1,
+      "epss": 0.00934,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150649",
+      "title": "Letta through 0.16.8 Default PostgreSQL Superuser Credentials Exposed via compose.yaml",
+      "vendor": "letta-ai",
+      "product": "letta",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.0093,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150642",
+      "title": "Soul before 0.14.3 Denial of Service via Unbounded _limit Parameter",
+      "vendor": "thevahidal",
+      "product": "soul",
+      "priority": "P2",
+      "cvss": 7.1,
+      "epss": 0.00913,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150420",
+      "title": "Wavlink WL-WN570HA1B/WL-WN570HA2/WL-WN575A3-B Upload Settings upload_settings.cgi stack-based overflow",
+      "vendor": "Wavlink",
+      "product": "WL-WN570HA1B",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.00896,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150644",
+      "title": "Hanko before 3.2.2 Account Takeover via Hard-coded Default Secret Key",
+      "vendor": "teamhanko",
+      "product": "hanko",
+      "priority": "P2",
+      "cvss": 8.6,
+      "epss": 0.00847,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150650",
+      "title": "openIMIS before 26.10.2 and 1.8.1 Path Traversal via reportbro/preview key Parameter",
+      "vendor": "openIMIS",
+      "product": "openIMIS",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.00839,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150515",
+      "title": "Hacdias WebDAV before 5.14.2 Authorization Bypass via Dot Segments",
+      "vendor": "hacdias",
+      "product": "webdav",
+      "priority": "P2",
+      "cvss": 8.6,
+      "epss": 0.00792,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150648",
+      "title": "SGLang 0.5.9 through 1.0.0 Missing Authentication via Mori Disaggregation Registration Messages",
+      "vendor": "sgl-project",
+      "product": "sglang",
+      "priority": "P2",
+      "cvss": 7.1,
+      "epss": 0.0078,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-8246",
+      "title": "XML::LibXML versions before 2.0210_11 for Perl abort on an integer overflow when joining more than 2 GiB of SAX character data",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00777,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150516",
+      "title": "Hacdias WebDAV 5.14.2 before 5.15.1 Authorization Bypass via Path Rule Shadowing",
+      "vendor": "hacdias",
+      "product": "webdav",
+      "priority": "P2",
+      "cvss": 8.6,
+      "epss": 0.00738,
+      "kev": false
+    }
+  ],
+  "news": [
+    {
+      "title": "EVE Online data breach exposes players' real-world identities",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "풀무원, 고객 개인정보 유출... ‘공동현관 비밀번호’도",
+      "title_ko": "풀무원, 고객 개인정보 유출... ‘공동현관 비밀번호’도",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=147962",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "‘텔레그램 채팅방 이전합니다’ 피싱 주의보... 로그인 코드 입력 유도해 계정탈취",
+      "title_ko": "‘텔레그램 채팅방 이전합니다’ 피싱 주의보... 로그인 코드 입력 유도해 계정탈취",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=147961",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "기아샵 고객 90만명 차량정보 유출... NHN클라우드 해킹 여파",
+      "title_ko": "기아샵 고객 90만명 차량정보 유출... NHN클라우드 해킹 여파",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=147960",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "Mobile Apps Are on the Front Line of Financial Cybercrime",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "Ledger Urges Affected Users to Move Funds as Signing Flaw Risks Private Keys in 8 Crypto Apps",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html",
+      "source": "The Hacker News",
+      "related_cve": []
+    },
+    {
+      "title": "미국 최소 17개 주 실업급여 시스템 공격받아... 사망자 명의 신청 몰려",
+      "title_ko": "미국 최소 17개 주 실업급여 시스템 공격받아... 사망자 명의 신청 몰려",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=147924",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+      "source": "The Hacker News",
+      "related_cve": []
+    },
+    {
+      "title": "‘실업급여망 마비’ 美, 보안 비상... 트럼프 “연방 보안 전면 점검”",
+      "title_ko": "‘실업급여망 마비’ 美, 보안 비상... 트럼프 “연방 보안 전면 점검”",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=147959",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    }
+  ]
+}

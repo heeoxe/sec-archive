@@ -1,0 +1,263 @@
+{
+  "date": "2026-12-14",
+  "generated": "2026-12-29T00:19:09Z",
+  "counts": {
+    "n": 829,
+    "P1": 0,
+    "P2": 121,
+    "P3": 271,
+    "P4": 437,
+    "kev": 0,
+    "up": 0
+  },
+  "vendors": {
+    "Apple": 332,
+    "BaaRai": 44,
+    "Apache Software Foundation": 43,
+    "Red Hat": 23,
+    "fabrikar.com": 14
+  },
+  "must": [],
+  "upgrades": [],
+  "p2": [
+    {
+      "id": "CVE-2026-151154",
+      "title": "FusionPBX through 5.6.5 OS Command Injection via Caller ID Name in hangup_rx.lua",
+      "vendor": "fusionpbx",
+      "product": "fusionpbx",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.04654,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-151105",
+      "title": "Fanvil V64 XGUI Embedded Web Server os command injection",
+      "vendor": "Fanvil",
+      "product": "V64",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.04304,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-151104",
+      "title": "Fanvil i16S Diagnostic Endpoint I10V os command injection",
+      "vendor": "Fanvil",
+      "product": "i16S",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.02918,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-151118",
+      "title": "TRENDnet TEW-635BRM upnpd delPortForward os command injection",
+      "vendor": "TRENDnet",
+      "product": "TEW-635BRM",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.02878,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-151302",
+      "title": "Tenda W18E httpd os command injection",
+      "vendor": "Tenda",
+      "product": "W18E",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.02802,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-151117",
+      "title": "TRENDnet TEW-635BRM setup.cgi vpn_drop os command injection",
+      "vendor": "TRENDnet",
+      "product": "TEW-635BRM",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.02343,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-151342",
+      "title": "D-Link DIR-600L WAN DHCP Client inet_ipv4.php os command injection",
+      "vendor": "D-Link",
+      "product": "DIR-600L",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.02294,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-151156",
+      "title": "Ruijie ReyeeOS Easydisc SON EasyDiscovery Discovery os command injection",
+      "vendor": "Ruijie",
+      "product": "ReyeeOS",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.02098,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145393",
+      "title": null,
+      "vendor": "Apple",
+      "product": "macOS",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.0193,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-135912",
+      "title": "Apache CXF: JMS StreamMessage deserialization bypasses the allowObjectMessages restriction",
+      "vendor": "Apache Software Foundation",
+      "product": "Apache CXF",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.0189,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-132473",
+      "title": null,
+      "vendor": "Apple",
+      "product": "macOS",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01695,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-151527",
+      "title": "AzuraCast through 0.24.1 Command Injection via Newline in Media Rename Path",
+      "vendor": "AzuraCast",
+      "product": "AzuraCast",
+      "priority": "P2",
+      "cvss": 7.7,
+      "epss": 0.01604,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-151973",
+      "title": "Net-SNMP snmpd 5.10.pre2 before 5.10.rc2 Missing Authorization via Omitted VACM Module",
+      "vendor": "net-snmp",
+      "product": "net-snmp",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01576,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145401",
+      "title": null,
+      "vendor": "Apple",
+      "product": "HomeView Software",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01379,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-132546",
+      "title": null,
+      "vendor": "Apple",
+      "product": "HomeView Software",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01342,
+      "kev": false
+    }
+  ],
+  "news": [
+    {
+      "title": "Critical Vite Vulnerability Exploited Before CVE Publication",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication/",
+      "source": "SecurityWeek",
+      "related_cve": [
+        "CVE-2026-140097"
+      ]
+    },
+    {
+      "title": "Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-142748",
+        "CVE-2026-145705"
+      ]
+    },
+    {
+      "title": "Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-140097"
+      ]
+    },
+    {
+      "title": "Hackers poison Popup Maker plugin feed to backdoor WordPress websites",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "Official Windows Mailbird installer compromised to push malware",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "Critical Python fastcore flaw unpatched 5 months after disclosure",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "[단독] 엠로클라우드, 해킹으로 공급사 정보 유출 정황... “닷새간 운영 중단”",
+      "title_ko": "[단독] 엠로클라우드, 해킹으로 공급사 정보 유출 정황... “닷새간 운영 중단”",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=147994",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authentication",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html",
+      "source": "The Hacker News",
+      "related_cve": []
+    },
+    {
+      "title": "Police Seize Over 300 Servers and Domains, €3 Million in Akira Ransomware Takedown",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html",
+      "source": "The Hacker News",
+      "related_cve": []
+    },
+    {
+      "title": "[NHN클라우드 해킹] 기아샵·티딜·NHN페이코 ‘해킹 도미노’... 12월14일 현황",
+      "title_ko": "[NHN클라우드 해킹] 기아샵·티딜·NHN페이코 ‘해킹 도미노’... 12월14일 현황",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=147991",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    }
+  ]
+}

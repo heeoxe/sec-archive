@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-11",
+  "generated": "2026-12-29T00:19:09Z",
+  "counts": {
+    "n": 446,
+    "P1": 0,
+    "P2": 58,
+    "P3": 194,
+    "P4": 194,
+    "kev": 1,
+    "up": 0
+  },
+  "vendors": {
+    "lxc": 42,
+    "OpenIdentityPlatform": 14,
+    "FOSSBilling": 14,
+    "hestiacp": 11,
+    "Red Hat": 9
+  },
+  "must": [
+    {
+      "id": "CVE-2026-140097",
+      "title": "Vite: Remote code execution using `__vite-browser-external` virtual module",
+      "vendor": "vitejs",
+      "product": "vite",
+      "priority": "P1",
+      "cvss": 9.1,
+      "epss": 0.59478,
+      "kev": true
+    }
+  ],
+  "upgrades": [],
+  "p2": [
+    {
+      "id": "CVE-2026-22667",
+      "title": "Iocharger firmware before 20261027 OS Command Injection via Bluetooth LE Registration",
+      "vendor": "Iocharger",
+      "product": "Iocharger firmware",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.04664,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-91031",
+      "title": "Sunhillo Sureline Command Injection",
+      "vendor": "Sunhillo",
+      "product": "Sureline",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.03951,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150304",
+      "title": "AzuraCast through 0.24.1 Command Injection via Media File Name in Liquidsoap Playlist",
+      "vendor": "AzuraCast",
+      "product": "AzuraCast",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.02723,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-144346",
+      "title": "JetAppointment <= 2.5.3 - Unauthenticated PHP Object Injection via 'meta' Field in Appointment JSON",
+      "vendor": "Crocoblock",
+      "product": "JetAppointment",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01906,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-56107",
+      "title": "Iocharger firmware before 20261027 Unauthenticated ctrl202 Manufacturing Test Mode Activation",
+      "vendor": "Iocharger",
+      "product": "Iocharger firmware",
+      "priority": "P2",
+      "cvss": 7.2,
+      "epss": 0.0164,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-150205",
+      "title": "Tinyhttp @tinyhttp/res before 2.3.3 and @tinyhttp/app before 3.0.19 Path Traversal via download()",
+      "vendor": "tinyhttp",
+      "product": "res",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.01506,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-121840",
+      "title": "Quarkus-vertx-http: quarkus-vertx-http: authorization bypass via method precedence discard in http security path matching",
+      "vendor": "Red Hat",
+      "product": "Exploit Intelligence",
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.01504,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-22671",
+      "title": "Iocharger firmware before 20261027 Path Traversal via Bluetooth LE File Upload",
+      "vendor": "Iocharger",
+      "product": "Iocharger firmware",
+      "priority": "P2",
+      "cvss": 8.6,
+      "epss": 0.01402,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-84980",
+      "title": "Hestia Control Panel: Systematic Second-Order Command Injection in Queue System Leading to Root RCE",
+      "vendor": "hestiacp",
+      "product": "hestiacp",
+      "priority": "P2",
+      "cvss": 8.8,
+      "epss": 0.01329,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-121844",
+      "title": "Quarkus-vertx-http: io.quarkus/quarkus-keycloak-authorization: quarkus-vertx-http: authorization bypass via path normalization discrepancy with encoded slashes and matrix parameters",
+      "vendor": "Red Hat",
+      "product": "Exploit Intelligence",
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.01328,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-86037",
+      "title": "Receipt Wrangler: Unauthenticated Arbitrary File Write to RCE via Email-Attachment Filename Path Traversal",
+      "vendor": "Receipt-Wrangler",
+      "product": "receipt-wrangler",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01302,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149038",
+      "title": "django CMS: Privilege escalation: delegated CMS administrator can take over a superuser account",
+      "vendor": "django-cms",
+      "product": "django-cms",
+      "priority": "P2",
+      "cvss": 7.2,
+      "epss": 0.0128,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149991",
+      "title": "Ocelot through 25.0.3 IP Block List Bypass via IPv4-Mapped IPv6 Addresses",
+      "vendor": "ThreeMammals",
+      "product": "Ocelot",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01276,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-85735",
+      "title": "mcp-shell-server: Allowlisted `git` permits arbitrary command execution via unfiltered `git -c` config keys (core.fsmonitor, diff.external)",
+      "vendor": "tumf",
+      "product": "mcp-shell-server",
+      "priority": "P2",
+      "cvss": 7.7,
+      "epss": 0.01276,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149052",
+      "title": "Apache Airflow Google provider: BigQueryToMySqlOperator renders dataset_id and table_id twice, evaluating Jinja",
+      "vendor": "Apache Software Foundation",
+      "product": "Apache Airflow Google provider",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01266,
+      "kev": false
+    }
+  ],
+  "news": [
+    {
+      "title": "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-140097"
+      ]
+    },
+    {
+      "title": "마이크로소프트 닷넷 결함 ‘네메시스’ 공격 하루 새 5배로... 헌트리스 “서버 3000여 대 영향”",
+      "title_ko": "마이크로소프트 닷넷 결함 ‘네메시스’ 공격 하루 새 5배로... 헌트리스 “서버 3000여 대 영향”",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=147926",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": [
+        "CVE-2026-142748"
+      ]
+    },
+    {
+      "title": "Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,200 Servers",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-145705"
+      ]
+    },
+    {
+      "title": "Palo Alto Firewalls Targeted via Newly Patched SAML Vulnerability",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.securityweek.com/palo-alto-firewalls-targeted-via-newly-patched-saml-vulnerability/",
+      "source": "SecurityWeek",
+      "related_cve": [
+        "CVE-2026-0342"
+      ]
+    },
+    {
+      "title": "Microsoft Issues Emergency Patch for Another Actively Exploited IIS RCE Vulnerability",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-105519"
+      ]
+    },
+    {
+      "title": "Ryanair data breach at payment provider impacts 500,000 passengers",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "Logitech Harmony cloud outage leaves TV remotes unusable for days",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/technology/logitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "한국정보처리학회‘2026년 운당학술상 시상식 및 송년회’ 개최... 이성환 고려대 교수 수상",
+      "title_ko": "한국정보처리학회‘2026년 운당학술상 시상식 및 송년회’ 개최... 이성환 고려대 교수 수상",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=147955",
+      "source": "보안뉴스 IT·과학",
+      "related_cve": []
+    },
+    {
+      "title": "Czech government shuts down IT systems to contain cyberattack",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "Unpatched critical orjson Python library flaws allow code execution",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    }
+  ]
+}
