@@ -60,7 +60,7 @@ def _ask(system: str, user: str, max_tokens: int) -> str:
         },
         json={"model": MODEL, "max_tokens": max_tokens, "system": system,
               "messages": [{"role": "user", "content": user}]},
-        timeout=60,
+        timeout=180,
     )
     r.raise_for_status()
     j = r.json()
@@ -99,19 +99,28 @@ DAILY_SYSTEM = (
     "반드시 JSON 하나만 출력: {\"headline\": \"오늘의 핵심 한 줄(40자 이내)\", "
     "\"summary_ko\": \"오늘 무엇이 중요했는지 3문장 이내\", "
     "\"news_trend\": \"news(그날 보안 뉴스 제목 전체)의 전반적인 흐름 2~3문장. 기사 문장을 옮기지 말 것\", "
-    "\"picks\": [{\"id\": \"CVE-...\", \"why\": \"왜 봐야 하는지 1문장\"}]} "
-    "picks는 입력의 candidates에 있는 ID 중 최대 5개. 입력에 없는 사실은 쓰지 않는다. 숫자는 입력 값을 그대로 쓴다."
+    "\"picks\": [\"CVE-...\"], "
+    "\"notes\": [{\"id\": \"CVE-...\", \"why\": \"무엇이 위험하고 무엇을 확인해야 하는지 1문장\"}]} "
+    "picks는 candidates 중 가장 먼저 봐야 할 ID 최대 5개. notes는 candidates의 모든 ID에 하나씩 빠짐없이 작성. "
+    "입력에 없는 사실은 쓰지 않는다. 숫자는 입력 값을 그대로 쓴다."
 )
 
 
 def summarize_daily(payload: dict) -> dict:
-    text = _ask(DAILY_SYSTEM, json.dumps(payload, ensure_ascii=False), max_tokens=2000)
+    text = _ask(DAILY_SYSTEM, json.dumps(payload, ensure_ascii=False), max_tokens=6000)
     out = _parse_json(text)
     if not out.get("headline"):  # 키가 한 단계 안에 들어간 경우 ({"brief": {...}})
         out = next((v for v in out.values() if isinstance(v, dict) and v.get("headline")), out)
     if not out.get("headline"):
         raise ValueError(f"headline 없음: {text[:300]!r}")
     ids = {c["id"] for c in payload.get("candidates", [])}
-    picks = [{"id": p.get("id"), "why": p.get("why", "")} for p in out.get("picks", []) if p.get("id") in ids][:5]
+    notes = {n.get("id"): n.get("why", "") for n in out.get("notes", []) if isinstance(n, dict) and n.get("id") in ids}
+    picks = [p.get("id") if isinstance(p, dict) else p for p in out.get("picks", [])]  # 예전 형식({id, why})도 허용
+    for p in out.get("picks", []):
+        if isinstance(p, dict) and p.get("id") in ids and p.get("why"):
+            notes.setdefault(p["id"], p["why"])
+    picks = [p for p in picks if p in ids][:5]
     return _stamp({"headline": out.get("headline", ""), "summary_ko": out.get("summary_ko", ""),
-                   "news_trend": out.get("news_trend", "") if payload.get("news") else "", "picks": picks})
+                   "news_trend": out.get("news_trend", "") if payload.get("news") else "",
+                   "picks": [{"id": p, "why": notes.get(p, "")} for p in picks],
+                   "notes": [{"id": i, "why": w} for i, w in notes.items() if w]})

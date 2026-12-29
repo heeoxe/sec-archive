@@ -140,9 +140,10 @@
 
   function renderDaily(b) {
     const c = b.counts || {}, ai = b.ai;
-    const why = Object.fromEntries((ai?.picks || []).map((x) => [x.id, x.why]));
+    const why = Object.fromEntries([...(ai?.notes || []), ...(ai?.picks || [])].filter((x) => x.why).map((x) => [x.id, x.why]));
+    const picked = (ai?.picks || []).map((x) => x.id);
     const pool = new Map([...(b.must || []), ...(b.upgrades || []), ...(b.p2 || [])].map((r) => [r.id, r]));
-    const order = [...Object.keys(why), ...(b.must || []).map((r) => r.id), ...(b.upgrades || []).map((r) => r.id), ...(b.p2 || []).map((r) => r.id)];
+    const order = [...picked, ...(b.must || []).map((r) => r.id), ...(b.upgrades || []).map((r) => r.id), ...(b.p2 || []).map((r) => r.id)];
     const all = [...new Set(order)].filter((id) => pool.has(id)).map((id) => pool.get(id));
     const rows = state.daily.more ? all : all.slice(0, 10);
     const tile = (k, v, acc) => `<div class="atile ${acc ? "atile--accent" : ""}"><small>${k}</small><b>${(v ?? 0).toLocaleString()}</b></div>`;
@@ -164,7 +165,7 @@
       ${ai?.headline ? `<blockquote class="daily__ai"><small>AI 총평</small><h3>${esc(ai.headline)}</h3>${ai.summary_ko ? `<p>${esc(ai.summary_ko)}</p>` : ""}</blockquote>` : ""}
       <div class="atiles">${tile(`${mmdd(b.date)} 공개 (UTC)`, c.n)}${tile("P1", c.P1, true)}${tile("P2", c.P2)}${tile("KEV 등재", c.kev)}${tile("우선순위 상승", c.up)}</div>
       <div class="daily__cols">
-        <div><h3 class="sub">꼭 볼 CVE <span>· P1·KEV → 우선순위 상승 → P2</span></h3>
+        <div><h3 class="sub">중요 CVE <span>· ${all.length}</span></h3>
           <ul class="dlist">${rows.map(cveLi).join("") || `<li><span></span><span class="d-muted">P1·P2 해당 없음</span></li>`}</ul>
           ${all.length > 10 ? `<div class="pager"><button class="more" data-dmore>${state.daily.more ? "접기" : `더 보기 (+${all.length - 10})`}</button></div>` : ""}</div>
         <div>${ai?.news_trend ? `<h3 class="sub">뉴스 동향 <span>· 기사 ${(b.news_total ?? 0).toLocaleString()}건 기준</span></h3><p class="daily__trend">${esc(ai.news_trend)}</p>` : ""}

@@ -1,4 +1,4 @@
-"""일일 브리프: 공개일(UTC) 하루 단위로 핵심 숫자·꼭 볼 CVE·관련 뉴스 + AI 총평.
+"""일일 브리프: 공개일(UTC) 하루 단위로 핵심 숫자·중요 CVE·관련 뉴스 + AI 총평.
 
 data/daily/
   YYYY-MM-DD.json   그날 브리프 (같은 날 다시 수집하면 덮어씀)
@@ -18,7 +18,7 @@ from .common import DATA, load_json, save_json, utc_iso
 
 OUT = DATA / "daily"
 PRANK = {"P1": 0, "P2": 1, "P3": 2, "P4": 3}
-MAX_LIST = 15   # 화면·AI 입력에 넣는 CVE 수
+MAX_LIST = 15   # 우선순위 상승·P2 각각 저장하는 최대 수 (P1·KEV는 전부)
 MAX_NEWS = 10
 MAX_NEWS_AI = 60  # 뉴스 동향 요약에 넣는 그날 기사 제목 수
 GENERIC = {"inc", "inc.", "ltd", "ltd.", "llc", "corp", "corporation", "co.", "the", "project",
@@ -58,7 +58,7 @@ def _hit(word: str, text: str) -> bool:
 
 
 def _related(n: dict, cands: list) -> bool:
-    """꼭 볼 CVE의 ID를 언급했거나, 제품명이 제목에 있거나, 벤더명 + 취약점 관련 단어가 함께 있는 기사.
+    """중요 CVE의 ID를 언급했거나, 제품명이 제목에 있거나, 벤더명 + 취약점 관련 단어가 함께 있는 기사.
     벤더명만으로는 'Quantum'(post-quantum) 같은 일반 단어와 섞이므로 취약점 단어를 함께 요구"""
     if set(n.get("related_cve") or []) & {r["id"] for r in cands}:
         return True
@@ -92,7 +92,7 @@ def build(date: str) -> dict:
     must = sorted({r["id"]: r for r in [*kev, *(r for r in pub if r["priority"] == "P1")]}.values(), key=key)
     p2 = sorted((r for r in pub if r["priority"] == "P2"), key=key)
     up_rows = sorted((by_id[u[0]] for u in ups if u[0] not in {r["id"] for r in must}), key=key)
-    candidates = (must + up_rows + p2)[:MAX_LIST]
+    candidates = must + up_rows[:MAX_LIST] + p2[:MAX_LIST]  # 화면의 '중요 CVE' 전체 = AI 설명 대상
 
     all_news = [n for n in load_json(DATA / "news" / "index.json", []) if (n.get("published") or "")[:10] == date]
     related = [n for n in all_news if _related(n, candidates)]
