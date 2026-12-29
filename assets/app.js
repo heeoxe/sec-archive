@@ -149,7 +149,8 @@
     const tile = (k, v, acc) => `<div class="atile ${acc ? "atile--accent" : ""}"><small>${k}</small><b>${(v ?? 0).toLocaleString()}</b></div>`;
     const cveLi = (r) => {
       const sub = why[r.id] ? `<b>${esc(why[r.id])}</b>` : esc(r.title || "");
-      const meta = [r.vendor, r.product].filter(Boolean).join(" · ") + (r.from ? ` · ${r.from} → ${r.priority}` : "") + (r.kev ? " · KEV" : "");
+      const old = r.from === "new" ? ` · ${r.published || "예전"} 공개, 이번에 처음 수집` : r.from ? ` · ${r.from} → ${r.priority}` : "";
+      const meta = [r.vendor, r.product].filter(Boolean).join(" · ") + old + (r.kev ? " · KEV" : "");
       return `<li><span class="prio prio--${esc(r.priority)}">${esc(r.priority)}</span>
         <span><button class="mono" data-cve="${esc(r.id)}">${esc(r.id)}</button><small>${esc(meta)}</small><small>${sub}</small></span></li>`;
     };
@@ -163,7 +164,7 @@
     $("dailyBody").innerHTML = `
       <p class="daily__range" title="KST ${esc(mmdd(b.date))} 09:00 ~ ${esc(mmdd(addDays(b.date, 1)))} 09:00">${esc(b.date)} (UTC)</p>
       ${ai?.headline ? `<blockquote class="daily__ai"><small>AI 총평</small><h3>${esc(ai.headline)}</h3>${ai.summary_ko ? `<p>${esc(ai.summary_ko)}</p>` : ""}</blockquote>` : ""}
-      <div class="atiles">${tile(`${mmdd(b.date)} 공개 (UTC)`, c.n)}${tile("P1", c.P1, true)}${tile("P2", c.P2)}${tile("KEV 등재", c.kev)}${tile("우선순위 상승", c.up)}</div>
+      <div class="atiles">${tile(`${mmdd(b.date)} 공개 (UTC)`, c.n)}${tile("P1", c.P1, true)}${tile("P2", c.P2)}${tile("KEV 등재", c.kev)}${tile("예전 CVE 격상", c.up)}</div>
       <div class="daily__cols">
         <div><h3 class="sub">중요 CVE <span>· ${all.length}</span></h3>
           <ul class="dlist">${rows.map(cveLi).join("") || `<li><span></span><span class="d-muted">P1·P2 해당 없음</span></li>`}</ul>

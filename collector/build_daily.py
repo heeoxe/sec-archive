@@ -14,7 +14,7 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 
 from . import ai
-from .common import DATA, load_json, save_json, utc_iso
+from .common import DATA, load_daily, load_json, save_json, utc_iso
 
 OUT = DATA / "daily"
 PRANK = {"P1": 0, "P2": 1, "P3": 2, "P4": 3}
@@ -83,14 +83,23 @@ def build(date: str) -> dict:
         kev_ids |= set((v.get("kev_added") or {}).get(date, []))
     kev = [by_id[c] for c in sorted(kev_ids) if c in by_id]
 
-    # 우선순위 상승: 이 브리프를 만드는 수집(기준일 다음 날 KST 아침)에서 P1·P2로 올라간 예전 CVE (그날 공개분 제외)
+    # 예전 CVE 격상: 이 브리프를 만드는 수집(기준일 다음 날 KST 아침)에서 P1·P2로 올라간 예전 CVE (그날 공개분 제외)
     run_day = (datetime.fromisoformat(date) + timedelta(days=1)).date().isoformat()
     ups = [u for u in load_json(DATA / "cve" / "upgrades.json", {}).get(run_day, [])
            if u[0] in by_id and (by_id[u[0]].get("published") or "") < date]
+    # 뒤늦게 처음 수집된 예전 CVE 중 P1·P2 (예: CISA가 2024년 CVE를 재분석해 KEV·SSVC를 붙여서 이번에 처음 들어온 경우)
+    # 이전 레코드가 없어 '상승'으로는 잡히지 않으므로, 이 수집일에 처음 들어온 레코드에서 따로 찾음
+    seen_up = {u[0] for u in ups}
+    for r in load_daily("cve", run_day):
+        pri = (r.get("computed") or {}).get("priority")
+        if (r.get("first_seen") == run_day and pri in ("P1", "P2") and r["id"] in by_id
+                and r["id"] not in seen_up and (r.get("published") or "") < date):
+            ups.append([r["id"], "new", pri])
 
     key = lambda r: (PRANK[r["priority"]], -(r.get("epss") or 0), -(r.get("cvss") or 0))
     must = sorted({r["id"]: r for r in [*kev, *(r for r in pub if r["priority"] == "P1")]}.values(), key=key)
     p2 = sorted((r for r in pub if r["priority"] == "P2"), key=key)
+    up_from = {u[0]: u[1] for u in ups}
     up_rows = sorted((by_id[u[0]] for u in ups if u[0] not in {r["id"] for r in must}), key=key)
     candidates = must + up_rows[:MAX_LIST] + p2[:MAX_LIST]  # 화면의 '중요 CVE' 전체 = AI 설명 대상
 
@@ -105,7 +114,7 @@ def build(date: str) -> dict:
         "counts": {"n": len(pub), **{p: prio.get(p, 0) for p in PRANK}, "kev": len(kev), "up": len(ups)},
         "vendors": dict(Counter(r["vendor"] for r in pub if r.get("vendor")).most_common(5)),
         "must": [_row(r) for r in must],
-        "upgrades": [{**_row(by_id[u[0]]), "from": u[1]} for u in ups][:MAX_LIST],
+        "upgrades": [{**_row(r), "from": up_from[r["id"]], "published": r.get("published")} for r in up_rows[:MAX_LIST]],
         "p2": [_row(r) for r in p2[:MAX_LIST]],
         "news": news,
         "news_total": len(all_news),
