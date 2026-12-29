@@ -1,0 +1,216 @@
+{
+  "date": "2026-12-20",
+  "generated": "2026-12-29T00:19:10Z",
+  "counts": {
+    "n": 496,
+    "P1": 0,
+    "P2": 62,
+    "P3": 171,
+    "P4": 263,
+    "kev": 0,
+    "up": 0
+  },
+  "vendors": {
+    "Samsung Mobile": 50,
+    "grokability": 31,
+    "siyuan-note": 27,
+    "Gitea": 22,
+    "FreeRDP": 20
+  },
+  "must": [],
+  "upgrades": [],
+  "p2": [
+    {
+      "id": "CVE-2026-155980",
+      "title": "TRENDnet TEW-921DAP ezmesh_connect.lua handle_request os command injection",
+      "vendor": "TRENDnet",
+      "product": "TEW-921DAP",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.12996,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-155968",
+      "title": "DrayTek Vigor2960 mainfunction.cgi delete_wlan_profile os command injection",
+      "vendor": "DrayTek",
+      "product": "Vigor2960",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.03718,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-155966",
+      "title": "DrayTek Vigor2960 mainfunction.cgi set_ap_map_config os command injection",
+      "vendor": "DrayTek",
+      "product": "Vigor2960",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.03718,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-155967",
+      "title": "DrayTek Vigor2960 AP Map Deletion mainfunction.cgi delete_map_profile os command injection",
+      "vendor": "DrayTek",
+      "product": "Vigor2960",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.03597,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-155989",
+      "title": "Linksys MR6350 sct_server os command injection",
+      "vendor": "Linksys",
+      "product": "MR6350",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.03467,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-156190",
+      "title": "Symetrix Edge Audio DSP arc_mix_cgi os command injection",
+      "vendor": "Symetrix",
+      "product": "Edge Audio DSP",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.03357,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-155970",
+      "title": "MitraStar GPT-2741GNAC minihttpd_root mhs_diagnose.cgi os command injection",
+      "vendor": "MitraStar",
+      "product": "GPT-2741GNAC",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.03267,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-155981",
+      "title": "TRENDnet TEW-921DAP get_func.lua download_pic os command injection",
+      "vendor": "TRENDnet",
+      "product": "TEW-921DAP",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.02919,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-155969",
+      "title": "DrayTek Vigor2960 Switch Management mainfunction.cgi setSWMOption command injection",
+      "vendor": "DrayTek",
+      "product": "Vigor2960",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.02639,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-155988",
+      "title": "Linksys MR6350 offline-notifier.cron os command injection",
+      "vendor": "Linksys",
+      "product": "MR6350",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.02235,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-156125",
+      "title": "Snipe-IT before 8.8.1 Authentication Bypass via Remote User Header Spoofing",
+      "vendor": "grokability",
+      "product": "snipe-it",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01712,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-155983",
+      "title": "TRENDnet TEW-921DAP JSON Dispatcher get_func.lua cloud_user_list_add missing authentication",
+      "vendor": "TRENDnet",
+      "product": "TEW-921DAP",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.01363,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-156192",
+      "title": "Symetrix Edge Audio DSP arc_mix_cgi/arc_web_cgi/dialer_cgi IsUserAuthenticated improper authentication",
+      "vendor": "Symetrix",
+      "product": "Edge Audio DSP",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.01315,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-156017",
+      "title": "rConfig Core 8.2.4 before 8.3.6 Environment File Injection via Timezone Settings API",
+      "vendor": "rConfig",
+      "product": "rConfig Core",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.01121,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-155984",
+      "title": "TRENDnet TEW-921DAP ssi missing authentication",
+      "vendor": "TRENDnet",
+      "product": "TEW-921DAP",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.01092,
+      "kev": false
+    }
+  ],
+  "news": [
+    {
+      "title": "한수원, 시스템 침해로 임직원 1만7000명 정보 유출... 전자조달 시스템 인증 취약점 노려",
+      "title_ko": "한수원, 시스템 침해로 임직원 1만7000명 정보 유출... 전자조달 시스템 인증 취약점 노려",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148117",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "보름 사이에 수정 공지 6번... 웅진씽크빅 개인정보 유출 어디까지?",
+      "title_ko": "보름 사이에 수정 공지 6번... 웅진씽크빅 개인정보 유출 어디까지?",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148115",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/",
+      "source": "SecurityWeek",
+      "related_cve": []
+    },
+    {
+      "title": "대기업도 사이버 침해 피해 폭증... 이달 신고 작년보다 9.7배 늘어",
+      "title_ko": "대기업도 사이버 침해 피해 폭증... 이달 신고 작년보다 9.7배 늘어",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148113",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    }
+  ]
+}

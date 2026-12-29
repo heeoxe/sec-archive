@@ -1,0 +1,283 @@
+{
+  "date": "2026-12-15",
+  "generated": "2026-12-29T00:19:09Z",
+  "counts": {
+    "n": 851,
+    "P1": 0,
+    "P2": 74,
+    "P3": 317,
+    "P4": 460,
+    "kev": 2,
+    "up": 0
+  },
+  "vendors": {
+    "Oracle Corporation": 156,
+    "Red Hat": 53,
+    "TYPO3": 39,
+    "sooperset": 36,
+    "Apache Software Foundation": 27
+  },
+  "must": [
+    {
+      "id": "CVE-2026-123903",
+      "title": "vCenter authentication-bypass vulnerability",
+      "vendor": "VMware",
+      "product": "VMware vCenter Server",
+      "priority": "P1",
+      "cvss": 9.8,
+      "epss": 0.83139,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-142119",
+      "title": "Unauthenticated Remote Code Execution Through ASP.NET ViewState",
+      "vendor": "OnlyOffice",
+      "product": "OnlyOffice Workspace",
+      "priority": "P1",
+      "cvss": 9.8,
+      "epss": 0.34091,
+      "kev": true
+    }
+  ],
+  "upgrades": [],
+  "p2": [
+    {
+      "id": "CVE-2026-127507",
+      "title": null,
+      "vendor": "Oracle Corporation",
+      "product": "Oracle Database Server",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.50645,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-83529",
+      "title": "Front End Users <= 3.2.35 - Unauthenticated Privilege Escalation via Arbitrary User Account Modification via 'User_ID' Parameter",
+      "vendor": "rustaurius",
+      "product": "Front End Users",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.03349,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-151994",
+      "title": "D-Link AQUILA PRO AI M32 flupl Upload httpd os command injection",
+      "vendor": "D-Link",
+      "product": "AQUILA PRO AI M32",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.03091,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-152164",
+      "title": "D-Link AQUILA PRO AI M60 flupl Module Upload httpd os command injection",
+      "vendor": "D-Link",
+      "product": "AQUILA PRO AI M60",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.03029,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-152163",
+      "title": "D-Link DIR-629 UPnP SSDP Service cgibin ssdpcgi_main os command injection",
+      "vendor": "D-Link",
+      "product": "DIR-629",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.03029,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-152161",
+      "title": "Netis NC63 Ping Traceroute Diagnostic Tool netis.cgi tools_set os command injection",
+      "vendor": "Netis",
+      "product": "NC63",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.02819,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-152160",
+      "title": "Netis NC63 Wake-on-LAN/WPS-PIN os command injection",
+      "vendor": "Netis",
+      "product": "NC63",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.02765,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-112349",
+      "title": "Imperial College London WACC Reference Compiler Unsandboxed Emulation RCE via /compile/plain",
+      "vendor": "Imperial College London",
+      "product": "WACC Reference Compiler",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.02477,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-152603",
+      "title": "D-Link DIR-629 WAND Protocol wand.php pigwidgeoncgi_main os command injection",
+      "vendor": "D-Link",
+      "product": "DIR-629",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.02215,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-149857",
+      "title": "Cookie::Jar versions before 0.5.0 for Perl allow SQL and command injection via cookie values when save_as_mozilla uses the sqlite3 binary",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01737,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-147424",
+      "title": "Io.netty/netty-buffer: netty: several unpooled numeric accessors skip the index bounds check, causing out-of-bounds native memory access on direct buffers",
+      "vendor": "Red Hat",
+      "product": "Exploit Intelligence",
+      "priority": "P2",
+      "cvss": 7.5,
+      "epss": 0.01485,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-152679",
+      "title": "XWiki Platform Wiki Application vulnerable to remote code execution via WikiManager pages",
+      "vendor": "xwiki",
+      "product": "xwiki-platform",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01441,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-152762",
+      "title": "XWiki Platform Document Tree Macro vulnerable to remote code execution via the root parameter of the Children macro",
+      "vendor": "xwiki",
+      "product": "xwiki-platform",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01384,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-147409",
+      "title": "Io.netty/netty-buffer: netty: race in adaptivepoolingallocator can cause a buffer overflow",
+      "vendor": "Red Hat",
+      "product": "Exploit Intelligence",
+      "priority": "P2",
+      "cvss": 7,
+      "epss": 0.01366,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-152634",
+      "title": "Schmitech ORBIT before 2.23.1 Authentication Bypass via Spoofed Host Header on /mcp",
+      "vendor": "schmitech",
+      "product": "orbit",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01342,
+      "kev": false
+    }
+  ],
+  "news": [
+    {
+      "title": "Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-141110"
+      ]
+    },
+    {
+      "title": "Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-142748"
+      ]
+    },
+    {
+      "title": "Hackers automate NemesIIS exploitation with self-spreading malware",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
+      "source": "BleepingComputer",
+      "related_cve": [
+        "CVE-2026-142748"
+      ]
+    },
+    {
+      "title": "Hackers breach Redsys payment gateway, 500,000 credit cards exposed",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "AI-powered attack hijacked DEUTZ SerDia updates to push infostealer",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "Doppel Hits $1.25 Billion Valuation With $150 Million Series D Round",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.securityweek.com/doppel-hits-1-25-billion-valuation-with-150-million-series-d-round/",
+      "source": "SecurityWeek",
+      "related_cve": []
+    },
+    {
+      "title": "‘2026 카이스트 KCAMP 어워드’ 시상식 성료... 경영·기술·사회공헌 리더 3인 수상",
+      "title_ko": "‘2026 카이스트 KCAMP 어워드’ 시상식 성료... 경영·기술·사회공헌 리더 3인 수상",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148019",
+      "source": "보안뉴스 IT·과학",
+      "related_cve": []
+    },
+    {
+      "title": "공식 설치 파일에 악성코드가... 이메일 앱 메일버드 넥스트, 윈도용 파일 일부 변조",
+      "title_ko": "공식 설치 파일에 악성코드가... 이메일 앱 메일버드 넥스트, 윈도용 파일 일부 변조",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148001",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "Aurascape Raises $55 Million in Series B Funding",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.securityweek.com/aurascape-raises-55-million-in-series-b-funding/",
+      "source": "SecurityWeek",
+      "related_cve": []
+    },
+    {
+      "title": "Bex Supply Chain Attack Dumps Production Secrets Into Public GitHub Actions Logs",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html",
+      "source": "The Hacker News",
+      "related_cve": []
+    }
+  ]
+}

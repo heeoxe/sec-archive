@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-19",
+  "generated": "2026-12-29T00:19:09Z",
+  "counts": {
+    "n": 24,
+    "P1": 0,
+    "P2": 0,
+    "P3": 16,
+    "P4": 8,
+    "kev": 0,
+    "up": 0
+  },
+  "vendors": {
+    "Hewlett Packard Enterprise (HPE)": 4,
+    "Tribulant Software": 2,
+    "Graphene Digital PLT": 1,
+    "WPCreatix": 1,
+    "Budibase": 1
+  },
+  "must": [],
+  "upgrades": [],
+  "p2": [],
+  "news": [
+    {
+      "title": "‘정보 노출’이라더니 8일 만에 악용 확인... 마이크로소프트, 윈도우 IIS2Bleed 결함 경고",
+      "title_ko": "‘정보 노출’이라더니 8일 만에 악용 확인... 마이크로소프트, 윈도우 IIS2Bleed 결함 경고",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148079",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": [
+        "CVE-2026-145705"
+      ]
+    },
+    {
+      "title": "한컴위드, 홈페이지·이메일 백업 서버 해킹... 개인정보 2만6000여건 유출",
+      "title_ko": "한컴위드, 홈페이지·이메일 백업 서버 해킹... 개인정보 2만6000여건 유출",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148112",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "사고 부인 이틀 만에... 캐나다 앨버타주 정부, 주민 개인정보 노출 인정",
+      "title_ko": "사고 부인 이틀 만에... 캐나다 앨버타주 정부, 주민 개인정보 노출 인정",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148080",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "서울대 텝스(TEPS) 홈페이지 해킹... 개인정보 유출, 사이트 폐쇄",
+      "title_ko": "서울대 텝스(TEPS) 홈페이지 해킹... 개인정보 유출, 사이트 폐쇄",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148111",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/",
+      "source": "SecurityWeek",
+      "related_cve": []
+    },
+    {
+      "title": "Russian Jailed in US for Role in ICS Hacking Spree",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.securityweek.com/russian-jailed-in-us-for-role-in-ics-hacking-spree/",
+      "source": "SecurityWeek",
+      "related_cve": []
+    },
+    {
+      "title": "투자하라더니 휴대폰 장악... 가짜 거래소가 퍼뜨린 악성코드 ‘고스트브로커’",
+      "title_ko": "투자하라더니 휴대폰 장악... 가짜 거래소가 퍼뜨린 악성코드 ‘고스트브로커’",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148087",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+      "source": "The Hacker News",
+      "related_cve": []
+    }
+  ]
+}

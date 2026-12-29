@@ -1,0 +1,501 @@
+{
+  "date": "2026-12-16",
+  "generated": "2026-12-29T00:19:09Z",
+  "counts": {
+    "n": 1276,
+    "P1": 2,
+    "P2": 68,
+    "P3": 478,
+    "P4": 728,
+    "kev": 22,
+    "up": 0
+  },
+  "vendors": {
+    "Linux": 312,
+    "Google": 237,
+    "Symfony": 105,
+    "Wikimedia Foundation": 81,
+    "Red Hat": 46
+  },
+  "must": [
+    {
+      "id": "CVE-2022-0342",
+      "title": "Zyxel Multiple Firewalls Improper Authentication Vulnerability",
+      "vendor": "Zyxel",
+      "product": "Multiple Firewalls",
+      "priority": "P1",
+      "cvss": 9.8,
+      "epss": 0.99844,
+      "kev": true
+    },
+    {
+      "id": "CVE-2025-29927",
+      "title": "Authorization Bypass in Next.js Middleware",
+      "vendor": "vercel",
+      "product": "next.js",
+      "priority": "P1",
+      "cvss": 9.1,
+      "epss": 0.99026,
+      "kev": true
+    },
+    {
+      "id": "CVE-2025-4123",
+      "title": "Grafana Cross-Site Scripting and Open Redirect Vulnerability",
+      "vendor": "Grafana",
+      "product": "Grafana",
+      "priority": "P1",
+      "cvss": 7.6,
+      "epss": 0.9881,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-145705",
+      "title": "HTTP.sys Information Disclosure Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows 10 Version 1809",
+      "priority": "P1",
+      "cvss": 7.5,
+      "epss": 0.80786,
+      "kev": true
+    },
+    {
+      "id": "CVE-2024-37152",
+      "title": "Argo Project Argo CD Improper Authentication Vulnerability",
+      "vendor": "Argo Project",
+      "product": "Argo CD",
+      "priority": "P1",
+      "cvss": 5.3,
+      "epss": 0.80107,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-142383",
+      "title": "Fortinet FortiWeb Path Traversal Vulnerability",
+      "vendor": "Fortinet",
+      "product": "FortiWeb",
+      "priority": "P1",
+      "cvss": 9.8,
+      "epss": 0.78185,
+      "kev": true
+    },
+    {
+      "id": "CVE-2023-45648",
+      "title": "Apache Tomcat: Trailer header parsing too lenient",
+      "vendor": "Apache Software Foundation",
+      "product": "Apache Tomcat",
+      "priority": "P1",
+      "cvss": 5.3,
+      "epss": 0.36562,
+      "kev": true
+    },
+    {
+      "id": "CVE-2025-54249",
+      "title": "Adobe Experience Manager | Server-Side Request Forgery (SSRF) (CWE-918)",
+      "vendor": "Adobe",
+      "product": "Adobe Experience Manager",
+      "priority": "P1",
+      "cvss": 6.5,
+      "epss": 0.28867,
+      "kev": true
+    },
+    {
+      "id": "CVE-2025-4388",
+      "title": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+      "vendor": "Liferay",
+      "product": "Portal",
+      "priority": "P1",
+      "cvss": 6.9,
+      "epss": 0.17143,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-131524",
+      "title": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability",
+      "vendor": "Cisco",
+      "product": "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
+      "priority": "P1",
+      "cvss": 10,
+      "epss": 0.15465,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-86934",
+      "title": "Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability",
+      "vendor": "Claris",
+      "product": "FileMaker Server",
+      "priority": "P1",
+      "cvss": 9.1,
+      "epss": 0.10487,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-151754",
+      "title": "Unauthenticated Command Execution via Mail Log Interpretation in Barracuda Email Security Gateway",
+      "vendor": "Barracuda Networks",
+      "product": "Email Security Gateway (ESG)",
+      "priority": "P1",
+      "cvss": 9.2,
+      "epss": 0.07256,
+      "kev": true
+    },
+    {
+      "id": "CVE-2024-38474",
+      "title": "Apache HTTP Server weakness with encoded question marks in backreferences",
+      "vendor": "Apache Software Foundation",
+      "product": "Apache HTTP Server",
+      "priority": "P1",
+      "cvss": 8.1,
+      "epss": 0.05016,
+      "kev": true
+    },
+    {
+      "id": "CVE-2025-4576",
+      "title": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+      "vendor": "Liferay",
+      "product": "Portal and DXP",
+      "priority": "P1",
+      "cvss": 6.9,
+      "epss": 0.03507,
+      "kev": true
+    },
+    {
+      "id": "CVE-2022-26771",
+      "title": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+      "vendor": "Apple",
+      "product": "Multiple Products",
+      "priority": "P1",
+      "cvss": 8.4,
+      "epss": 0.028,
+      "kev": true
+    },
+    {
+      "id": "CVE-2022-32793",
+      "title": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+      "vendor": "Apple",
+      "product": "Multiple Products",
+      "priority": "P1",
+      "cvss": 7.5,
+      "epss": 0.02247,
+      "kev": true
+    },
+    {
+      "id": "CVE-2024-25608",
+      "title": "Liferay Portal and DXP Open Redirect Vulnerability",
+      "vendor": "Liferay",
+      "product": "Portal and DXP",
+      "priority": "P1",
+      "cvss": 6.1,
+      "epss": 0.02058,
+      "kev": true
+    },
+    {
+      "id": "CVE-2024-3157",
+      "title": "Google Chromium Out-of-Bounds Write Vulnerability",
+      "vendor": "Google",
+      "product": "Chromium",
+      "priority": "P1",
+      "cvss": 8.3,
+      "epss": 0.01891,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-58073",
+      "title": "Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "vendor": "Veeam",
+      "product": "Service Provider Console",
+      "priority": "P1",
+      "cvss": 9.5,
+      "epss": 0.0163,
+      "kev": true
+    },
+    {
+      "id": "CVE-2025-46337",
+      "title": "SQL injection in ADOdb PostgreSQL driver pg_insert_id() method",
+      "vendor": "ADOdb",
+      "product": "ADOdb",
+      "priority": "P1",
+      "cvss": 10,
+      "epss": 0.01602,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-58072",
+      "title": "Veeam Service Provider Console Path Traversal Vulnerability",
+      "vendor": "Veeam",
+      "product": "Service Provider Console",
+      "priority": "P1",
+      "cvss": 9,
+      "epss": 0.01444,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-120017",
+      "title": "SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability",
+      "vendor": "SAP",
+      "product": "NetWeaver AS ABAP and ABAP Platform",
+      "priority": "P1",
+      "cvss": 10,
+      "epss": 0.01286,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-41225",
+      "title": "iControl REST vulnerability",
+      "vendor": "F5",
+      "product": "BIG-IP",
+      "priority": "P1",
+      "cvss": 7.2,
+      "epss": 0.0086,
+      "kev": true
+    }
+  ],
+  "upgrades": [],
+  "p2": [
+    {
+      "id": "CVE-2026-133968",
+      "title": "MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write",
+      "vendor": "pip",
+      "product": "monailabel",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.7798,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-154143",
+      "title": "HestiaCP Web Domain Proxy main.sh is_format_valid os command injection",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.03555,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-154146",
+      "title": "HestiaCP domain.sh add_web_config os command injection",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.03483,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-73691",
+      "title": "ICTBroadcast before 7.3.01 Authenticated OS Command Injection via log.php campaign_id",
+      "vendor": "ICT Innovations",
+      "product": "ICTBroadcast",
+      "priority": "P2",
+      "cvss": 8.6,
+      "epss": 0.03275,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-153405",
+      "title": "Tenda AC18 netctrl tpi_set_user_policy os command injection",
+      "vendor": "Tenda",
+      "product": "AC18",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.03203,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-153349",
+      "title": "Tenda AC6 httpd fast_setting_internet_set os command injection",
+      "vendor": "Tenda",
+      "product": "AC6",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.03203,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-154139",
+      "title": "Tenda AC6 ATE Service ate R7WebsSecurityHandler os command injection",
+      "vendor": "Tenda",
+      "product": "AC6",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.022,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-121566",
+      "title": "Gravity Forms <= 3.2.2 - Unauthenticated Arbitrary File Upload to Remote Code Execution via Default API Key and Extension Bypass",
+      "vendor": "Gravity Forms",
+      "product": "Gravity Forms",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.02067,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-154160",
+      "title": "D-Link DIR-615 HTTP Request httpd FUN_0042cf54 buffer overflow",
+      "vendor": "D-Link",
+      "product": "DIR-615",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.01968,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-125284",
+      "title": "VikAppointments Services Booking Calendar <= 1.2.23 - Unauthenticated Arbitrary File Upload via File Custom Field via order.updatefields",
+      "vendor": "e4jvikwp",
+      "product": "VikAppointments Services Booking Calendar",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01814,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-88821",
+      "title": null,
+      "vendor": "Eclipse Foundation",
+      "product": "Eclipse GlassFish",
+      "priority": "P2",
+      "cvss": 9.2,
+      "epss": 0.01712,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-141463",
+      "title": "LocalFonts <= 2.0.1 - Unauthenticated Arbitrary File Upload via 's' Parameter and Output-Buffer URL Scanner",
+      "vendor": "browsefyi",
+      "product": "LocalFonts",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01638,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-145201",
+      "title": "VikAppointments Services Booking Calendar <= 1.2.24 - Unauthenticated Arbitrary File Upload to Remote Code Execution via 'media.dropupload' and 'configuration.mailpreview' AJAX Tasks",
+      "vendor": "e4jvikwp",
+      "product": "VikAppointments Services Booking Calendar",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01553,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-121878",
+      "title": null,
+      "vendor": "Siemens",
+      "product": "SICAM FSI Manager",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01482,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-153406",
+      "title": "TOTOLINK EX200 Page Authentication loginAuth setPasswordCfg access control",
+      "vendor": "TOTOLINK",
+      "product": "EX200",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.01343,
+      "kev": false
+    }
+  ],
+  "news": [
+    {
+      "title": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-131524"
+      ]
+    },
+    {
+      "title": "Recently Patched FortiWeb Vulnerability Comes Under Attack",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/",
+      "source": "SecurityWeek",
+      "related_cve": [
+        "CVE-2026-142383"
+      ]
+    },
+    {
+      "title": "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-145930"
+      ]
+    },
+    {
+      "title": "GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-151084"
+      ]
+    },
+    {
+      "title": "Max-Severity SAP NetWeaver Vulnerability Exploited in Attacks",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/",
+      "source": "SecurityWeek",
+      "related_cve": [
+        "CVE-2026-120017"
+      ]
+    },
+    {
+      "title": "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-120017"
+      ]
+    },
+    {
+      "title": "CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-123903"
+      ]
+    },
+    {
+      "title": "Luxury watchmaker OMEGA discloses data breach impacting customers",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "Hostelworld data breach exposes guest bookings, contact details",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "Resy dining reservation service taken offline after security incident",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    }
+  ]
+}

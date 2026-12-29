@@ -1,0 +1,325 @@
+{
+  "date": "2026-12-17",
+  "generated": "2026-12-29T00:19:09Z",
+  "counts": {
+    "n": 827,
+    "P1": 5,
+    "P2": 75,
+    "P3": 353,
+    "P4": 394,
+    "kev": 3,
+    "up": 0
+  },
+  "vendors": {
+    "Apache Software Foundation": 127,
+    "IBM": 105,
+    "Tenable, Inc.": 40,
+    "Red Hat": 39,
+    "FFmpeg": 28
+  },
+  "must": [
+    {
+      "id": "CVE-2026-154269",
+      "title": "Drupal Core Missing Authorization Vulnerability",
+      "vendor": "Drupal",
+      "product": "Core",
+      "priority": "P1",
+      "cvss": 5.3,
+      "epss": 0.23955,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-151754",
+      "title": "Unauthenticated Command Execution via Mail Log Interpretation in Barracuda Email Security Gateway",
+      "vendor": "Barracuda Networks",
+      "product": "Email Security Gateway (ESG)",
+      "priority": "P1",
+      "cvss": 9.2,
+      "epss": 0.07256,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-138442",
+      "title": "Unauthenticated Sandbox Escape in ServiceNow AI Platform",
+      "vendor": "ServiceNow",
+      "product": "ServiceNow AI Platform",
+      "priority": "P1",
+      "cvss": 9.3,
+      "epss": 0.03327,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-152079",
+      "title": "Acronis Backup OS Command Injection Vulnerability",
+      "vendor": "Acronis",
+      "product": "Acronis Backup plugin for cPanel & WHM",
+      "priority": "P1",
+      "cvss": 8.8,
+      "epss": 0.03171,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-133146",
+      "title": "Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
+      "vendor": "Ping Identity",
+      "product": "PingAM",
+      "priority": "P1",
+      "cvss": 9.5,
+      "epss": 0.02874,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-152070",
+      "title": "Acronis Backup Improper Authorization Vulnerability",
+      "vendor": "Acronis",
+      "product": "Acronis Backup plugin for cPanel & WHM",
+      "priority": "P1",
+      "cvss": 8.8,
+      "epss": 0.00916,
+      "kev": true
+    }
+  ],
+  "upgrades": [],
+  "p2": [
+    {
+      "id": "CVE-2026-143945",
+      "title": "Node.js is vulnerable to remote code execution via memory corruption in JSON.parse() of malformed nested input",
+      "vendor": "nodejs",
+      "product": "node",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.17705,
+      "kev": false
+    },
+    {
+      "id": "CVE-2022-51036",
+      "title": "Landray OA Unauthenticated Remote Code Execution via treexml.tmpl",
+      "vendor": "Shenzhen Landray Software Co., Ltd.",
+      "product": "Landray Office Automation (OA)",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.02344,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-155113",
+      "title": "lab-dash before 2.0.0 Hard-coded JWT Secret Admin Token Forgery",
+      "vendor": "AnthonyGress",
+      "product": "lab-dash",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.02064,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-152654",
+      "title": null,
+      "vendor": "SonicWall",
+      "product": "SMA1000",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01991,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-151070",
+      "title": "MySQL string escaping bypass with the gb18030 charset can lead to SQL injection",
+      "vendor": "PHP Group",
+      "product": "PHP",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01843,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-125148",
+      "title": "Microsoft Purview Elevation of Privilege Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft Purview",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01821,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-147383",
+      "title": "Wasmtime: cranelift spillslot offsets wrap for very large function frames",
+      "vendor": "Red Hat",
+      "product": "Red Hat Enterprise Linux 10",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01764,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-127226",
+      "title": "Govee Home Cloud API Missing Rate Limiting on Password-Reset Code Verification Allows Account Takeover",
+      "vendor": "Govee",
+      "product": "Govee Home cloud API (app2.govee.com)",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01611,
+      "kev": false
+    },
+    {
+      "id": "CVE-2021-48030",
+      "title": "http-server-spa 1.0.0 through 1.3.0 Unauthenticated Path Traversal via server.js",
+      "vendor": "lukejacksonn",
+      "product": "http-server-spa",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.01516,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-154827",
+      "title": "Monoscope before 0.6.32 SQL Injection via chart_data_shot query_sql Parameter",
+      "vendor": "monoscope-tech",
+      "product": "monoscope",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01502,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-154860",
+      "title": "BiJetSoft BIOS Report Authentication Remember-Me Cookie u.class hard-coded key",
+      "vendor": "BiJetSoft",
+      "product": "BIOS Report",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.0146,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-154822",
+      "title": "MintHCM before 4.3.6 Account Takeover via Unbound Password Reset Token",
+      "vendor": "minthcm",
+      "product": "minthcm",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01432,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-127225",
+      "title": "Govee Home Android App through 7.6.21 Hard-coded JWT Secret Account Takeover",
+      "vendor": "Govee",
+      "product": "Govee Home",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01357,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-138352",
+      "title": "Apache Pinot: Server code execution through untrusted Protobuf decoder artifacts",
+      "vendor": "Apache Software Foundation",
+      "product": "Apache Pinot",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01346,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-147701",
+      "title": "Lantronix EDS5000 Missing Authentication for Critical Function",
+      "vendor": "Lantronix Inc.",
+      "product": "EDS5000 Device Server Firmware",
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.01273,
+      "kev": false
+    }
+  ],
+  "news": [
+    {
+      "title": "Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/",
+      "source": "SecurityWeek",
+      "related_cve": [
+        "CVE-2026-145705"
+      ]
+    },
+    {
+      "title": "로그인 없이 방화벽 최고 권한 내준다... 시스코 VPN 결함, 이미 공격에 악용",
+      "title_ko": "로그인 없이 방화벽 최고 권한 내준다... 시스코 VPN 결함, 이미 공격에 악용",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148054",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": [
+        "CVE-2026-131524"
+      ]
+    },
+    {
+      "title": "Code Execution Flaw in Cisco Firewalls Exploited in Attacks",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.securityweek.com/code-execution-flaw-in-cisco-firewalls-exploited-in-attacks/",
+      "source": "SecurityWeek",
+      "related_cve": [
+        "CVE-2026-131524"
+      ]
+    },
+    {
+      "title": "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-142383"
+      ]
+    },
+    {
+      "title": "Booking.com warns of third-party breach exposing ID verification data",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
+      "source": "The Hacker News",
+      "related_cve": []
+    },
+    {
+      "title": "Redis suffers security breach exposing customer database backups",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html",
+      "source": "The Hacker News",
+      "related_cve": []
+    },
+    {
+      "title": "PHP Security Updates Resolve Critical Code Execution Vulnerabilities",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/",
+      "source": "SecurityWeek",
+      "related_cve": []
+    },
+    {
+      "title": "보험 상담도 신규 가입도 차질 빚은 올스테이트... 원인으로 AI 사이버 공격 지목",
+      "title_ko": "보험 상담도 신규 가입도 차질 빚은 올스테이트... 원인으로 AI 사이버 공격 지목",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148056",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    }
+  ]
+}

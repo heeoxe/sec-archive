@@ -1,0 +1,371 @@
+{
+  "date": "2026-12-18",
+  "generated": "2026-12-29T00:19:09Z",
+  "counts": {
+    "n": 598,
+    "P1": 8,
+    "P2": 58,
+    "P3": 259,
+    "P4": 273,
+    "kev": 10,
+    "up": 0
+  },
+  "vendors": {
+    "Canonical": 32,
+    "Red Hat": 17,
+    "DPS Telecom": 16,
+    "Mitel": 15,
+    "venomous-maker": 15
+  },
+  "must": [
+    {
+      "id": "CVE-2026-146859",
+      "title": "Mitel MiCollab OS Command Injection Vulnerability",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "priority": "P1",
+      "cvss": 7.2,
+      "epss": 0.0556,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-146888",
+      "title": "Mitel MiCollab OS Command Injection Vulnerability",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "priority": "P1",
+      "cvss": 9,
+      "epss": 0.03843,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-152079",
+      "title": "Acronis Backup OS Command Injection Vulnerability",
+      "vendor": "Acronis",
+      "product": "Acronis Backup plugin for cPanel & WHM",
+      "priority": "P1",
+      "cvss": 8.8,
+      "epss": 0.03171,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-155112",
+      "title": "Mitel MiCollab OS Command Injection Vulnerability",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "priority": "P1",
+      "cvss": 8.8,
+      "epss": 0.03128,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-146868",
+      "title": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "priority": "P1",
+      "cvss": 9.9,
+      "epss": 0.02451,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-155111",
+      "title": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "priority": "P1",
+      "cvss": 8.1,
+      "epss": 0.01739,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-146857",
+      "title": "Mitel MiCollab SQL Injection Vulnerability",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "priority": "P1",
+      "cvss": 7.2,
+      "epss": 0.01634,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-146879",
+      "title": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "priority": "P1",
+      "cvss": 6.5,
+      "epss": 0.01376,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-152070",
+      "title": "Acronis Backup Improper Authorization Vulnerability",
+      "vendor": "Acronis",
+      "product": "Acronis Backup plugin for cPanel & WHM",
+      "priority": "P1",
+      "cvss": 8.8,
+      "epss": 0.00916,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-155117",
+      "title": "Mitel MiCollab Untrusted Search Path Vulnerability",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "priority": "P1",
+      "cvss": 7.8,
+      "epss": 0.0057,
+      "kev": true
+    }
+  ],
+  "upgrades": [],
+  "p2": [
+    {
+      "id": "CVE-2026-155121",
+      "title": null,
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.07027,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-155219",
+      "title": "Linksys LN1400/MBE7000/MX6200 JNAP StopBlinkingNodeLed setup.lua stopBlinkingNodeLed os command injection",
+      "vendor": "Linksys",
+      "product": "LN1400",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.04024,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-135366",
+      "title": "Command injection via remote image aliases in the PowerShell completion in LXD",
+      "vendor": "Canonical",
+      "product": "LXD",
+      "priority": "P2",
+      "cvss": 7.5,
+      "epss": 0.0377,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-155183",
+      "title": "DrayTek Vigor2960 mainfunction.cgi sub_14914 command injection",
+      "vendor": "DrayTek",
+      "product": "Vigor2960",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.03718,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-155217",
+      "title": "Tenda HG9/HG10 ATE Factory Service ate generic_ate os command injection",
+      "vendor": "Tenda",
+      "product": "HG9",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.0327,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-155912",
+      "title": "LinkPi ENC1 builds 20260731 through 20260930 Unauthenticated OS Command Injection via upgrade.php",
+      "vendor": "LinkPi",
+      "product": "ENC1",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.02772,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-132058",
+      "title": "Remote Code Execution via Insecure Deserialization in Perfex CRM",
+      "vendor": "Perfex",
+      "product": "Perfex CRM",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.02559,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-155182",
+      "title": "DrayTek Vigor2960 cvmupload mainfunction.cgi os command injection",
+      "vendor": "DrayTek",
+      "product": "Vigor2960",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.02264,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-155181",
+      "title": "DrayTek Vigor2960 apmupload mainfunction.cgi doAPMUpload command injection",
+      "vendor": "DrayTek",
+      "product": "Vigor2960",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.02264,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-128971",
+      "title": "TrustLynx SignBox archive-file-system: unauthenticated path traversal allowing file access and code execution as the service user",
+      "vendor": "TrustLynx",
+      "product": "SignBox (DMSS) archive-file-system",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.02011,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-155218",
+      "title": "Tenda HG9/HG10 Boa formImportOMCIShell os command injection",
+      "vendor": "Tenda",
+      "product": "HG9",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.01745,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-144285",
+      "title": "Netis Systems MW5360 Router Hidden Functionality",
+      "vendor": "Netis Systems",
+      "product": "MW5360 Router",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.01368,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-155294",
+      "title": "TOTOLINK X6000R shttpd cstecgi.cgi authentication bypass",
+      "vendor": "TOTOLINK",
+      "product": "X6000R",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.01357,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-155908",
+      "title": "Agenta before 0.133.2 Default Credentials via AGENTA_AUTH_KEY replace-me Fallback",
+      "vendor": "Agenta-AI",
+      "product": "agenta",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01295,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-155034",
+      "title": "Template::Stash::XS versions before 3.107 for Perl read freed memory when code run during a variable lookup frees the value being read",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.01286,
+      "kev": false
+    }
+  ],
+  "news": [
+    {
+      "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-146888"
+      ]
+    },
+    {
+      "title": "Second Anthropic-Found Drupal Flaw Comes Under Attack",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.securityweek.com/second-anthropic-found-drupal-flaw-comes-under-attack/",
+      "source": "SecurityWeek",
+      "related_cve": [
+        "CVE-2026-154269"
+      ]
+    },
+    {
+      "title": "Barracuda Warns of Third Exploited ESG Vulnerability Since November",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.securityweek.com/barracuda-warns-of-third-exploited-esg-vulnerability-since-november/",
+      "source": "SecurityWeek",
+      "related_cve": [
+        "CVE-2026-151754"
+      ]
+    },
+    {
+      "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-133146"
+      ]
+    },
+    {
+      "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-138442"
+      ]
+    },
+    {
+      "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-152654"
+      ]
+    },
+    {
+      "title": "Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-149556"
+      ]
+    },
+    {
+      "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "FreshBooks takes accounting platform offline after security threat",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    }
+  ]
+}
