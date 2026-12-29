@@ -33,6 +33,24 @@ def enabled() -> bool:
 
 
 def _ask_json(system: str, user: str, max_tokens: int = 500) -> dict:
+    return _parse_json(_ask(system, user, max_tokens))
+
+
+def _parse_json(text: str) -> dict:
+    """응답에서 JSON 객체 추출. 코드블록(```json)으로 감싸거나 앞뒤에 설명이 붙어도 처리. 실패하면 원문 일부와 함께 예외"""
+    t = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+    for cand in (t, (re.search(r"\{.*\}", t, re.S) or [None])[0]):
+        if cand:
+            try:
+                d = json.loads(cand)
+                if isinstance(d, dict):
+                    return d
+            except ValueError:
+                pass
+    raise ValueError(f"JSON 아님: {text[:300]!r}")
+
+
+def _ask(system: str, user: str, max_tokens: int) -> str:
     r = requests.post(
         API,
         headers={
@@ -45,9 +63,11 @@ def _ask_json(system: str, user: str, max_tokens: int = 500) -> dict:
         timeout=60,
     )
     r.raise_for_status()
-    text = "".join(b.get("text", "") for b in r.json().get("content", []) if b.get("type") == "text")
-    m = re.search(r"\{.*\}", text, re.S)
-    return json.loads(m.group(0)) if m else {}
+    j = r.json()
+    text = "".join(b.get("text", "") for b in j.get("content", []) if b.get("type") == "text")
+    if j.get("stop_reason") == "max_tokens":
+        raise ValueError(f"응답이 max_tokens({max_tokens})에서 잘림: {text[-200:]!r}")
+    return text
 
 
 def _stamp(d: dict) -> dict:
@@ -78,13 +98,20 @@ DAILY_SYSTEM = (
     "너는 보안 관제팀의 취약점 담당자다. 하루치 CVE·KEV·뉴스 목록을 보고 한국어로 일일 브리프를 쓴다. "
     "반드시 JSON 하나만 출력: {\"headline\": \"오늘의 핵심 한 줄(40자 이내)\", "
     "\"summary_ko\": \"오늘 무엇이 중요했는지 3문장 이내\", "
+    "\"news_trend\": \"news(그날 보안 뉴스 제목 전체)의 전반적인 흐름 2~3문장. 기사 문장을 옮기지 말 것\", "
     "\"picks\": [{\"id\": \"CVE-...\", \"why\": \"왜 봐야 하는지 1문장\"}]} "
     "picks는 입력의 candidates에 있는 ID 중 최대 5개. 입력에 없는 사실은 쓰지 않는다. 숫자는 입력 값을 그대로 쓴다."
 )
 
 
 def summarize_daily(payload: dict) -> dict:
-    out = _ask_json(DAILY_SYSTEM, json.dumps(payload, ensure_ascii=False), max_tokens=1200)
+    text = _ask(DAILY_SYSTEM, json.dumps(payload, ensure_ascii=False), max_tokens=2000)
+    out = _parse_json(text)
+    if not out.get("headline"):  # 키가 한 단계 안에 들어간 경우 ({"brief": {...}})
+        out = next((v for v in out.values() if isinstance(v, dict) and v.get("headline")), out)
+    if not out.get("headline"):
+        raise ValueError(f"headline 없음: {text[:300]!r}")
     ids = {c["id"] for c in payload.get("candidates", [])}
     picks = [{"id": p.get("id"), "why": p.get("why", "")} for p in out.get("picks", []) if p.get("id") in ids][:5]
-    return _stamp({"headline": out.get("headline", ""), "summary_ko": out.get("summary_ko", ""), "picks": picks})
+    return _stamp({"headline": out.get("headline", ""), "summary_ko": out.get("summary_ko", ""),
+                   "news_trend": out.get("news_trend", "") if payload.get("news") else "", "picks": picks})

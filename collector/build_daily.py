@@ -9,16 +9,23 @@ data/daily/
 python -m collector.build_daily [--date YYYY-MM-DD] [--no-ai]
 """
 import argparse
+import re
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 
 from . import ai
-from .common import DATA, load_json, save_json, today_kst, utc_iso
+from .common import DATA, load_json, save_json, utc_iso
 
 OUT = DATA / "daily"
 PRANK = {"P1": 0, "P2": 1, "P3": 2, "P4": 3}
 MAX_LIST = 15   # 화면·AI 입력에 넣는 CVE 수
 MAX_NEWS = 10
+MAX_NEWS_AI = 60  # 뉴스 동향 요약에 넣는 그날 기사 제목 수
+GENERIC = {"inc", "inc.", "ltd", "ltd.", "llc", "corp", "corporation", "co.", "the", "project",
+           "software", "systems", "networks", "foundation", "technologies", "group", "n/a"}
+# 기사에 너무 자주 나와 이름만으로는 관련성을 판단할 수 없는 벤더·제품 → CVE ID나 더 구체적인 제품명으로만 연결
+BROAD = {"microsoft", "google", "apple", "linux", "red hat", "oracle", "ibm", "meta", "amazon",
+         "windows", "android", "macos", "ios", "kernel", "linux kernel"}
 
 
 def base_date() -> str:
@@ -27,6 +34,41 @@ def base_date() -> str:
 
 def _row(r: dict) -> dict:
     return {k: r.get(k) for k in ("id", "title", "vendor", "product", "priority", "cvss", "epss", "kev")}
+
+
+VULN_CUE = re.compile(r"flaw|vulnerab|exploit|zero-day|0-day|patch|cve-|rce|bug|취약점|패치|악용|제로데이", re.I)
+
+
+def _keywords(r: dict) -> tuple:
+    """(제품명 단어, 벤더명 단어) — 일반 단어·짧은 단어·너무 흔한 이름 제외"""
+    def words(v):
+        v = (v or "").strip().lower()
+        out = set()
+        if len(v) >= 4 and v not in GENERIC | BROAD:
+            out.add(v)
+        first = v.split(" ")[0] if v else ""
+        if len(first) >= 4 and first not in GENERIC | BROAD and v not in BROAD:
+            out.add(first)
+        return out
+    return words(r.get("product")), words(r.get("vendor"))
+
+
+def _hit(word: str, text: str) -> bool:
+    return re.search(rf"(?<![\w-]){re.escape(word)}(?![\w-])", text) is not None
+
+
+def _related(n: dict, cands: list) -> bool:
+    """꼭 볼 CVE의 ID를 언급했거나, 제품명이 제목에 있거나, 벤더명 + 취약점 관련 단어가 함께 있는 기사.
+    벤더명만으로는 'Quantum'(post-quantum) 같은 일반 단어와 섞이므로 취약점 단어를 함께 요구"""
+    if set(n.get("related_cve") or []) & {r["id"] for r in cands}:
+        return True
+    title = f"{n.get('title') or ''} {n.get('title_ko') or ''}".lower()
+    cue = VULN_CUE.search(title) is not None
+    for r in cands:
+        prod, vend = _keywords(r)
+        if any(_hit(k, title) for k in prod) or (cue and any(_hit(k, title) for k in vend)):
+            return True
+    return False
 
 
 def build(date: str) -> dict:
@@ -41,8 +83,9 @@ def build(date: str) -> dict:
         kev_ids |= set((v.get("kev_added") or {}).get(date, []))
     kev = [by_id[c] for c in sorted(kev_ids) if c in by_id]
 
-    # 우선순위 상승: 이번 수집에서 P1·P2로 올라간 예전 CVE (그날 공개분 제외)
-    ups = [u for u in load_json(DATA / "cve" / "upgrades.json", {}).get(today_kst(), [])
+    # 우선순위 상승: 이 브리프를 만드는 수집(기준일 다음 날 KST 아침)에서 P1·P2로 올라간 예전 CVE (그날 공개분 제외)
+    run_day = (datetime.fromisoformat(date) + timedelta(days=1)).date().isoformat()
+    ups = [u for u in load_json(DATA / "cve" / "upgrades.json", {}).get(run_day, [])
            if u[0] in by_id and (by_id[u[0]].get("published") or "") < date]
 
     key = lambda r: (PRANK[r["priority"]], -(r.get("epss") or 0), -(r.get("cvss") or 0))
@@ -51,10 +94,10 @@ def build(date: str) -> dict:
     up_rows = sorted((by_id[u[0]] for u in ups if u[0] not in {r["id"] for r in must}), key=key)
     candidates = (must + up_rows + p2)[:MAX_LIST]
 
-    news = [n for n in load_json(DATA / "news" / "index.json", []) if (n.get("published") or "")[:10] == date]
-    focus = {r["id"] for r in candidates}
-    news.sort(key=lambda n: (not set(n.get("related_cve") or []) & focus, not n.get("related_cve")))
-    news = [{k: n.get(k) for k in ("title", "title_ko", "summary_ko", "url", "source", "related_cve")} for n in news[:MAX_NEWS]]
+    all_news = [n for n in load_json(DATA / "news" / "index.json", []) if (n.get("published") or "")[:10] == date]
+    related = [n for n in all_news if _related(n, candidates)]
+    related.sort(key=lambda n: not n.get("related_cve"))
+    news = [{k: n.get(k) for k in ("title", "title_ko", "summary_ko", "url", "source", "related_cve")} for n in related[:MAX_NEWS]]
 
     return {
         "date": date,
@@ -65,7 +108,9 @@ def build(date: str) -> dict:
         "upgrades": [{**_row(by_id[u[0]]), "from": u[1]} for u in ups][:MAX_LIST],
         "p2": [_row(r) for r in p2[:MAX_LIST]],
         "news": news,
+        "news_total": len(all_news),
         "_candidates": [_row(r) for r in candidates],
+        "_news_titles": [n.get("title_ko") or n["title"] for n in all_news[:MAX_NEWS_AI]],
     }
 
 
@@ -73,6 +118,7 @@ def main(date: str = None, no_ai: bool = False) -> dict:
     date = date or base_date()
     brief = build(date)
     cands = brief.pop("_candidates")
+    titles = brief.pop("_news_titles")
     path = OUT / f"{date}.json"
     old = load_json(path, {})
 
@@ -82,11 +128,11 @@ def main(date: str = None, no_ai: bool = False) -> dict:
                 "date": date, "counts": brief["counts"], "top_vendors": brief["vendors"],
                 "candidates": cands,
                 "upgrades": [{"id": u["id"], "from": u["from"], "to": u["priority"]} for u in brief["upgrades"]],
-                "news": [n.get("title_ko") or n["title"] for n in brief["news"]],
+                "news": titles,
             })
         except Exception as e:
             print(f"[daily] AI 실패: {e}")
-    if "ai" not in brief and old.get("ai"):
+    if "ai" not in brief and (old.get("ai") or {}).get("headline"):
         brief["ai"] = old["ai"]  # AI 실패 시 이전 총평 유지
 
     save_json(path, brief, compact=False)
