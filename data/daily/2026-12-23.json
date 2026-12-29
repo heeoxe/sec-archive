@@ -1,0 +1,301 @@
+{
+  "date": "2026-12-23",
+  "generated": "2026-12-29T00:19:10Z",
+  "counts": {
+    "n": 672,
+    "P1": 1,
+    "P2": 79,
+    "P3": 233,
+    "P4": 359,
+    "kev": 4,
+    "up": 0
+  },
+  "vendors": {
+    "nltk": 57,
+    "IBM": 56,
+    "Apache Software Foundation": 20,
+    "Red Hat": 16,
+    "Gravitee": 11
+  },
+  "must": [
+    {
+      "id": "CVE-2026-125615",
+      "title": "Six Apart Movable Type OS Command Injection Vulnerability",
+      "vendor": "Six Apart Ltd.",
+      "product": "Movable Type",
+      "priority": "P1",
+      "cvss": 9.8,
+      "epss": 0.8246,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-156441",
+      "title": "Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
+      "vendor": "Quantum",
+      "product": "CatDV",
+      "priority": "P1",
+      "cvss": 9.1,
+      "epss": 0.01624,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-144980",
+      "title": "Six Apart Movable Type Observable Discrepancy Vulnerability",
+      "vendor": "Six Apart Ltd.",
+      "product": "Movable Type",
+      "priority": "P1",
+      "cvss": 7.5,
+      "epss": 0.01298,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-156442",
+      "title": "Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
+      "vendor": "Quantum",
+      "product": "CatDV",
+      "priority": "P1",
+      "cvss": 7.7,
+      "epss": 0.01143,
+      "kev": true
+    }
+  ],
+  "upgrades": [],
+  "p2": [
+    {
+      "id": "CVE-2026-158921",
+      "title": null,
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.0568,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-158924",
+      "title": null,
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.0568,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-158912",
+      "title": null,
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.05572,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-158923",
+      "title": null,
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.03342,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-158536",
+      "title": "TOTOLINK N300RT Boa Web Server formSiteSurveyProfile os command injection",
+      "vendor": "TOTOLINK",
+      "product": "N300RT",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.02811,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-13123",
+      "title": "Arbitrary File Write to RCE via Symlink Directory Traversal in keras.utils.get_file and keras.utils.extract_archive",
+      "vendor": "keras-team",
+      "product": "keras-team/keras",
+      "priority": "P2",
+      "cvss": 8.8,
+      "epss": 0.02716,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-158539",
+      "title": "D-Link DIR-823X goahead missing authentication",
+      "vendor": "D-Link",
+      "product": "DIR-823X",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.02438,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-139968",
+      "title": null,
+      "vendor": "Six Apart Ltd.",
+      "product": "Movable Type",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.02231,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-154967",
+      "title": "Joomla Extension - yootheme.com - Unauthenticated remote code execution via GraphQL directives in YOOtheme Pro 4.5.0-4.5.36, 5.0.0-5.0.59",
+      "vendor": "yootheme.com",
+      "product": "YOOtheme Pro extension for Joomla",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.0208,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-158537",
+      "title": "Tenda FH1201 Web Server httpd getwebuserpwd improper authentication",
+      "vendor": "Tenda",
+      "product": "FH1201",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.01932,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-14284",
+      "title": "Arbitrary Code Execution in keras-team/keras",
+      "vendor": "keras-team",
+      "product": "keras-team/keras",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01621,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-158897",
+      "title": "tick-stock-panel before 0.1.86 Code Injection via Strategy Code Save Endpoint",
+      "vendor": "shy3130",
+      "product": "tick-stock-panel",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.0162,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-158886",
+      "title": "Osmocom libosmocore 1.13.0 through 1.14.2 NULL Pointer Dereference via iofd_handle_segmented_read",
+      "vendor": "Osmocom",
+      "product": "libosmocore",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.01619,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-125351",
+      "title": "Security vulnerabilities have been found IBM Verify Identity Access and IBM Security Verify Access",
+      "vendor": "IBM",
+      "product": "Verify Identity Access",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01375,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-158544",
+      "title": "TOTOLINK A950RG wireless.so setWiFiWdsAddConfig stack-based overflow",
+      "vendor": "TOTOLINK",
+      "product": "A950RG",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.01327,
+      "kev": false
+    }
+  ],
+  "news": [
+    {
+      "title": "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-155101"
+      ]
+    },
+    {
+      "title": "서비스나우·아이폰 백업 결함 ‘실제 악용’... 미국 CISA, 연방기관에 25일까지 조치 명령",
+      "title_ko": "서비스나우·아이폰 백업 결함 ‘실제 악용’... 미국 CISA, 연방기관에 25일까지 조치 명령",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148185",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": [
+        "CVE-2026-138442"
+      ]
+    },
+    {
+      "title": "Casio says Yotpo breach exposed 1.35 million customer records",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "Australian agencies pause online services over holidays to thwart hackers",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html",
+      "source": "The Hacker News",
+      "related_cve": []
+    },
+    {
+      "title": "W3C resets all account passwords after hackers breach its systems",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "DigiCert, Barnes & Noble sites compromised to steal credit cards",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "New WA Sync Malware Steals WhatsApp Web Sessions, Browser Cookies, and Saved Passwords",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html",
+      "source": "The Hacker News",
+      "related_cve": []
+    },
+    {
+      "title": "한국신용카드결제 정산 시스템 침해... 결제 관련 정보 등 유출",
+      "title_ko": "한국신용카드결제 정산 시스템 침해... 결제 관련 정보 등 유출",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148203",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "모의 공격 85%가 차단망 통과... METR “앤트로픽 AI 에이전트, 감시 무력화할 수도”",
+      "title_ko": "모의 공격 85%가 차단망 통과... METR “앤트로픽 AI 에이전트, 감시 무력화할 수도”",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148193",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    }
+  ]
+}

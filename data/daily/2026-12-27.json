@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-27",
+  "generated": "2026-12-29T00:19:10Z",
+  "counts": {
+    "n": 316,
+    "P1": 0,
+    "P2": 0,
+    "P3": 65,
+    "P4": 251,
+    "kev": 0,
+    "up": 0
+  },
+  "vendors": {
+    "Apache Software Foundation": 35,
+    "MinIO": 10,
+    "Vim": 6,
+    "doramart": 6,
+    "siyuan-note": 5
+  },
+  "must": [],
+  "upgrades": [],
+  "p2": [],
+  "news": [
+    {
+      "title": "삼성전자, 협력사 해킹에 개인정보 1600여건 유출... 개인정보위 조사 착수",
+      "title_ko": "삼성전자, 협력사 해킹에 개인정보 1600여건 유출... 개인정보위 조사 착수",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148255",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "Vodafone data breach exposes banking details of some UK customers",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "연세대, 해킹 정황 있더니 결국 개인정보 유출... 2달 새 또 유출사고",
+      "title_ko": "연세대, 해킹 정황 있더니 결국 개인정보 유출... 2달 새 또 유출사고",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148254",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "Rogers warns of data breach impacting internet and TV customers",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "美 보안업체 해킹에 토스 불똥... 임직원·제휴사 직원 개인정보 유출",
+      "title_ko": "美 보안업체 해킹에 토스 불똥... 임직원·제휴사 직원 개인정보 유출",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148253",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "이메일 발송 창구가 뚫렸다... 피델리티인터내셔널 고객 정보 유출",
+      "title_ko": "이메일 발송 창구가 뚫렸다... 피델리티인터내셔널 고객 정보 유출",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148218",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "오리온, 협력사 소통 포털 해킹으로 개인정보 2440건 유출",
+      "title_ko": "오리온, 협력사 소통 포털 해킹으로 개인정보 2440건 유출",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148252",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "부산도시철도 앱 개인정보 유출 의심... 이름·전화번호 등 노출 가능성",
+      "title_ko": "부산도시철도 앱 개인정보 유출 의심... 이름·전화번호 등 노출 가능성",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148251",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "호주 기업·기관 잇단 해킹... 정부 “공개된 공격 거의 모두 해외 범죄 조직 소행”",
+      "title_ko": "호주 기업·기관 잇단 해킹... 정부 “공개된 공격 거의 모두 해외 범죄 조직 소행”",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148190",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "스마트 계약 허점으로 289만달러 빼돌려... ‘노매드 브리지’ 탈취범, 미국서 유죄 인정",
+      "title_ko": "스마트 계약 허점으로 289만달러 빼돌려... ‘노매드 브리지’ 탈취범, 미국서 유죄 인정",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148216",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    }
+  ]
+}

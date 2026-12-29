@@ -1,0 +1,289 @@
+{
+  "date": "2026-12-21",
+  "generated": "2026-12-29T00:19:10Z",
+  "counts": {
+    "n": 675,
+    "P1": 3,
+    "P2": 72,
+    "P3": 204,
+    "P4": 396,
+    "kev": 0,
+    "up": 0
+  },
+  "vendors": {
+    "Apache Software Foundation": 30,
+    "FFmpeg": 27,
+    "Trend Micro, Inc.": 21,
+    "zephyrproject": 17,
+    "Red Hat": 12
+  },
+  "must": [
+    {
+      "id": "CVE-2026-145459",
+      "title": "Apple iOS and iPadOS SQL Injection Vulnerability",
+      "vendor": "Apple",
+      "product": "iOS and iPadOS",
+      "priority": "P1",
+      "cvss": 7,
+      "epss": 0.01835,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-156441",
+      "title": "Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
+      "vendor": "Quantum",
+      "product": "CatDV",
+      "priority": "P1",
+      "cvss": 9.1,
+      "epss": 0.01624,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-156442",
+      "title": "Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
+      "vendor": "Quantum",
+      "product": "CatDV",
+      "priority": "P1",
+      "cvss": 7.7,
+      "epss": 0.01143,
+      "kev": true
+    }
+  ],
+  "upgrades": [],
+  "p2": [
+    {
+      "id": "CVE-2026-156569",
+      "title": "Webmin through 2.680 Authentication Bypass via PAM Conversation Login Field Injection",
+      "vendor": "webmin",
+      "product": "webmin",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.09284,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-154683",
+      "title": "Joomla Extension - joomcoder.com - Unauthenticated OS command injection in Audio field in JoomCCK extension 1.0-6.4.4",
+      "vendor": "joomcoder.com",
+      "product": "JoomCCK extension for Joomla",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.06175,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-156240",
+      "title": "Linksys Velop LN1100 JNAP Action run_central.sh BTRequestStartSmartConnectClient os command injection",
+      "vendor": "Linksys",
+      "product": "Velop LN1100",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.04607,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-156241",
+      "title": "Linksys Velop LN1100 JNAP Action run_central.sh BTRequestGetSmartConnectStatus os command injection",
+      "vendor": "Linksys",
+      "product": "Velop LN1100",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.04505,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-156239",
+      "title": "Linksys Velop LN1100 JNAP Action run_central.sh BTRequestGetSmartConnectStatus os command injection",
+      "vendor": "Linksys",
+      "product": "Velop LN1100",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.03738,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-156256",
+      "title": "Linksys Velop LN1100 BLE btsetup Provisioning GATT Service sub_13778 os command injection",
+      "vendor": "Linksys",
+      "product": "Velop LN1100",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.03204,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-156197",
+      "title": "TOTOLINK N600R Validity_check setDiagnosisCfg os command injection",
+      "vendor": "TOTOLINK",
+      "product": "N600R",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.02668,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-156238",
+      "title": "Linksys Velop LN1100 SmartConnect libolympus_api.so Ol_SetSmartConnectServer os command injection",
+      "vendor": "Linksys",
+      "product": "Velop LN1100",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.02423,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-156215",
+      "title": "D-Link DIR-1260 anweb action_traceroute os command injection",
+      "vendor": "D-Link",
+      "product": "DIR-1260",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.02196,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-156216",
+      "title": "D-Link DAP-2310 Web Backend atp ExeShell os command injection",
+      "vendor": "D-Link",
+      "product": "DAP-2310",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.0217,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-156347",
+      "title": "TOTOLINK A950RG cloudupdate_check parse_upgserver_info os command injection",
+      "vendor": "TOTOLINK",
+      "product": "A950RG",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.02071,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-152738",
+      "title": null,
+      "vendor": "WebPros",
+      "product": "Sitejet Builder for cPanel",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01944,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-156964",
+      "title": "Khoj 1.42.0 before 2.0.0 Insecure Default Configuration via Exposed VNC Service",
+      "vendor": "khoj-ai",
+      "product": "khoj",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01645,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-134176",
+      "title": "Apache Roller: Unauthenticated remote code execution through the installer page title",
+      "vendor": "Apache Software Foundation",
+      "product": "Apache Roller",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01539,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-156245",
+      "title": "TRENDnet TEW-921DAP Action Dispatcher ssi missing authentication",
+      "vendor": "TRENDnet",
+      "product": "TEW-921DAP",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.0152,
+      "kev": false
+    }
+  ],
+  "news": [
+    {
+      "title": "카스퍼스키 “’네메스IIS‘ 취약점 공개 후 하루 만에 1000개 기업 공격 당했다”",
+      "title_ko": "카스퍼스키 “’네메스IIS‘ 취약점 공개 후 하루 만에 1000개 기업 공격 당했다”",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148145",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": [
+        "CVE-2026-142748"
+      ]
+    },
+    {
+      "title": "Yazio data breach exposes personal data of 26.5 million users",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "OpenAI pauses EIM1 model after AI agents go off-task, plan wedding",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "AI-powered ARTEX attacks target US chipmakers, federal agencies",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+      "source": "The Hacker News",
+      "related_cve": []
+    },
+    {
+      "title": "ShinyHunters Suspect Accused of Plotting to Kill Former Google Researcher and Ex-Group Member",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html",
+      "source": "The Hacker News",
+      "related_cve": []
+    },
+    {
+      "title": "Researcher Chains RCS Attachment Flaw to Zero-Click Code Execution in Google Messages",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html",
+      "source": "The Hacker News",
+      "related_cve": []
+    },
+    {
+      "title": "Suspected Silver Fox Hackers Target Belarus With ValleyRAT in Telegram Phishing Attacks",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html",
+      "source": "The Hacker News",
+      "related_cve": []
+    },
+    {
+      "title": "한전 해킹한 해커, 한국수자원공사 내부 데이터 탈취 주장",
+      "title_ko": "한전 해킹한 해커, 한국수자원공사 내부 데이터 탈취 주장",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148136",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "AI Pushes Meta and Microsoft to Accelerate Post-Quantum Migration",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.securityweek.com/ai-pushes-meta-and-microsoft-to-accelerate-post-quantum-migration/",
+      "source": "SecurityWeek",
+      "related_cve": []
+    }
+  ]
+}

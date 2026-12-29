@@ -1,0 +1,281 @@
+{
+  "date": "2026-12-22",
+  "generated": "2026-12-29T00:19:10Z",
+  "counts": {
+    "n": 1382,
+    "P1": 0,
+    "P2": 121,
+    "P3": 262,
+    "P4": 999,
+    "kev": 2,
+    "up": 0
+  },
+  "vendors": {
+    "Linux": 548,
+    "Tanium": 76,
+    "Adobe": 53,
+    "Apache Software Foundation": 43,
+    "Dell": 31
+  },
+  "must": [
+    {
+      "id": "CVE-2026-138442",
+      "title": "Unauthenticated Sandbox Escape in ServiceNow AI Platform",
+      "vendor": "ServiceNow",
+      "product": "ServiceNow AI Platform",
+      "priority": "P1",
+      "cvss": 9.3,
+      "epss": 0.03327,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-145459",
+      "title": "Apple iOS and iPadOS SQL Injection Vulnerability",
+      "vendor": "Apple",
+      "product": "iOS and iPadOS",
+      "priority": "P1",
+      "cvss": 7,
+      "epss": 0.01835,
+      "kev": true
+    }
+  ],
+  "upgrades": [],
+  "p2": [
+    {
+      "id": "CVE-2026-155101",
+      "title": "A case-fold twin's reset token sets the Global Owner's password",
+      "vendor": "MongoDB",
+      "product": "Ops Manager",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.08832,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-157914",
+      "title": "Lucee before 5.4.4.22 and 6.0 before 6.0.1.1 Unauthenticated RCE via Admin.cfc invoke()",
+      "vendor": "lucee",
+      "product": "Lucee",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.05834,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-156583",
+      "title": "TOTOLINK A3700R cstecgi.cgi setStaticDhcpRules os command injection",
+      "vendor": "TOTOLINK",
+      "product": "A3700R",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.04956,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-157272",
+      "title": "CMSSW through CMSSW_20_0_0_patch2 OS Command Injection via ECAL CondDB plot.php",
+      "vendor": "cms-sw",
+      "product": "cmssw",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.04818,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-156254",
+      "title": "Linksys Velop LN1100 JNAP Diagnostics ExecSysCommand os command injection",
+      "vendor": "Linksys",
+      "product": "Velop LN1100",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.04567,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-156590",
+      "title": "D-Link DIR-868L DS-Lite DHCPv6 AFTR Configuration Scripts IPV4.DSLITE.php os command injection",
+      "vendor": "D-Link",
+      "product": "DIR-868L",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.03902,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-156603",
+      "title": "TOTOLINK X6000R cloudupdate_check os command injection",
+      "vendor": "TOTOLINK",
+      "product": "X6000R",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.03696,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-156901",
+      "title": "GL.iNet RMQ1 AstroWarp astrowarp.lua commands.astrowarp.virtual_ip_info os command injection",
+      "vendor": "GL.iNet",
+      "product": "GL-MT3000",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.03494,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-158298",
+      "title": "ovos-tts-plugin-cotovia before 0.5.1a1 OS Command Injection via get_tts()",
+      "vendor": "OpenVoiceOS",
+      "product": "ovos-tts-plugin-cotovia",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.0333,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-156354",
+      "title": "D-Link DCS-933L lanconfig landap_change_idpassword os command injection",
+      "vendor": "D-Link",
+      "product": "DCS-933L",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.03138,
+      "kev": false
+    },
+    {
+      "id": "CVE-2019-25789",
+      "title": "node-wifi before 2.0.12 OS Command Injection via connect() and deleteConnection()",
+      "vendor": "friedrith",
+      "product": "node-wifi",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.03001,
+      "kev": false
+    },
+    {
+      "id": "CVE-2020-37293",
+      "title": "Keymetrics vizion before 2.1.0 OS Command Injection via revertTo() Revision Parameter",
+      "vendor": "keymetrics",
+      "product": "vizion",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.02914,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-156591",
+      "title": "D-Link DCS-1100/DCS-1130L Web infMain.sh doIt os command injection",
+      "vendor": "D-Link",
+      "product": "DCS-1100",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.02853,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-156910",
+      "title": "Edimax IC-5150W/IC-5160GC/IC-7113W/IC-3140W factory.cgi os command injection",
+      "vendor": "Edimax",
+      "product": "IC-5150W",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.02734,
+      "kev": false
+    },
+    {
+      "id": "CVE-2020-37292",
+      "title": "git-tags-remote before 1.0.4 OS Command Injection via get() Repository Argument",
+      "vendor": "sh0ji",
+      "product": "git-tags-remote",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.02731,
+      "kev": false
+    }
+  ],
+  "news": [
+    {
+      "title": "Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack/",
+      "source": "SecurityWeek",
+      "related_cve": [
+        "CVE-2026-145459"
+      ]
+    },
+    {
+      "title": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-145459"
+      ]
+    },
+    {
+      "title": "Insurance giant Sompo warns of breach exposing 27.6 million records",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "German police investigate teen behind AI-built Prime Market drug platform",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "명품 시계 롤렉스, 국내 고객 개인정보 유출... 본사 시스템 무단 접근",
+      "title_ko": "명품 시계 롤렉스, 국내 고객 개인정보 유출... 본사 시스템 무단 접근",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148181",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+      "source": "The Hacker News",
+      "related_cve": []
+    },
+    {
+      "title": "New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Despite MFA",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
+      "source": "The Hacker News",
+      "related_cve": []
+    },
+    {
+      "title": "가입자 1억900만 명 통화 기록 노출... AT&T, FCC와 합의하고 보안에 7500만달러",
+      "title_ko": "가입자 1억900만 명 통화 기록 노출... AT&T, FCC와 합의하고 보안에 7500만달러",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148167",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "Hackers Accessed Data of 26.5 Million Yazio Users",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.securityweek.com/hackers-accessed-data-of-26-5-million-yazio-users/",
+      "source": "SecurityWeek",
+      "related_cve": []
+    }
+  ]
+}

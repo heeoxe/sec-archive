@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-26",
+  "generated": "2026-12-29T00:19:10Z",
+  "counts": {
+    "n": 261,
+    "P1": 0,
+    "P2": 0,
+    "P3": 123,
+    "P4": 138,
+    "kev": 0,
+    "up": 0
+  },
+  "vendors": {
+    "stackideas.com": 10,
+    "Stellar Cyber": 8,
+    "joomsky.com": 7,
+    "ash-project": 7,
+    "veraison": 5
+  },
+  "must": [],
+  "upgrades": [],
+  "p2": [],
+  "news": [
+    {
+      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "北 연계 해커, 사회공학 공격에 AI 활용... 4억달러 넘는 가상화폐 탈취했다",
+      "title_ko": "北 연계 해커, 사회공학 공격에 AI 활용... 4억달러 넘는 가상화폐 탈취했다",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148250",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "GIST AI 플랫폼 해킹... 회원 329명 개인정보 유출",
+      "title_ko": "GIST AI 플랫폼 해킹... 회원 329명 개인정보 유출",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148249",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "일본골프협회 해킹... 선수 1만2400명 개인정보 유출",
+      "title_ko": "일본골프협회 해킹... 선수 1만2400명 개인정보 유출",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148247",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "중원대학교, 외부 해킹으로 개인정보 유출 추정... 긴급 보안조치 착수",
+      "title_ko": "중원대학교, 외부 해킹으로 개인정보 유출 추정... 긴급 보안조치 착수",
+      "summary_ko": null,
+      "url": "https://www.boannews.com/news/articleView.html?idxno=148246",
+      "source": "보안뉴스 사건·사고",
+      "related_cve": []
+    },
+    {
+      "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+      "source": "The Hacker News",
+      "related_cve": []
+    },
+    {
+      "title": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
+      "source": "The Hacker News",
+      "related_cve": []
+    }
+  ]
+}
