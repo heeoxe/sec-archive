@@ -349,5 +349,9 @@ button.menu__item { text-align: left; }
 .dlist a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .daily__range { font-size: 13px; color: #555; margin: -36px 0 12px; }
 .daily__trend { font-size: 15px; line-height: 1.65; padding: 12px 0 4px; border-top: 1px solid var(--line); }
+ul.daily__trend { list-style: none; }
+ul.daily__trend li { padding: 4px 0 4px 14px; position: relative; color: #3a3d42; }
+ul.daily__trend li::before { content: ""; position: absolute; left: 0; top: 14px; width: 5px; height: 5px; border-radius: 50%; background: var(--muted); }
+ul.daily__trend b { font-weight: 500; color: var(--fg); }
 .dlist--news li { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 860px) { .daily__cols { grid-template-columns: minmax(0, 1fr); } }

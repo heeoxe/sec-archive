@@ -122,7 +122,9 @@ def build(date: str) -> dict:
         "news": news,
         "news_total": len(all_news),
         "_candidates": [_row(r) for r in candidates],
-        "_news_titles": [n.get("title_ko") or n["title"] for n in all_news[:MAX_NEWS_AI]],
+        # 뉴스 동향용: 제목 + 요약 앞부분 + 출처 (구체적인 기관·제품명이 요약에 들어 있는 경우가 많음)
+        "_news_titles": [{"title": n.get("title_ko") or n["title"], "summary": (n.get("summary_ko") or "")[:160],
+                          "source": n.get("source"), "cve": n.get("related_cve") or []} for n in all_news[:MAX_NEWS_AI]],
     }
 
 

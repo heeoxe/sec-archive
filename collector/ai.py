@@ -102,12 +102,22 @@ DAILY_SYSTEM = (
     "너는 보안 관제팀의 취약점 담당자다. 하루치 CVE·KEV·뉴스 목록을 보고 한국어로 일일 브리프를 쓴다. "
     "반드시 JSON 하나만 출력: {\"headline\": \"오늘의 핵심 한 줄(40자 이내)\", "
     "\"summary_ko\": \"오늘 무엇이 중요했는지 3문장 이내\", "
-    "\"news_trend\": \"news(그날 보안 뉴스 제목 전체)의 전반적인 흐름 2~3문장. 기사 문장을 옮기지 말 것\", "
+    "\"news_trend\": [\"주제: 구체 사례\", ...], "
     "\"picks\": [\"CVE-...\"], "
     "\"notes\": [{\"id\": \"CVE-...\", \"why\": \"무엇이 위험하고 무엇을 확인해야 하는지 1문장\"}]} "
+    "news_trend는 news(그날 보안 기사 목록)를 주제별로 묶은 3~5개 항목. 각 항목은 '주제: 구체 사례' 형식으로, "
+    "기사에 나온 실제 기관·기업명, 제품명, 위협 그룹·악성코드명, CVE, 피해 규모(건수 등)를 넣는다. "
+    "'증가함', '지속됨' 같은 일반론만으로 끝내지 말 것. 기사 문장을 그대로 옮기지 말 것. "
     "picks는 candidates 중 가장 먼저 봐야 할 ID 최대 5개. notes는 candidates의 모든 ID에 하나씩 빠짐없이 작성. "
     "입력에 없는 사실은 쓰지 않는다. 숫자는 입력 값을 그대로 쓴다. " + STYLE
 )
+
+
+def _lines(v) -> list:
+    """news_trend: 배열이 정상. 문자열로 오면 줄·문장 단위로 나눔"""
+    if isinstance(v, list):
+        return [str(x).strip() for x in v if str(x).strip()][:5]
+    return [x.strip() for x in re.split(r"\n+|(?<=[.。])\s+", str(v or "")) if x.strip()][:5]
 
 
 def summarize_daily(payload: dict) -> dict:
@@ -125,6 +135,6 @@ def summarize_daily(payload: dict) -> dict:
             notes.setdefault(p["id"], p["why"])
     picks = [p for p in picks if p in ids][:5]
     return _stamp({"headline": out.get("headline", ""), "summary_ko": out.get("summary_ko", ""),
-                   "news_trend": out.get("news_trend", "") if payload.get("news") else "",
+                   "news_trend": _lines(out.get("news_trend")) if payload.get("news") else [],
                    "picks": [{"id": p, "why": notes.get(p, "")} for p in picks],
                    "notes": [{"id": i, "why": w} for i, w in notes.items() if w]})
