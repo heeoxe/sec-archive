@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "generated": "2026-12-29T00:36:08Z",
+  "generated": "2026-12-29T01:03:42Z",
   "counts": {
     "n": 350,
     "P1": 0,
@@ -8,7 +8,7 @@
     "P3": 114,
     "P4": 224,
     "kev": 0,
-    "up": 0
+    "up": 15
   },
   "vendors": {
     "open-webui": 34,
@@ -18,7 +18,188 @@
     "Red Hat": 9
   },
   "must": [],
-  "upgrades": [],
+  "upgrades": [
+    {
+      "id": "CVE-2026-138374",
+      "title": "AsyncSSH 2.7.0 before 2.24.2 Argument Injection via ProxyCommand Token Substitution",
+      "vendor": "ronf",
+      "product": "AsyncSSH",
+      "priority": "P2",
+      "cvss": 7.7,
+      "epss": 0.0089,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-29"
+    },
+    {
+      "id": "CVE-2026-138121",
+      "title": "Kestra 1.3.24 before 1.3.41 Insufficient Credential Expiration via Basic-Auth Token Cache",
+      "vendor": "Kestra",
+      "product": "Kestra",
+      "priority": "P2",
+      "cvss": 7.5,
+      "epss": 0.0085,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-28"
+    },
+    {
+      "id": "CVE-2026-138376",
+      "title": "AsyncSSH 1.13.1 before 2.24.2 Improper Authentication via Host-Based Auth Key Carry-Over",
+      "vendor": "ronf",
+      "product": "AsyncSSH",
+      "priority": "P2",
+      "cvss": 7.4,
+      "epss": 0.0081,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-29"
+    },
+    {
+      "id": "CVE-2026-140389",
+      "title": "phpMyFAQ 4.1.11 Remember-Me Cookie Not Invalidated After Password Change",
+      "vendor": "thorsten",
+      "product": "phpMyFAQ",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.00759,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-01"
+    },
+    {
+      "id": "CVE-2025-71325",
+      "title": "picklescan - Detection Bypass via STACK_GLOBAL Opcode Parsing Logic Flaw",
+      "vendor": "picklescan",
+      "product": "picklescan",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.00694,
+      "kev": false,
+      "from": "new",
+      "published": "2026-06-17"
+    },
+    {
+      "id": "CVE-2026-138377",
+      "title": "AsyncSSH 1.13.1 before 2.24.2 Improper Certificate Validation via known_client_hosts",
+      "vendor": "ronf",
+      "product": "AsyncSSH",
+      "priority": "P2",
+      "cvss": 7.6,
+      "epss": 0.00479,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-29"
+    },
+    {
+      "id": "CVE-2026-53776",
+      "title": "Perry < 0.5.1166 JWT Expiration Bypass via verify_decode",
+      "vendor": "PerryTS",
+      "product": "perry",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.00472,
+      "kev": false,
+      "from": "new",
+      "published": "2026-06-16"
+    },
+    {
+      "id": "CVE-2026-126453",
+      "title": "OpenEMR before 8.5.0 Inverted Document Expiration Check Exposes PHI via FHIR Binary",
+      "vendor": "openemr",
+      "product": "openemr",
+      "priority": "P2",
+      "cvss": 7.1,
+      "epss": 0.00444,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-13"
+    },
+    {
+      "id": "CVE-2026-73611",
+      "title": "File Browser 2.50.0 before 2.63.22 JWT Expiration Bypass",
+      "vendor": "filebrowser",
+      "product": "filebrowser",
+      "priority": "P2",
+      "cvss": 7.6,
+      "epss": 0.004,
+      "kev": false,
+      "from": "new",
+      "published": "2026-08-13"
+    },
+    {
+      "id": "CVE-2026-123528",
+      "title": "Vikunja before 2.7.1 Insufficient Session Expiration via HTTP Token Middleware",
+      "vendor": "go-vikunja",
+      "product": "vikunja",
+      "priority": "P2",
+      "cvss": 7.6,
+      "epss": 0.00377,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-08"
+    },
+    {
+      "id": "CVE-2026-13227",
+      "title": "ERPNext before 15.115.0 and 16.26.0 - Authorization bypass in Prospect opportunities API",
+      "vendor": "Frappe",
+      "product": "ERPNext",
+      "priority": "P2",
+      "cvss": 7.1,
+      "epss": 0.00328,
+      "kev": false,
+      "from": "new",
+      "published": "2026-08-04"
+    },
+    {
+      "id": "CVE-2026-49134",
+      "title": "CodexBar < 0.32.0 Privilege Escalation via CLI Installer Temp File",
+      "vendor": "steipete",
+      "product": "CodexBar",
+      "priority": "P2",
+      "cvss": 7.5,
+      "epss": 0.00269,
+      "kev": false,
+      "from": "new",
+      "published": "2026-06-01"
+    },
+    {
+      "id": "CVE-2026-63089",
+      "title": "WireGuard Easy Weak Token Generation Information Disclosure via OTL Route",
+      "vendor": "wg-easy",
+      "product": "wg-easy",
+      "priority": "P2",
+      "cvss": 9,
+      "epss": 0.00251,
+      "kev": false,
+      "from": "new",
+      "published": "2026-07-16"
+    },
+    {
+      "id": "CVE-2026-49135",
+      "title": "CodexBar < 0.32.0 Insecure Temporary File Handling in Notarization Workflow",
+      "vendor": "steipete",
+      "product": "CodexBar",
+      "priority": "P2",
+      "cvss": 7.2,
+      "epss": 0.00231,
+      "kev": false,
+      "from": "new",
+      "published": "2026-06-01"
+    },
+    {
+      "id": "CVE-2026-54375",
+      "title": "VitaFit Android < 2.8.1.0 Long-Lived Session Token Exposure",
+      "vendor": "Shenzhen Shine Industrial Co., Ltd.",
+      "product": "VitaFit",
+      "priority": "P2",
+      "cvss": 8.6,
+      "epss": 0.00187,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-04"
+    }
+  ],
   "p2": [
     {
       "id": "CVE-2020-37295",

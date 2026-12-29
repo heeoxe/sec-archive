@@ -1,6 +1,6 @@
 {
   "date": "2026-12-25",
-  "generated": "2026-12-29T00:36:08Z",
+  "generated": "2026-12-29T01:03:42Z",
   "counts": {
     "n": 219,
     "P1": 0,
@@ -8,7 +8,7 @@
     "P3": 76,
     "P4": 136,
     "kev": 0,
-    "up": 0
+    "up": 18
   },
   "vendors": {
     "OpenAirInterface": 12,
@@ -18,7 +18,188 @@
     "huginn": 5
   },
   "must": [],
-  "upgrades": [],
+  "upgrades": [
+    {
+      "id": "CVE-2026-92580",
+      "title": "AVideo before 29.1.0 CloneSite Stored Shell Injection via SSH Password CSRF",
+      "vendor": "WWBN",
+      "product": "AVideo",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.01577,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-16"
+    },
+    {
+      "id": "CVE-2026-136916",
+      "title": "HortusFox before 6.5 Password Reset Poisoning via Host Header",
+      "vendor": "danielbrendel",
+      "product": "hortusfox-web",
+      "priority": "P2",
+      "cvss": 8.6,
+      "epss": 0.01005,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-25"
+    },
+    {
+      "id": "CVE-2026-136915",
+      "title": "HortusFox before 6.5 Workspace Backup Exposure via Predictable Filenames",
+      "vendor": "danielbrendel",
+      "product": "hortusfox-web",
+      "priority": "P2",
+      "cvss": 8.2,
+      "epss": 0.00968,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-25"
+    },
+    {
+      "id": "CVE-2026-145083",
+      "title": "MONAI before 1.6.1 Path Traversal via download_large_files",
+      "vendor": "Project-MONAI",
+      "product": "MONAI",
+      "priority": "P2",
+      "cvss": 7.2,
+      "epss": 0.00842,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-04"
+    },
+    {
+      "id": "CVE-2026-40035",
+      "title": "Unfurl - Werkzeug Debugger Exposure via String Config Parsing",
+      "vendor": "obsidianforensics",
+      "product": "unfurl",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.00633,
+      "kev": false,
+      "from": "new",
+      "published": "2026-04-08"
+    },
+    {
+      "id": "CVE-2026-88937",
+      "title": "knowns through 0.37.8 Path Traversal via Template Engine",
+      "vendor": "knowns-dev",
+      "product": "knowns",
+      "priority": "P2",
+      "cvss": 8.6,
+      "epss": 0.00517,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-10"
+    },
+    {
+      "id": "CVE-2026-124424",
+      "title": "WWBN AVideo Path Traversal Arbitrary VTT File Write via receiveAsync.json.php",
+      "vendor": "WWBN",
+      "product": "AVideo",
+      "priority": "P2",
+      "cvss": 7.1,
+      "epss": 0.00438,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-08"
+    },
+    {
+      "id": "CVE-2026-92578",
+      "title": "WWBN AVideo before 29.1.0 Authentication Bypass via Stored Password Hash",
+      "vendor": "WWBN",
+      "product": "AVideo",
+      "priority": "P2",
+      "cvss": 9.2,
+      "epss": 0.00418,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-16"
+    },
+    {
+      "id": "CVE-2026-91965",
+      "title": "WWBN AVideo before 29.1.0 Broken Access Control via Live Endpoints",
+      "vendor": "WWBN",
+      "product": "AVideo",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.0041,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-15"
+    },
+    {
+      "id": "CVE-2026-92804",
+      "title": "Nango through 0.72.10 Server-Side Request Forgery via Configuration",
+      "vendor": "NangoHQ",
+      "product": "Nango",
+      "priority": "P2",
+      "cvss": 7.1,
+      "epss": 0.00346,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-16"
+    },
+    {
+      "id": "CVE-2026-82644",
+      "title": "WWBN AVideo Brute-force Rate Limiting Bypass via Missing User-Agent",
+      "vendor": "WWBN",
+      "product": "AVideo",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.00345,
+      "kev": false,
+      "from": "new",
+      "published": "2026-08-30"
+    },
+    {
+      "id": "CVE-2026-85164",
+      "title": "WWBN AVideo Server-Side Request Forgery via set_api_userImages",
+      "vendor": "WWBN",
+      "product": "AVideo",
+      "priority": "P2",
+      "cvss": 7.1,
+      "epss": 0.00295,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-03"
+    },
+    {
+      "id": "CVE-2026-65604",
+      "title": "Skipper before 0.27.35 Incomplete Fix for CVE-2026-50197 Policy Bypass",
+      "vendor": "zalando",
+      "product": "skipper",
+      "priority": "P2",
+      "cvss": 8.8,
+      "epss": 0.0029,
+      "kev": false,
+      "from": "new",
+      "published": "2026-07-23"
+    },
+    {
+      "id": "CVE-2026-85163",
+      "title": "AVideo Server-Side Request Forgery via epg_link parameter",
+      "vendor": "WWBN",
+      "product": "AVideo",
+      "priority": "P2",
+      "cvss": 7.1,
+      "epss": 0.00264,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-03"
+    },
+    {
+      "id": "CVE-2026-85160",
+      "title": "AVideo before 29.1.0 CSRF and Path Traversal via stopLive.php",
+      "vendor": "WWBN",
+      "product": "AVideo",
+      "priority": "P2",
+      "cvss": 7.2,
+      "epss": 0.00256,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-03"
+    }
+  ],
   "p2": [
     {
       "id": "CVE-2026-108172",

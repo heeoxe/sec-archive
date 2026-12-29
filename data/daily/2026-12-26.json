@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "generated": "2026-12-29T00:36:08Z",
+  "generated": "2026-12-29T01:03:42Z",
   "counts": {
     "n": 261,
     "P1": 0,
@@ -8,7 +8,7 @@
     "P3": 103,
     "P4": 138,
     "kev": 0,
-    "up": 0
+    "up": 1
   },
   "vendors": {
     "stackideas.com": 10,
@@ -18,7 +18,20 @@
     "veraison": 5
   },
   "must": [],
-  "upgrades": [],
+  "upgrades": [
+    {
+      "id": "CVE-2023-7028",
+      "title": "Weak Password Recovery Mechanism for Forgotten Password in GitLab",
+      "vendor": "GitLab",
+      "product": "GitLab",
+      "priority": "P1",
+      "cvss": 10,
+      "epss": 0.95094,
+      "kev": true,
+      "from": "new",
+      "published": "2024-01-12"
+    }
+  ],
   "p2": [
     {
       "id": "CVE-2026-160415",
