@@ -1,12 +1,12 @@
 {
   "date": "2026-12-25",
-  "generated": "2026-12-29T00:19:10Z",
+  "generated": "2026-12-29T00:36:08Z",
   "counts": {
     "n": 219,
     "P1": 0,
-    "P2": 0,
-    "P3": 82,
-    "P4": 137,
+    "P2": 7,
+    "P3": 76,
+    "P4": 136,
     "kev": 0,
     "up": 0
   },
@@ -19,89 +19,78 @@
   },
   "must": [],
   "upgrades": [],
-  "p2": [],
-  "news": [
+  "p2": [
     {
-      "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
-      "source": "The Hacker News",
-      "related_cve": [
-        "CVE-2026-114015"
-      ]
+      "id": "CVE-2026-108172",
+      "title": null,
+      "vendor": "Docusnap",
+      "product": "Docusnap",
+      "priority": "P2",
+      "cvss": 9.6,
+      "epss": 0.00616,
+      "kev": false
     },
     {
-      "title": "네이버클라우드 공공기관용 서비스 해킹... 일부 고객사 관리자 정보 유출",
-      "title_ko": "네이버클라우드 공공기관용 서비스 해킹... 일부 고객사 관리자 정보 유출",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148245",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": []
+      "id": "CVE-2026-159296",
+      "title": "Linksys MR7350 Web Server lighttpd-rainier-conf.lua resource consumption",
+      "vendor": "Linksys",
+      "product": "MR7350",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.00598,
+      "kev": false
     },
     {
-      "title": "결제 버튼 누르면 카드 정보 빼돌려... 디지서트 장바구니에 탈취 코드 심겨",
-      "title_ko": "결제 버튼 누르면 카드 정보 빼돌려... 디지서트 장바구니에 탈취 코드 심겨",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148213",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": []
+      "id": "CVE-2022-51037",
+      "title": "node-fetch 3.0.0 through 3.3.2 Denial of Service via Redirect Handling",
+      "vendor": "node-fetch",
+      "product": "node-fetch",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.0052,
+      "kev": false
     },
     {
-      "title": "INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
-      "source": "The Hacker News",
-      "related_cve": []
+      "id": "CVE-2026-159702",
+      "title": "TastyIgniter ti-ext-user 4.0.0 before 4.4.3 and core 4.0.0 before 4.6.5 Privilege Escalation via super_user",
+      "vendor": "tastyigniter",
+      "product": "ti-ext-user",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.00508,
+      "kev": false
     },
     {
-      "title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
-      "source": "The Hacker News",
-      "related_cve": []
+      "id": "CVE-2026-160022",
+      "title": "Taskosaur before 0.1.4 Cross-Tenant Authorization Bypass via organizationId in RolesGuard",
+      "vendor": "Taskosaur",
+      "product": "Taskosaur",
+      "priority": "P2",
+      "cvss": 7.2,
+      "epss": 0.00467,
+      "kev": false
     },
     {
-      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
-      "source": "The Hacker News",
-      "related_cve": []
+      "id": "CVE-2026-159642",
+      "title": "GO Feature Flag Relay Proxy 1.46.0 before 1.59.1 Cross-Flagset Disclosure via WebSocket",
+      "vendor": "thomaspoignant",
+      "product": "go-feature-flag",
+      "priority": "P2",
+      "cvss": 7.1,
+      "epss": 0.0028,
+      "kev": false
     },
     {
-      "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
-      "source": "The Hacker News",
-      "related_cve": []
-    },
-    {
-      "title": "관세청 여행자 휴대품 세관신고 웹, AI 해킹으로 털렸나? 약 86만명 개인정보 유출",
-      "title_ko": "관세청 여행자 휴대품 세관신고 웹, AI 해킹으로 털렸나? 약 86만명 개인정보 유출",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148243",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": []
-    },
-    {
-      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
-      "source": "BleepingComputer",
-      "related_cve": []
-    },
-    {
-      "title": "연세대, 두 달 만에 또 해킹 정황... 대표 홈페이지도 ‘먹통’",
-      "title_ko": "연세대, 두 달 만에 또 해킹 정황... 대표 홈페이지도 ‘먹통’",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148242",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": []
+      "id": "CVE-2026-115737",
+      "title": "Bigship REST API 1.0.3 - 1.0.10 - Unauthenticated WooCommerce API Key Disclosure, Order Status Update and API Key Deletion",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.0024,
+      "kev": false
     }
-  ]
+  ],
+  "news": [],
+  "news_total": 21
 }

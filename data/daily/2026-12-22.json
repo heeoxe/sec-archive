@@ -1,11 +1,11 @@
 {
   "date": "2026-12-22",
-  "generated": "2026-12-29T00:19:10Z",
+  "generated": "2026-12-29T00:36:08Z",
   "counts": {
     "n": 1382,
     "P1": 0,
-    "P2": 121,
-    "P3": 262,
+    "P2": 129,
+    "P3": 254,
     "P4": 999,
     "kev": 2,
     "up": 0
@@ -212,70 +212,7 @@
       "related_cve": [
         "CVE-2026-145459"
       ]
-    },
-    {
-      "title": "Insurance giant Sompo warns of breach exposing 27.6 million records",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
-      "source": "BleepingComputer",
-      "related_cve": []
-    },
-    {
-      "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
-      "source": "BleepingComputer",
-      "related_cve": []
-    },
-    {
-      "title": "German police investigate teen behind AI-built Prime Market drug platform",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform/",
-      "source": "BleepingComputer",
-      "related_cve": []
-    },
-    {
-      "title": "명품 시계 롤렉스, 국내 고객 개인정보 유출... 본사 시스템 무단 접근",
-      "title_ko": "명품 시계 롤렉스, 국내 고객 개인정보 유출... 본사 시스템 무단 접근",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148181",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": []
-    },
-    {
-      "title": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
-      "source": "The Hacker News",
-      "related_cve": []
-    },
-    {
-      "title": "New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Despite MFA",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
-      "source": "The Hacker News",
-      "related_cve": []
-    },
-    {
-      "title": "가입자 1억900만 명 통화 기록 노출... AT&T, FCC와 합의하고 보안에 7500만달러",
-      "title_ko": "가입자 1억900만 명 통화 기록 노출... AT&T, FCC와 합의하고 보안에 7500만달러",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148167",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": []
-    },
-    {
-      "title": "Hackers Accessed Data of 26.5 Million Yazio Users",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.securityweek.com/hackers-accessed-data-of-26-5-million-yazio-users/",
-      "source": "SecurityWeek",
-      "related_cve": []
     }
-  ]
+  ],
+  "news_total": 34
 }

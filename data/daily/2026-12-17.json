@@ -1,10 +1,10 @@
 {
   "date": "2026-12-17",
-  "generated": "2026-12-29T00:19:09Z",
+  "generated": "2026-12-29T00:36:08Z",
   "counts": {
     "n": 827,
-    "P1": 5,
-    "P2": 75,
+    "P1": 6,
+    "P2": 74,
     "P3": 353,
     "P4": 394,
     "kev": 3,
@@ -69,6 +69,16 @@
       "kev": true
     },
     {
+      "id": "CVE-2026-152654",
+      "title": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "vendor": "SonicWall",
+      "product": "SMA1000",
+      "priority": "P1",
+      "cvss": 9.8,
+      "epss": 0.01991,
+      "kev": true
+    },
+    {
       "id": "CVE-2026-152070",
       "title": "Acronis Backup Improper Authorization Vulnerability",
       "vendor": "Acronis",
@@ -109,16 +119,6 @@
       "priority": "P2",
       "cvss": 9.3,
       "epss": 0.02064,
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-152654",
-      "title": null,
-      "vendor": "SonicWall",
-      "product": "SMA1000",
-      "priority": "P2",
-      "cvss": 9.8,
-      "epss": 0.01991,
       "kev": false
     },
     {
@@ -230,57 +230,19 @@
       "cvss": 9.1,
       "epss": 0.01273,
       "kev": false
+    },
+    {
+      "id": "CVE-2026-155011",
+      "title": "Masuit.Tools.AspNetCore before 2026.4.7 XML Entity Expansion DoS via BodyOrDefaultBinderMiddleware",
+      "vendor": "ldqk",
+      "product": "Masuit.Tools.AspNetCore",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.01265,
+      "kev": false
     }
   ],
   "news": [
-    {
-      "title": "Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/",
-      "source": "SecurityWeek",
-      "related_cve": [
-        "CVE-2026-145705"
-      ]
-    },
-    {
-      "title": "로그인 없이 방화벽 최고 권한 내준다... 시스코 VPN 결함, 이미 공격에 악용",
-      "title_ko": "로그인 없이 방화벽 최고 권한 내준다... 시스코 VPN 결함, 이미 공격에 악용",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148054",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": [
-        "CVE-2026-131524"
-      ]
-    },
-    {
-      "title": "Code Execution Flaw in Cisco Firewalls Exploited in Attacks",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.securityweek.com/code-execution-flaw-in-cisco-firewalls-exploited-in-attacks/",
-      "source": "SecurityWeek",
-      "related_cve": [
-        "CVE-2026-131524"
-      ]
-    },
-    {
-      "title": "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
-      "source": "The Hacker News",
-      "related_cve": [
-        "CVE-2026-142383"
-      ]
-    },
-    {
-      "title": "Booking.com warns of third-party breach exposing ID verification data",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
-      "source": "BleepingComputer",
-      "related_cve": []
-    },
     {
       "title": "Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution",
       "title_ko": null,
@@ -290,36 +252,21 @@
       "related_cve": []
     },
     {
-      "title": "Redis suffers security breach exposing customer database backups",
+      "title": "Hackers Exploit Critical Barracuda Flaw to Hijack Email Security Gateways and Erase Logs",
       "title_ko": null,
       "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/",
-      "source": "BleepingComputer",
-      "related_cve": []
-    },
-    {
-      "title": "ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html",
       "source": "The Hacker News",
       "related_cve": []
     },
     {
-      "title": "PHP Security Updates Resolve Critical Code Execution Vulnerabilities",
+      "title": "Drupal Warns of Actively Exploited Critical JSON:API Flaw That Can Expose Restricted Data",
       "title_ko": null,
       "summary_ko": null,
-      "url": "https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/",
-      "source": "SecurityWeek",
-      "related_cve": []
-    },
-    {
-      "title": "보험 상담도 신규 가입도 차질 빚은 올스테이트... 원인으로 AI 사이버 공격 지목",
-      "title_ko": "보험 상담도 신규 가입도 차질 빚은 올스테이트... 원인으로 AI 사이버 공격 지목",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148056",
-      "source": "보안뉴스 사건·사고",
+      "url": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html",
+      "source": "The Hacker News",
       "related_cve": []
     }
-  ]
+  ],
+  "news_total": 44
 }

@@ -1,11 +1,11 @@
 {
   "date": "2026-12-24",
-  "generated": "2026-12-29T00:19:10Z",
+  "generated": "2026-12-29T00:36:08Z",
   "counts": {
     "n": 350,
     "P1": 0,
-    "P2": 0,
-    "P3": 126,
+    "P2": 12,
+    "P3": 114,
     "P4": 224,
     "kev": 0,
     "up": 0
@@ -19,91 +19,128 @@
   },
   "must": [],
   "upgrades": [],
-  "p2": [],
-  "news": [
+  "p2": [
     {
-      "title": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
-      "source": "The Hacker News",
-      "related_cve": [
-        "CVE-2026-107101"
-      ]
+      "id": "CVE-2020-37295",
+      "title": "node-git-lib through 1.6.0 OS Command Injection via add() files Argument",
+      "vendor": "joeyism",
+      "product": "node-git-lib",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.02086,
+      "kev": false
     },
     {
-      "title": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
-      "source": "The Hacker News",
-      "related_cve": [
-        "CVE-2026-156441"
-      ]
+      "id": "CVE-2026-154786",
+      "title": "Open WebUI: Previewed pages can reach the terminal server API via parent segments in the browser preview path",
+      "vendor": "open-webui",
+      "product": "open-webui",
+      "priority": "P2",
+      "cvss": 9.6,
+      "epss": 0.01085,
+      "kev": false
     },
     {
-      "title": "Singapore healthcare data breach impacts 1.1 million people",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
-      "source": "BleepingComputer",
-      "related_cve": []
+      "id": "CVE-2026-159174",
+      "title": "Tanq16 local-content-share through 37 Path Traversal via File Handlers",
+      "vendor": "Tanq16",
+      "product": "local-content-share",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.00993,
+      "kev": false
     },
     {
-      "title": "랜섬웨어 ‘건라’, 커리어넷 내부 데이터 공개... 개인 회원 정보 포함",
-      "title_ko": "랜섬웨어 ‘건라’, 커리어넷 내부 데이터 공개... 개인 회원 정보 포함",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148240",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": []
+      "id": "CVE-2026-159153",
+      "title": "Platypush before 1.4.2 Unauthenticated Path Traversal via /resources/ Route",
+      "vendor": "blacklight",
+      "product": "platypush",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.00864,
+      "kev": false
     },
     {
-      "title": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
-      "source": "The Hacker News",
-      "related_cve": []
+      "id": "CVE-2026-159159",
+      "title": "libopenapi-validator before 0.16.3 Security Requirement Bypass via Percent-Encoded Path Segments",
+      "vendor": "pb33f",
+      "product": "libopenapi-validator",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.00768,
+      "kev": false
     },
     {
-      "title": "연말 선물 택배로 위장한 ‘스미싱’ 주의보... 피싱 사이트서 정보 빼간다",
-      "title_ko": "연말 선물 택배로 위장한 ‘스미싱’ 주의보... 피싱 사이트서 정보 빼간다",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148233",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": []
+      "id": "CVE-2026-128955",
+      "title": null,
+      "vendor": "Dell",
+      "product": "System Update",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00677,
+      "kev": false
     },
     {
-      "title": "Hackers Plant Card-Skimming Loaders on 300+ Payment Pages, Including Tax and Social Security Portals",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
-      "source": "The Hacker News",
-      "related_cve": []
+      "id": "CVE-2026-159160",
+      "title": "Pb33f libopenapi-validator before 0.16.3 Security Requirement Bypass via Base Path Matching",
+      "vendor": "pb33f",
+      "product": "libopenapi-validator",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.00673,
+      "kev": false
     },
     {
-      "title": "ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet and 17 More Stories",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html",
-      "source": "The Hacker News",
-      "related_cve": []
+      "id": "CVE-2026-102883",
+      "title": "esm.sh: Path traversal via package.json main field reads arbitrary host files",
+      "vendor": "esm-dev",
+      "product": "esm.sh",
+      "priority": "P2",
+      "cvss": 9.2,
+      "epss": 0.00648,
+      "kev": false
     },
     {
-      "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
-      "source": "BleepingComputer",
-      "related_cve": []
+      "id": "CVE-2026-159556",
+      "title": "Argo Workflows 3.0.0 through 3.7.18, 4.0.0 before 4.0.17, and 4.1.0 before 4.1.8 Denial of Service via Workflow Log Endpoint",
+      "vendor": "argoproj",
+      "product": "argo-workflows",
+      "priority": "P2",
+      "cvss": 7.1,
+      "epss": 0.0064,
+      "kev": false
     },
     {
-      "title": "영국 집권 노동당 데이터 침해... 당원·지지자 개인정보 일부 무단 접근",
-      "title_ko": "영국 집권 노동당 데이터 침해... 당원·지지자 개인정보 일부 무단 접근",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148191",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": []
+      "id": "CVE-2026-159417",
+      "title": "Convex Auth before 0.0.99 Account Takeover via Phone Sign-in Provider",
+      "vendor": "convex",
+      "product": "convex-auth",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.00611,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-159138",
+      "title": "Eloquent-power-joins before 4.4.0 SQL Injection via orderByPowerJoins() Aggregation",
+      "vendor": "kirschbaum-development",
+      "product": "eloquent-power-joins",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.00529,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-159141",
+      "title": "FileGator 8.0.0-rc1 before 8.1.3 Authentication Bypass via Case-Insensitive User Cache",
+      "vendor": "filegator",
+      "product": "filegator",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.00433,
+      "kev": false
     }
-  ]
+  ],
+  "news": [],
+  "news_total": 26
 }

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-21",
-  "generated": "2026-12-29T00:19:10Z",
+  "generated": "2026-12-29T00:36:08Z",
   "counts": {
     "n": 675,
     "P1": 3,
@@ -202,88 +202,6 @@
       "kev": false
     }
   ],
-  "news": [
-    {
-      "title": "카스퍼스키 “’네메스IIS‘ 취약점 공개 후 하루 만에 1000개 기업 공격 당했다”",
-      "title_ko": "카스퍼스키 “’네메스IIS‘ 취약점 공개 후 하루 만에 1000개 기업 공격 당했다”",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148145",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": [
-        "CVE-2026-142748"
-      ]
-    },
-    {
-      "title": "Yazio data breach exposes personal data of 26.5 million users",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
-      "source": "BleepingComputer",
-      "related_cve": []
-    },
-    {
-      "title": "OpenAI pauses EIM1 model after AI agents go off-task, plan wedding",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/",
-      "source": "BleepingComputer",
-      "related_cve": []
-    },
-    {
-      "title": "AI-powered ARTEX attacks target US chipmakers, federal agencies",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/",
-      "source": "BleepingComputer",
-      "related_cve": []
-    },
-    {
-      "title": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
-      "source": "The Hacker News",
-      "related_cve": []
-    },
-    {
-      "title": "ShinyHunters Suspect Accused of Plotting to Kill Former Google Researcher and Ex-Group Member",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html",
-      "source": "The Hacker News",
-      "related_cve": []
-    },
-    {
-      "title": "Researcher Chains RCS Attachment Flaw to Zero-Click Code Execution in Google Messages",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html",
-      "source": "The Hacker News",
-      "related_cve": []
-    },
-    {
-      "title": "Suspected Silver Fox Hackers Target Belarus With ValleyRAT in Telegram Phishing Attacks",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html",
-      "source": "The Hacker News",
-      "related_cve": []
-    },
-    {
-      "title": "한전 해킹한 해커, 한국수자원공사 내부 데이터 탈취 주장",
-      "title_ko": "한전 해킹한 해커, 한국수자원공사 내부 데이터 탈취 주장",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148136",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": []
-    },
-    {
-      "title": "AI Pushes Meta and Microsoft to Accelerate Post-Quantum Migration",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.securityweek.com/ai-pushes-meta-and-microsoft-to-accelerate-post-quantum-migration/",
-      "source": "SecurityWeek",
-      "related_cve": []
-    }
-  ]
+  "news": [],
+  "news_total": 35
 }

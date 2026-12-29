@@ -1,12 +1,12 @@
 {
   "date": "2026-12-18",
-  "generated": "2026-12-29T00:19:09Z",
+  "generated": "2026-12-29T00:36:08Z",
   "counts": {
     "n": 598,
-    "P1": 8,
+    "P1": 9,
     "P2": 58,
     "P3": 259,
-    "P4": 273,
+    "P4": 272,
     "kev": 10,
     "up": 0
   },
@@ -106,6 +106,16 @@
       "priority": "P1",
       "cvss": 8.8,
       "epss": 0.00916,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-155261",
+      "title": "Rocket Terminal Emulator Web Edition (RTE Web) unauthenticated WebSocket",
+      "vendor": "Rocket Software",
+      "product": "Rocket Terminal Emulator Web Edition (RTE Web)",
+      "priority": "P1",
+      "cvss": 6.9,
+      "epss": 0.00584,
       "kev": true
     },
     {
@@ -284,88 +294,13 @@
       ]
     },
     {
-      "title": "Second Anthropic-Found Drupal Flaw Comes Under Attack",
+      "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
       "title_ko": null,
       "summary_ko": null,
-      "url": "https://www.securityweek.com/second-anthropic-found-drupal-flaw-comes-under-attack/",
-      "source": "SecurityWeek",
-      "related_cve": [
-        "CVE-2026-154269"
-      ]
-    },
-    {
-      "title": "Barracuda Warns of Third Exploited ESG Vulnerability Since November",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.securityweek.com/barracuda-warns-of-third-exploited-esg-vulnerability-since-november/",
-      "source": "SecurityWeek",
-      "related_cve": [
-        "CVE-2026-151754"
-      ]
-    },
-    {
-      "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
       "source": "The Hacker News",
-      "related_cve": [
-        "CVE-2026-133146"
-      ]
-    },
-    {
-      "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
-      "source": "The Hacker News",
-      "related_cve": [
-        "CVE-2026-138442"
-      ]
-    },
-    {
-      "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
-      "source": "The Hacker News",
-      "related_cve": [
-        "CVE-2026-152654"
-      ]
-    },
-    {
-      "title": "Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
-      "source": "The Hacker News",
-      "related_cve": [
-        "CVE-2026-149556"
-      ]
-    },
-    {
-      "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
-      "source": "BleepingComputer",
-      "related_cve": []
-    },
-    {
-      "title": "FreshBooks takes accounting platform offline after security threat",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
-      "source": "BleepingComputer",
-      "related_cve": []
-    },
-    {
-      "title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
-      "source": "BleepingComputer",
       "related_cve": []
     }
-  ]
+  ],
+  "news_total": 38
 }

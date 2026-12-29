@@ -1,6 +1,6 @@
 {
   "date": "2026-12-28",
-  "generated": "2026-12-29T00:29:07Z",
+  "generated": "2026-12-29T00:36:09Z",
   "counts": {
     "n": 568,
     "P1": 0,
@@ -298,95 +298,6 @@
       "kev": false
     }
   ],
-  "news": [
-    {
-      "title": "Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks",
-      "title_ko": "엄격한 모드라인 검사에도 불구하고 사용자가 텍스트 파일을 열면 명령이 실행될 수 있는 Vim 취약점",
-      "summary_ko": "악성 조작된 텍스트 파일을 취약한 터미널 Vim에서 열면, 파일을 연 사용자의 권한으로 운영체제 명령이 실행될 수 있습니다. 엄격 모드라인 설정으로도 이를 막을 수 없으며, 패치 9.2.1608에서 수정되었습니다(CVE-2026-160591, CVSS 8.5).",
-      "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
-      "source": "The Hacker News",
-      "related_cve": [
-        "CVE-2026-160591"
-      ]
-    },
-    {
-      "title": "Japan suspends some online services after My Number Portal breach",
-      "title_ko": "일본, 마이넘버 포털 침해 이후 일부 온라인 서비스 중단",
-      "summary_ko": "일본 디지털청이 정부 애플리케이션 시스템에 대한 무단 접근 사고를 공개했으며, 최대 30만 명의 개인정보가 노출되었을 가능성이 있다. 이에 따라 일부 온라인 서비스가 임시로 중단된 상태다.",
-      "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
-      "source": "BleepingComputer",
-      "related_cve": []
-    },
-    {
-      "title": "Blackboard confirms security breach behind global LMS outage",
-      "title_ko": "Blackboard, 글로벌 LMS 장애의 원인이 보안 침해였다고 확인",
-      "summary_ko": "Blackboard는 일부 고객 환경에 영향을 미친 보안 침해 이후 학습관리시스템(LMS) 서비스를 중단했다고 공식 확인했다. 이번 장애는 교육기관들의 수업 운영에 광범위한 차질을 빚었다.",
-      "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
-      "source": "BleepingComputer",
-      "related_cve": []
-    },
-    {
-      "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
-      "title_ko": "HaloPSA, 제로데이 공격 여파로 자체 호스팅 사용자에게 오프라인 전환 촉구",
-      "summary_ko": "패치되지 않은 자체 호스팅 HaloPSA 플랫폼의 치명적 취약점을 해커들이 악용 중이며, 익스플로잇 코드가 공개되면서 공격이 확산되고 있다. IT 서비스 업체들이 주로 쓰는 만큼 피해 우려가 크다.",
-      "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
-      "source": "BleepingComputer",
-      "related_cve": []
-    },
-    {
-      "title": "이랜드몰 고객 문의용 챗봇 해킹... 고객 개인정보 유출 가능성",
-      "title_ko": "이랜드몰 고객 문의용 챗봇 해킹... 고객 개인정보 유출 가능성",
-      "summary_ko": "이랜드몰의 고객 문의 챗봇 시스템이 외부 공격을 받아 일부 회원의 개인정보가 조회됐을 가능성이 제기됐다. 회사는 해당 챗봇을 차단하고 보안 조치를 진행 중이며, 유출 항목과 규모는 아직 확인되지 않았다.",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148286",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": []
-    },
-    {
-      "title": "CU 점주·근무자 4만8000명 개인정보 유출",
-      "title_ko": "CU 점주·근무자 4만8000명 개인정보 유출",
-      "summary_ko": "편의점 CU의 점store 관리 앱 'CU스쿨' 서버에 외부 침입이 발생해 점주와 근무자 등 약 4만8000명의 이름, 휴대전화번호, 점포 정보 등이 유출됐다. 일부는 급여 정보까지 노출됐으며, 1690건은 마스킹되지 않은 상태로 확인됐다.",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148285",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": []
-    },
-    {
-      "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
-      "title_ko": null,
-      "summary_ko": "",
-      "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
-      "source": "The Hacker News",
-      "related_cve": []
-    },
-    {
-      "title": "강의 자료·과제 창구 멈췄다... 블랙보드, 보안 사고에 학습관리시스템 운영 중단",
-      "title_ko": "강의 자료·과제 창구 멈췄다... 블랙보드, 보안 사고에 학습관리시스템 운영 중단",
-      "summary_ko": "",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148263",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": []
-    },
-    {
-      "title": "성탄절 전날 터진 사이버 사고... 미국 애리조나대, 이메일·교내 와이파이까지 막았다",
-      "title_ko": "성탄절 전날 터진 사이버 사고... 미국 애리조나대, 이메일·교내 와이파이까지 막았다",
-      "summary_ko": "애리조나대는 12월 24일 발생한 사이버 보안 사고에 대응하기 위해 넷ID 로그인 등 주요 시스템 접속을 일시 차단했다. 이로 인해 구성원들은 이메일, 교내 와이파이, 줌 등을 사용하지 못하는 상황이다.",
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148260",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": []
-    },
-    {
-      "title": "React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget",
-      "title_ko": "React2Shell 공격자, LiteLLM 마스터 키 탈취 후 100만 달러 예산의 가상 키 생성",
-      "summary_ko": "알 수 없는 위협 행위자가 AI 인프라를 노려 자격 증명을 훔치고 클라우드 계정을 장악하려 한 정황이 Broadcom 보안 부문에 의해 공개되었다. 2026년 10월 10일부터 16일 사이 단일 IP 주소에서 활동이 관측되었다.",
-      "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
-      "source": "The Hacker News",
-      "related_cve": []
-    }
-  ],
-  "ai": {
-    "headline": "",
-    "summary_ko": "",
-    "picks": [],
-    "model": "claude-haiku-5-5",
-    "generated_at": "2026-12-29T00:29:12Z"
-  }
+  "news": [],
+  "news_total": 36
 }

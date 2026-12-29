@@ -1,12 +1,12 @@
 {
   "date": "2026-12-27",
-  "generated": "2026-12-29T00:19:10Z",
+  "generated": "2026-12-29T00:36:08Z",
   "counts": {
     "n": 316,
     "P1": 0,
-    "P2": 0,
-    "P3": 65,
-    "P4": 251,
+    "P2": 12,
+    "P3": 62,
+    "P4": 242,
     "kev": 0,
     "up": 0
   },
@@ -19,87 +19,128 @@
   },
   "must": [],
   "upgrades": [],
-  "p2": [],
-  "news": [
+  "p2": [
     {
-      "title": "삼성전자, 협력사 해킹에 개인정보 1600여건 유출... 개인정보위 조사 착수",
-      "title_ko": "삼성전자, 협력사 해킹에 개인정보 1600여건 유출... 개인정보위 조사 착수",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148255",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": []
+      "id": "CVE-2026-160555",
+      "title": "brook-web through 1.1 Unauthenticated OS Command Injection via /api/addport",
+      "vendor": "Ccapton",
+      "product": "brook-web",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.03525,
+      "kev": false
     },
     {
-      "title": "Vodafone data breach exposes banking details of some UK customers",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
-      "source": "BleepingComputer",
-      "related_cve": []
+      "id": "CVE-2026-160317",
+      "title": "Tektronix Series DPO SetSFPAdapterInfo daemon os command injection",
+      "vendor": "Tektronix",
+      "product": "Series DPO",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.02724,
+      "kev": false
     },
     {
-      "title": "연세대, 해킹 정황 있더니 결국 개인정보 유출... 2달 새 또 유출사고",
-      "title_ko": "연세대, 해킹 정황 있더니 결국 개인정보 유출... 2달 새 또 유출사고",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148254",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": []
+      "id": "CVE-2026-160185",
+      "title": "HestiaCP v-change-web-domain-ftp-path os command injection",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.02601,
+      "kev": false
     },
     {
-      "title": "Rogers warns of data breach impacting internet and TV customers",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
-      "source": "BleepingComputer",
-      "related_cve": []
+      "id": "CVE-2026-160176",
+      "title": "D-Link DCS-6501LH aoni_ipc mydlink_set_hostname os command injection",
+      "vendor": "D-Link",
+      "product": "DCS-6501LH",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.02517,
+      "kev": false
     },
     {
-      "title": "美 보안업체 해킹에 토스 불똥... 임직원·제휴사 직원 개인정보 유출",
-      "title_ko": "美 보안업체 해킹에 토스 불똥... 임직원·제휴사 직원 개인정보 유출",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148253",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": []
+      "id": "CVE-2026-160309",
+      "title": "Easypanel serviceLogs WebSocket Endpoint os command injection",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.02496,
+      "kev": false
     },
     {
-      "title": "이메일 발송 창구가 뚫렸다... 피델리티인터내셔널 고객 정보 유출",
-      "title_ko": "이메일 발송 창구가 뚫렸다... 피델리티인터내셔널 고객 정보 유출",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148218",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": []
+      "id": "CVE-2026-160573",
+      "title": "Solon before 3.10.4 Unsafe Deserialization via Redis-Backed Javabin Cache and Sessions",
+      "vendor": "opensolon",
+      "product": "solon",
+      "priority": "P2",
+      "cvss": 7.7,
+      "epss": 0.00737,
+      "kev": false
     },
     {
-      "title": "오리온, 협력사 소통 포털 해킹으로 개인정보 2440건 유출",
-      "title_ko": "오리온, 협력사 소통 포털 해킹으로 개인정보 2440건 유출",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148252",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": []
+      "id": "CVE-2026-160558",
+      "title": "OSHMI through 6.32 Local File Read via file: Scheme Bypass in proxy.php",
+      "vendor": "riclolsen",
+      "product": "OSHMI",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.00575,
+      "kev": false
     },
     {
-      "title": "부산도시철도 앱 개인정보 유출 의심... 이름·전화번호 등 노출 가능성",
-      "title_ko": "부산도시철도 앱 개인정보 유출 의심... 이름·전화번호 등 노출 가능성",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148251",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": []
+      "id": "CVE-2026-160552",
+      "title": "canSnippet through 2.0.0 SQL Injection via tag Parameter in tags.php",
+      "vendor": "ademcan",
+      "product": "canSnippet",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.00518,
+      "kev": false
     },
     {
-      "title": "호주 기업·기관 잇단 해킹... 정부 “공개된 공격 거의 모두 해외 범죄 조직 소행”",
-      "title_ko": "호주 기업·기관 잇단 해킹... 정부 “공개된 공격 거의 모두 해외 범죄 조직 소행”",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148190",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": []
+      "id": "CVE-2026-160576",
+      "title": "Posta before v0.24.0 SMTP Credential Disclosure via SMTP Server Host Change",
+      "vendor": "goposta",
+      "product": "posta",
+      "priority": "P2",
+      "cvss": 7.1,
+      "epss": 0.00419,
+      "kev": false
     },
     {
-      "title": "스마트 계약 허점으로 289만달러 빼돌려... ‘노매드 브리지’ 탈취범, 미국서 유죄 인정",
-      "title_ko": "스마트 계약 허점으로 289만달러 빼돌려... ‘노매드 브리지’ 탈취범, 미국서 유죄 인정",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148216",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": []
+      "id": "CVE-2026-124824",
+      "title": "IndyPress <= 1.1.0 - Unauthenticated Arbitrary File Upload",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00407,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-160446",
+      "title": "L-Shop 1.0.0-beta2 Payment Callback Forgery via Disabled Robokassa Payer",
+      "vendor": "D3lph1",
+      "product": "L-Shop",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.00348,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-124821",
+      "title": "Ultimate Addons for Elementor Forms <= 1.0.9 - Unauthenticated Deactivated User Re-activation via Empty Activation Key",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00258,
+      "kev": false
     }
-  ]
+  ],
+  "news": [],
+  "news_total": 10
 }
