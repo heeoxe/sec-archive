@@ -158,16 +158,15 @@
         ${(n.related_cve || []).length ? `<small>${n.related_cve.map((x) => `<button class="mono" data-cve="${esc(x)}">${esc(x)}</button>`).join(" ")}</small>` : ""}</span></li>`;
     };
     $("dailyBody").innerHTML = `
-      <p class="daily__range">기준: ${esc(b.date)} (UTC) = KST ${esc(mmdd(b.date))} 09:00 ~ ${esc(mmdd(addDays(b.date, 1)))} 09:00 · CVE 공개 시각과 뉴스 게시 시각 모두 같은 구간</p>
-      ${ai?.headline ? `<div class="daily__ai"><h3>${esc(ai.headline)}</h3>${ai.summary_ko ? `<p>${esc(ai.summary_ko)}</p>` : ""}
-        <small>AI 총평 · ${esc(ai.model || "")} · ${esc(kst(ai.generated_at, { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }))} 생성</small></div>` : ""}
+      <p class="daily__range" title="KST ${esc(mmdd(b.date))} 09:00 ~ ${esc(mmdd(addDays(b.date, 1)))} 09:00">${esc(b.date)} (UTC)</p>
+      ${ai?.headline ? `<blockquote class="daily__ai"><small>AI 총평</small><h3>${esc(ai.headline)}</h3>${ai.summary_ko ? `<p>${esc(ai.summary_ko)}</p>` : ""}</blockquote>` : ""}
       <div class="atiles">${tile(`${mmdd(b.date)} 공개 (UTC)`, c.n)}${tile("P1", c.P1, true)}${tile("P2", c.P2)}${tile("KEV 등재", c.kev)}${tile("우선순위 상승", c.up)}</div>
       <div class="daily__cols">
         <div><h3 class="sub">꼭 볼 CVE <span>· P1·KEV → 우선순위 상승 → P2</span></h3>
           <ul class="dlist">${rows.map(cveLi).join("") || `<li><span></span><span class="d-muted">P1·P2 해당 없음</span></li>`}</ul></div>
         <div>${ai?.news_trend ? `<h3 class="sub">뉴스 동향 <span>· 기사 ${(b.news_total ?? 0).toLocaleString()}건 기준</span></h3><p class="daily__trend">${esc(ai.news_trend)}</p>` : ""}
-          <h3 class="sub">관련 뉴스 <span>· 꼭 볼 CVE의 ID·제품을 다룬 기사 ${(b.news || []).length}</span></h3>
-          <ul class="dlist dlist--news">${(b.news || []).map(newsLi).join("") || `<li><span class="d-muted">꼭 볼 CVE와 관련된 기사가 없습니다.</span></li>`}</ul></div>
+          <h3 class="sub">CVE 관련 주요 뉴스 <span>· ${(b.news || []).length}</span></h3>
+          <ul class="dlist dlist--news">${(b.news || []).map(newsLi).join("") || `<li><span class="d-muted">이 날 CVE 관련 주요 뉴스가 없습니다.</span></li>`}</ul></div>
       </div>`;
   }
 
