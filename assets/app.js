@@ -164,8 +164,9 @@
       <div class="daily__cols">
         <div><h3 class="sub">꼭 볼 CVE <span>· P1·KEV → 우선순위 상승 → P2</span></h3>
           <ul class="dlist">${rows.map(cveLi).join("") || `<li><span></span><span class="d-muted">P1·P2 해당 없음</span></li>`}</ul></div>
-        <div><h3 class="sub">관련 뉴스 <span>· ${(b.news || []).length}</span></h3>
-          <ul class="dlist dlist--news">${(b.news || []).map(newsLi).join("") || `<li><span class="d-muted">이 날 공개된 뉴스가 없습니다.</span></li>`}</ul></div>
+        <div>${ai?.news_trend ? `<h3 class="sub">뉴스 동향 <span>· 기사 ${(b.news_total ?? 0).toLocaleString()}건 기준</span></h3><p class="daily__trend">${esc(ai.news_trend)}</p>` : ""}
+          <h3 class="sub">관련 뉴스 <span>· 꼭 볼 CVE의 ID·제품을 다룬 기사 ${(b.news || []).length}</span></h3>
+          <ul class="dlist dlist--news">${(b.news || []).map(newsLi).join("") || `<li><span class="d-muted">꼭 볼 CVE와 관련된 기사가 없습니다.</span></li>`}</ul></div>
       </div>`;
   }
 
