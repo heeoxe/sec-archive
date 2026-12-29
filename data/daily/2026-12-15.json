@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "generated": "2026-12-29T00:19:09Z",
+  "generated": "2026-12-29T00:36:08Z",
   "counts": {
     "n": 851,
     "P1": 0,
@@ -192,92 +192,6 @@
       "kev": false
     }
   ],
-  "news": [
-    {
-      "title": "Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
-      "source": "The Hacker News",
-      "related_cve": [
-        "CVE-2026-141110"
-      ]
-    },
-    {
-      "title": "Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
-      "source": "The Hacker News",
-      "related_cve": [
-        "CVE-2026-142748"
-      ]
-    },
-    {
-      "title": "Hackers automate NemesIIS exploitation with self-spreading malware",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
-      "source": "BleepingComputer",
-      "related_cve": [
-        "CVE-2026-142748"
-      ]
-    },
-    {
-      "title": "Hackers breach Redsys payment gateway, 500,000 credit cards exposed",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
-      "source": "BleepingComputer",
-      "related_cve": []
-    },
-    {
-      "title": "AI-powered attack hijacked DEUTZ SerDia updates to push infostealer",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/",
-      "source": "BleepingComputer",
-      "related_cve": []
-    },
-    {
-      "title": "Doppel Hits $1.25 Billion Valuation With $150 Million Series D Round",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.securityweek.com/doppel-hits-1-25-billion-valuation-with-150-million-series-d-round/",
-      "source": "SecurityWeek",
-      "related_cve": []
-    },
-    {
-      "title": "‘2026 카이스트 KCAMP 어워드’ 시상식 성료... 경영·기술·사회공헌 리더 3인 수상",
-      "title_ko": "‘2026 카이스트 KCAMP 어워드’ 시상식 성료... 경영·기술·사회공헌 리더 3인 수상",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148019",
-      "source": "보안뉴스 IT·과학",
-      "related_cve": []
-    },
-    {
-      "title": "공식 설치 파일에 악성코드가... 이메일 앱 메일버드 넥스트, 윈도용 파일 일부 변조",
-      "title_ko": "공식 설치 파일에 악성코드가... 이메일 앱 메일버드 넥스트, 윈도용 파일 일부 변조",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=148001",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": []
-    },
-    {
-      "title": "Aurascape Raises $55 Million in Series B Funding",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.securityweek.com/aurascape-raises-55-million-in-series-b-funding/",
-      "source": "SecurityWeek",
-      "related_cve": []
-    },
-    {
-      "title": "Bex Supply Chain Attack Dumps Production Secrets Into Public GitHub Actions Logs",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html",
-      "source": "The Hacker News",
-      "related_cve": []
-    }
-  ]
+  "news": [],
+  "news_total": 38
 }

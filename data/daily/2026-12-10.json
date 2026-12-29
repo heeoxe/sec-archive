@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "generated": "2026-12-29T00:19:09Z",
+  "generated": "2026-12-29T00:36:07Z",
   "counts": {
     "n": 853,
     "P1": 1,
@@ -254,62 +254,21 @@
       ]
     },
     {
-      "title": "Linux Kernel Flaw Targeted in LLM-Assisted Attacks Added to CISA KEV",
+      "title": "New Palo Alto Networks PAN-OS flaw actively targeted in attacks",
       "title_ko": null,
       "summary_ko": null,
-      "url": "https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/",
-      "source": "SecurityWeek",
-      "related_cve": [
-        "CVE-2026-52910"
-      ]
-    },
-    {
-      "title": "Critical ASP.NET NemesIIS Flaw Under Mass Exploitation, Impacting Over 2,200 Hosts",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html",
-      "source": "The Hacker News",
-      "related_cve": [
-        "CVE-2026-142748"
-      ]
-    },
-    {
-      "title": "Cisco Warns of Another Exploited Secure Email Gateway Vulnerability",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.securityweek.com/cisco-warns-of-another-exploited-secure-email-gateway-vulnerability/",
-      "source": "SecurityWeek",
-      "related_cve": [
-        "CVE-2026-131530"
-      ]
-    },
-    {
-      "title": "F5 Warns of Two Actively Exploited Flaws, Including Critical BIG-IP RCE Vulnerability",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html",
-      "source": "The Hacker News",
-      "related_cve": [
-        "CVE-2026-144435"
-      ]
-    },
-    {
-      "title": "Hackers Exploit Cisco Secure Email Gateway Flaw That Can Grant Full Root Access",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html",
-      "source": "The Hacker News",
-      "related_cve": [
-        "CVE-2026-131530"
-      ]
-    },
-    {
-      "title": "Exposed ransomware server reveals 238 compromised FortiGate firewalls",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/",
+      "url": "https://www.bleepingcomputer.com/news/security/new-palo-alto-networks-pan-os-flaw-actively-targeted-in-attacks/",
       "source": "BleepingComputer",
       "related_cve": []
+    },
+    {
+      "title": "Apache Patches Critical HTTP/2 Flaw That Could Allow RCE on Servers Using Reverse DNS Lookups",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html",
+      "source": "The Hacker News",
+      "related_cve": []
     }
-  ]
+  ],
+  "news_total": 43
 }

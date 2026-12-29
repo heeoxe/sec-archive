@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "generated": "2026-12-29T00:19:09Z",
+  "generated": "2026-12-29T00:36:07Z",
   "counts": {
     "n": 446,
     "P1": 0,
@@ -192,86 +192,7 @@
       "related_cve": [
         "CVE-2026-140097"
       ]
-    },
-    {
-      "title": "마이크로소프트 닷넷 결함 ‘네메시스’ 공격 하루 새 5배로... 헌트리스 “서버 3000여 대 영향”",
-      "title_ko": "마이크로소프트 닷넷 결함 ‘네메시스’ 공격 하루 새 5배로... 헌트리스 “서버 3000여 대 영향”",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147926",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": [
-        "CVE-2026-142748"
-      ]
-    },
-    {
-      "title": "Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,200 Servers",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html",
-      "source": "The Hacker News",
-      "related_cve": [
-        "CVE-2026-145705"
-      ]
-    },
-    {
-      "title": "Palo Alto Firewalls Targeted via Newly Patched SAML Vulnerability",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.securityweek.com/palo-alto-firewalls-targeted-via-newly-patched-saml-vulnerability/",
-      "source": "SecurityWeek",
-      "related_cve": [
-        "CVE-2026-0342"
-      ]
-    },
-    {
-      "title": "Microsoft Issues Emergency Patch for Another Actively Exploited IIS RCE Vulnerability",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html",
-      "source": "The Hacker News",
-      "related_cve": [
-        "CVE-2026-105519"
-      ]
-    },
-    {
-      "title": "Ryanair data breach at payment provider impacts 500,000 passengers",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
-      "source": "BleepingComputer",
-      "related_cve": []
-    },
-    {
-      "title": "Logitech Harmony cloud outage leaves TV remotes unusable for days",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/technology/logitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days/",
-      "source": "BleepingComputer",
-      "related_cve": []
-    },
-    {
-      "title": "한국정보처리학회‘2026년 운당학술상 시상식 및 송년회’ 개최... 이성환 고려대 교수 수상",
-      "title_ko": "한국정보처리학회‘2026년 운당학술상 시상식 및 송년회’ 개최... 이성환 고려대 교수 수상",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147955",
-      "source": "보안뉴스 IT·과학",
-      "related_cve": []
-    },
-    {
-      "title": "Czech government shuts down IT systems to contain cyberattack",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/",
-      "source": "BleepingComputer",
-      "related_cve": []
-    },
-    {
-      "title": "Unpatched critical orjson Python library flaws allow code execution",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/",
-      "source": "BleepingComputer",
-      "related_cve": []
     }
-  ]
+  ],
+  "news_total": 39
 }

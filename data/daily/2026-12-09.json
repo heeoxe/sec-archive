@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "generated": "2026-12-29T00:19:08Z",
+  "generated": "2026-12-29T00:36:07Z",
   "counts": {
     "n": 1291,
     "P1": 6,
@@ -302,62 +302,7 @@
       "related_cve": [
         "CVE-2026-142748"
       ]
-    },
-    {
-      "title": "Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/",
-      "source": "BleepingComputer",
-      "related_cve": [
-        "CVE-2026-145705"
-      ]
-    },
-    {
-      "title": "26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html",
-      "source": "The Hacker News",
-      "related_cve": [
-        "CVE-2026-136270"
-      ]
-    },
-    {
-      "title": "국민대 연구팀, 20년간 못 찾았던 국제 오픈소스 VPN 취약점 찾았다",
-      "title_ko": "국민대 연구팀, 20년간 못 찾았던 국제 오픈소스 VPN 취약점 찾았다",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147881",
-      "source": "보안뉴스 IT·과학",
-      "related_cve": [
-        "CVE-2026-132818"
-      ]
-    },
-    {
-      "title": "조작 메일 열면 악성 코드 실행될 수도... 마이크로소프트 익스체인지 결함 악용 중",
-      "title_ko": "조작 메일 열면 악성 코드 실행될 수도... 마이크로소프트 익스체인지 결함 악용 중",
-      "summary_ko": null,
-      "url": "https://www.boannews.com/news/articleView.html?idxno=147840",
-      "source": "보안뉴스 사건·사고",
-      "related_cve": [
-        "CVE-2026-145693"
-      ]
-    },
-    {
-      "title": "HashiCorp confirms Terraform cloud breach, suspends services",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/",
-      "source": "BleepingComputer",
-      "related_cve": []
-    },
-    {
-      "title": "The Hidden Cost of Bias in Cybersecurity",
-      "title_ko": null,
-      "summary_ko": null,
-      "url": "https://www.securityweek.com/the-hidden-cost-of-bias-in-cybersecurity/",
-      "source": "SecurityWeek",
-      "related_cve": []
     }
-  ]
+  ],
+  "news_total": 44
 }
