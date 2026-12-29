@@ -334,10 +334,10 @@ button.menu__item { text-align: left; }
 .daily__nav { display: flex; align-items: baseline; gap: 12px; }
 .daily__nav .chip { font-size: 16px; padding: 4px 12px; align-self: center; }
 .daily__nav .chip:disabled { opacity: .3; cursor: default; }
-.daily__ai { background: var(--accent); border-radius: var(--r); padding: 20px 24px; margin-bottom: var(--gap); }
-.daily__ai h3 { font-size: clamp(22px, 2.4vw, 32px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.25; }
-.daily__ai p { margin-top: 8px; font-size: 16px; line-height: 1.6; }
-.daily__ai small { display: block; margin-top: 10px; font-size: 12px; color: #555; }
+.daily__ai { border-left: 3px solid var(--fg); padding: 2px 0 2px 16px; margin: 0 0 24px; max-width: 960px; }
+.daily__ai small { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.daily__ai h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.35; }
+.daily__ai p { margin-top: 6px; font-size: 15px; line-height: 1.65; color: #333; }
 .daily__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 8px; }
 .dlist { list-style: none; }
 .dlist li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
