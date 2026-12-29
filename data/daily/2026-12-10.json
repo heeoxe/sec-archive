@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "generated": "2026-12-29T00:36:07Z",
+  "generated": "2026-12-29T01:03:40Z",
   "counts": {
     "n": 853,
     "P1": 1,
@@ -8,7 +8,7 @@
     "P3": 344,
     "P4": 425,
     "kev": 4,
-    "up": 0
+    "up": 24
   },
   "vendors": {
     "Red Hat": 43,
@@ -59,7 +59,188 @@
       "kev": true
     }
   ],
-  "upgrades": [],
+  "upgrades": [
+    {
+      "id": "CVE-2026-96951",
+      "title": "Windows Shell Security Feature Bypass Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft Edge (Chromium-based)",
+      "priority": "P1",
+      "cvss": 8.8,
+      "epss": 0.14472,
+      "kev": true,
+      "from": "new",
+      "published": "2026-10-13"
+    },
+    {
+      "id": "CVE-2026-65660",
+      "title": "Microsoft SharePoint Server Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft SharePoint Enterprise Server 2016",
+      "priority": "P1",
+      "cvss": 8.8,
+      "epss": 0.09852,
+      "kev": true,
+      "from": "new",
+      "published": "2026-08-11"
+    },
+    {
+      "id": "CVE-2026-81963",
+      "title": "Windows Update Stack Elevation of Privilege Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows 11 version 23H2",
+      "priority": "P1",
+      "cvss": 7.8,
+      "epss": 0.09709,
+      "kev": true,
+      "from": "new",
+      "published": "2026-09-08"
+    },
+    {
+      "id": "CVE-2026-68820",
+      "title": "Windows Ancillary Function Driver for WinSock Elevation of Privilege Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows 10 Version 1607",
+      "priority": "P1",
+      "cvss": 7,
+      "epss": 0.08567,
+      "kev": true,
+      "from": "new",
+      "published": "2026-08-11"
+    },
+    {
+      "id": "CVE-2026-69836",
+      "title": "Microsoft Entra ID Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft Entra",
+      "priority": "P1",
+      "cvss": 10,
+      "epss": 0.01842,
+      "kev": false,
+      "from": "new",
+      "published": "2026-08-20"
+    },
+    {
+      "id": "CVE-2023-30854",
+      "title": "WWBN AVideo vulnerable to OS Command Injection",
+      "vendor": "WWBN",
+      "product": "AVideo",
+      "priority": "P2",
+      "cvss": 8.8,
+      "epss": 0.06101,
+      "kev": false,
+      "from": "new",
+      "published": "2023-04-28"
+    },
+    {
+      "id": "CVE-2026-128050",
+      "title": "NextGen Healthcare Mirth Connect Use of Default Credentials",
+      "vendor": "Nextgen Healthcare",
+      "product": "Mirth Connect",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.0489,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-01"
+    },
+    {
+      "id": "CVE-2026-69525",
+      "title": "Remote Desktop Services Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows 10 Version 1607",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01562,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-08"
+    },
+    {
+      "id": "CVE-2026-93643",
+      "title": "Zimbra Collaboration Suite OnlyOffice Integration Path Traversal Leading to Remote Code Execution via Unauthenticated /downloadas Request",
+      "vendor": "Zimbra",
+      "product": "Zimbra Collaboration Suite (ZCS)",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01214,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-25"
+    },
+    {
+      "id": "CVE-2026-83693",
+      "title": "Windows Error Reporting Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows 10 Version 1607",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01103,
+      "kev": false,
+      "from": "new",
+      "published": "2026-10-13"
+    },
+    {
+      "id": "CVE-2026-68839",
+      "title": "Windows USB Mass Storage Class Driver Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows 10 Version 1607",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01073,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-08"
+    },
+    {
+      "id": "CVE-2025-30247",
+      "title": "OS command injection in internal_backup.php and safepoints_api.php in Western Digital My Cloud",
+      "vendor": "Western Digital",
+      "product": "My Cloud",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01072,
+      "kev": false,
+      "from": "new",
+      "published": "2025-09-29"
+    },
+    {
+      "id": "CVE-2026-83519",
+      "title": "Windows Error Reporting Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows 10 Version 1607",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01061,
+      "kev": false,
+      "from": "new",
+      "published": "2026-10-13"
+    },
+    {
+      "id": "CVE-2026-83780",
+      "title": "Windows CCFFilter Driver Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows 10 Version 1607",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01061,
+      "kev": false,
+      "from": "new",
+      "published": "2026-10-13"
+    },
+    {
+      "id": "CVE-2026-50516",
+      "title": "Microsoft Azure Kubernetes Service Elevation of Privilege Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Azure Kubernetes Service",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.01034,
+      "kev": false,
+      "from": "new",
+      "published": "2026-08-11"
+    }
+  ],
   "p2": [
     {
       "id": "CVE-2026-116625",

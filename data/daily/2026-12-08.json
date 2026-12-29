@@ -1,6 +1,6 @@
 {
   "date": "2026-12-08",
-  "generated": "2026-12-29T00:36:07Z",
+  "generated": "2026-12-29T01:03:40Z",
   "counts": {
     "n": 2548,
     "P1": 2,
@@ -8,7 +8,7 @@
     "P3": 1510,
     "P4": 885,
     "kev": 0,
-    "up": 0
+    "up": 83
   },
   "vendors": {
     "Microsoft": 1324,
@@ -39,7 +39,188 @@
       "kev": true
     }
   ],
-  "upgrades": [],
+  "upgrades": [
+    {
+      "id": "CVE-2026-109618",
+      "title": "RCE via OOM corruption",
+      "vendor": "PHP Group",
+      "product": "PHP",
+      "priority": "P1",
+      "cvss": 9.2,
+      "epss": 0.99999,
+      "kev": true,
+      "from": "new",
+      "published": "2026-10-21"
+    },
+    {
+      "id": "CVE-2026-109619",
+      "title": "RCE via stale global state",
+      "vendor": "PHP Group",
+      "product": "PHP",
+      "priority": "P1",
+      "cvss": 9.2,
+      "epss": 0.99999,
+      "kev": true,
+      "from": "new",
+      "published": "2026-10-21"
+    },
+    {
+      "id": "CVE-2026-31431",
+      "title": "crypto: algif_aead - Revert to operating out-of-place",
+      "vendor": "Linux",
+      "product": "Linux",
+      "priority": "P1",
+      "cvss": 7.8,
+      "epss": 0.99999,
+      "kev": true,
+      "from": "new",
+      "published": "2026-04-22"
+    },
+    {
+      "id": "CVE-2025-59718",
+      "title": null,
+      "vendor": "Fortinet",
+      "product": "FortiSwitchManager",
+      "priority": "P1",
+      "cvss": 9.1,
+      "epss": 0.7007,
+      "kev": true,
+      "from": "new",
+      "published": "2025-12-09"
+    },
+    {
+      "id": "CVE-2026-64849",
+      "title": "MLflow: Unauthenticated full-read SSRF in webhook delivery: _validate_webhook_url bypassed via unvalidated HTTP redirects (and DNS rebinding)",
+      "vendor": "mlflow",
+      "product": "mlflow",
+      "priority": "P1",
+      "cvss": 8.6,
+      "epss": 0.47371,
+      "kev": true,
+      "from": "new",
+      "published": "2026-08-17"
+    },
+    {
+      "id": "CVE-2025-10585",
+      "title": null,
+      "vendor": "Google",
+      "product": "Chrome",
+      "priority": "P1",
+      "cvss": 8.8,
+      "epss": 0.11097,
+      "kev": true,
+      "from": "new",
+      "published": "2025-09-24"
+    },
+    {
+      "id": "CVE-2025-13223",
+      "title": null,
+      "vendor": "Google",
+      "product": "Chrome",
+      "priority": "P1",
+      "cvss": 8.8,
+      "epss": 0.06188,
+      "kev": true,
+      "from": "new",
+      "published": "2025-11-17"
+    },
+    {
+      "id": "CVE-2025-25249",
+      "title": null,
+      "vendor": "Fortinet",
+      "product": "FortiSwitchManager",
+      "priority": "P1",
+      "cvss": 7.4,
+      "epss": 0.0408,
+      "kev": true,
+      "from": "new",
+      "published": "2026-01-13"
+    },
+    {
+      "id": "CVE-2026-0322",
+      "title": "PAN-OS: Authenticated Remote Code Execution (RCE) in the Management Interface",
+      "vendor": "Palo Alto Networks",
+      "product": "PAN-OS",
+      "priority": "P1",
+      "cvss": 8.6,
+      "epss": 0.02937,
+      "kev": true,
+      "from": "new",
+      "published": "2026-10-14"
+    },
+    {
+      "id": "CVE-2025-39964",
+      "title": "crypto: af_alg - Disallow concurrent writes in af_alg_sendmsg",
+      "vendor": "Linux",
+      "product": "Linux",
+      "priority": "P1",
+      "cvss": 7.8,
+      "epss": 0.01597,
+      "kev": true,
+      "from": "new",
+      "published": "2025-10-13"
+    },
+    {
+      "id": "CVE-2026-53362",
+      "title": "ipv6: account for fraggap on the paged allocation path",
+      "vendor": "Linux",
+      "product": "Linux",
+      "priority": "P1",
+      "cvss": 7.8,
+      "epss": 0.0134,
+      "kev": true,
+      "from": "new",
+      "published": "2026-07-04"
+    },
+    {
+      "id": "CVE-2026-114938",
+      "title": null,
+      "vendor": "Oracle Corporation",
+      "product": "Oracle Java SE",
+      "priority": "P2",
+      "cvss": 8.1,
+      "epss": 0.86151,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-17"
+    },
+    {
+      "id": "CVE-2025-15467",
+      "title": "Stack buffer overflow in CMS (Auth)EnvelopedData parsing",
+      "vendor": "OpenSSL",
+      "product": "OpenSSL",
+      "priority": "P2",
+      "cvss": 8.8,
+      "epss": 0.74793,
+      "kev": false,
+      "from": "new",
+      "published": "2026-01-27"
+    },
+    {
+      "id": "CVE-2018-25032",
+      "title": null,
+      "vendor": "n/a",
+      "product": "n/a",
+      "priority": "P2",
+      "cvss": 7.5,
+      "epss": 0.51733,
+      "kev": false,
+      "from": "new",
+      "published": "2022-03-25"
+    },
+    {
+      "id": "CVE-2025-21760",
+      "title": "ndisc: extend RCU protection in ndisc_send_skb()",
+      "vendor": "Linux",
+      "product": "Linux",
+      "priority": "P2",
+      "cvss": 7.8,
+      "epss": 0.35837,
+      "kev": false,
+      "from": "new",
+      "published": "2025-02-27"
+    }
+  ],
   "p2": [
     {
       "id": "CVE-2026-129245",

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "generated": "2026-12-29T00:36:07Z",
+  "generated": "2026-12-29T01:03:40Z",
   "counts": {
     "n": 186,
     "P1": 0,
@@ -8,7 +8,7 @@
     "P3": 61,
     "P4": 102,
     "kev": 0,
-    "up": 0
+    "up": 26
   },
   "vendors": {
     "Red Hat": 22,
@@ -18,7 +18,188 @@
     "GitroomHQ": 5
   },
   "must": [],
-  "upgrades": [],
+  "upgrades": [
+    {
+      "id": "CVE-2023-25915",
+      "title": "Authenticated Remote Command Execution in Danfoss AK-SM800A",
+      "vendor": "Danfoss",
+      "product": "AK-SM800A",
+      "priority": "P1",
+      "cvss": 9.9,
+      "epss": 0.2908,
+      "kev": true,
+      "from": "new",
+      "published": "2023-08-21"
+    },
+    {
+      "id": "CVE-2023-25914",
+      "title": "Authneticated Path Traversal in Danfoss AK-SM800A",
+      "vendor": "Danfoss",
+      "product": "AK-SM800A",
+      "priority": "P1",
+      "cvss": 8.8,
+      "epss": 0.22675,
+      "kev": true,
+      "from": "new",
+      "published": "2023-08-21"
+    },
+    {
+      "id": "CVE-2026-144990",
+      "title": "TOTOLINK CA1200-PoE system.so NTPSyncWithHost os command injection",
+      "vendor": "TOTOLINK",
+      "product": "CA1200-PoE",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.03135,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-05"
+    },
+    {
+      "id": "CVE-2026-145650",
+      "title": "pnpm from 12.0.0 before 12.10.0 Path Traversal via Global Virtual Store Version",
+      "vendor": "pnpm",
+      "product": "pnpm",
+      "priority": "P2",
+      "cvss": 10.0,
+      "epss": 0.0141,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-06"
+    },
+    {
+      "id": "CVE-2026-137408",
+      "title": null,
+      "vendor": "Eclipse Foundation",
+      "product": "Eclipse Yasson",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.01317,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-04"
+    },
+    {
+      "id": "CVE-2026-112732",
+      "title": "Microsoft Office Visio Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft 365 Apps for Enterprise",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01313,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-24"
+    },
+    {
+      "id": "CVE-2025-10263",
+      "title": null,
+      "vendor": "Arm",
+      "product": "C1-Ultra",
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.01237,
+      "kev": false,
+      "from": "new",
+      "published": "2026-06-09"
+    },
+    {
+      "id": "CVE-2026-69899",
+      "title": "Azure DevTest Labs Spoofing Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Azure DevTest Labs",
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.0123,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-23"
+    },
+    {
+      "id": "CVE-2026-109469",
+      "title": "Entra Device Registration Elevation of Privilege Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Entra Device Registration",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.01221,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-06"
+    },
+    {
+      "id": "CVE-2026-97749",
+      "title": "Microsoft Office Outlook Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft 365 Apps for Enterprise",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01196,
+      "kev": false,
+      "from": "new",
+      "published": "2026-10-13"
+    },
+    {
+      "id": "CVE-2026-116945",
+      "title": "Microsoft SQL Server Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft SQL Server 2017 (GDR)",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01177,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-10"
+    },
+    {
+      "id": "CVE-2026-97016",
+      "title": "Microsoft Office Outlook Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft 365 Apps for Enterprise",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01172,
+      "kev": false,
+      "from": "new",
+      "published": "2026-10-13"
+    },
+    {
+      "id": "CVE-2026-145370",
+      "title": "Istio: Control-plane DoS via unbounded JWKS fetch in `RequestAuthentication`",
+      "vendor": "istio",
+      "product": "istio",
+      "priority": "P2",
+      "cvss": 7.7,
+      "epss": 0.01139,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-04"
+    },
+    {
+      "id": "CVE-2026-114160",
+      "title": "Azure Managed Grafana Elevation of Privilege Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Azure Managed Grafana",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01122,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-10"
+    },
+    {
+      "id": "CVE-2026-137492",
+      "title": "Budibase before 4.0.0 Workspace Backup Authorization Bypass via backupId",
+      "vendor": "budibase",
+      "product": "server",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.00952,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-26"
+    }
+  ],
   "p2": [
     {
       "id": "CVE-2026-150640",

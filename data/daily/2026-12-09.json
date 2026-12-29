@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "generated": "2026-12-29T00:36:07Z",
+  "generated": "2026-12-29T01:03:40Z",
   "counts": {
     "n": 1291,
     "P1": 6,
@@ -8,7 +8,7 @@
     "P3": 471,
     "P4": 690,
     "kev": 6,
-    "up": 0
+    "up": 92
   },
   "vendors": {
     "Google": 394,
@@ -109,7 +109,188 @@
       "kev": true
     }
   ],
-  "upgrades": [],
+  "upgrades": [
+    {
+      "id": "CVE-2026-72898",
+      "title": "Metabase SQL injection via password reset endpoint",
+      "vendor": "Metabase",
+      "product": "Metabase",
+      "priority": "P1",
+      "cvss": 10,
+      "epss": 0.99488,
+      "kev": true,
+      "from": "new",
+      "published": "2026-08-10"
+    },
+    {
+      "id": "CVE-2026-124283",
+      "title": "Code execution and SQL injection via struct-wrapped values in a forged keyset pagination cursor in Ash",
+      "vendor": "ash-project",
+      "product": "ash",
+      "priority": "P2",
+      "cvss": 8.9,
+      "epss": 0.05322,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-24"
+    },
+    {
+      "id": "CVE-2026-143883",
+      "title": "Edimax BR-6208AC Web-based Configuration formAccept os command injection",
+      "vendor": "Edimax",
+      "product": "BR-6208AC",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.04031,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-03"
+    },
+    {
+      "id": "CVE-2026-144438",
+      "title": "PAPPL 1.2.0 through 1.4.13 Integer Overflow via papplJobFilterImage",
+      "vendor": "michaelrsweet",
+      "product": "pappl",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.01718,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-03"
+    },
+    {
+      "id": "CVE-2026-109484",
+      "title": "Azure App Service for Linux Elevation of Privilege Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Azure App Service for Linux",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.01715,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-24"
+    },
+    {
+      "id": "CVE-2026-105016",
+      "title": "Microsoft QUIC Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": ".NET 10.0 runtime",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01667,
+      "kev": false,
+      "from": "new",
+      "published": "2026-10-13"
+    },
+    {
+      "id": "CVE-2026-69730",
+      "title": "Windows DNS Server Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows 10 Version 1607",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01639,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-08"
+    },
+    {
+      "id": "CVE-2026-145182",
+      "title": "gotatun 0.1.0 before 0.10.1 Denial of Service via Empty UDP Datagram",
+      "vendor": "mullvad",
+      "product": "gotatun",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.01639,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-04"
+    },
+    {
+      "id": "CVE-2026-50691",
+      "title": "Microsoft 365 Copilot Elevation of Privilege Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft 365 Copilot",
+      "priority": "P2",
+      "cvss": 9.9,
+      "epss": 0.0161,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-23"
+    },
+    {
+      "id": "CVE-2026-120382",
+      "title": null,
+      "vendor": "Synology",
+      "product": "DiskStation Manager (DSM)",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01582,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-23"
+    },
+    {
+      "id": "CVE-2026-70242",
+      "title": "Microsoft Office Outlook Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft 365 Apps for Enterprise",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01569,
+      "kev": false,
+      "from": "new",
+      "published": "2026-10-13"
+    },
+    {
+      "id": "CVE-2026-145164",
+      "title": "domutils 2.8.0 before 4.1.0 Memory Exhaustion via getFeed() Nested Feed Items",
+      "vendor": "fb55",
+      "product": "domutils",
+      "priority": "P2",
+      "cvss": 7.5,
+      "epss": 0.01498,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-04"
+    },
+    {
+      "id": "CVE-2016-20106",
+      "title": "NUUO NVRmini 2 through 3.0.8 File Disclosure via css_parser.php",
+      "vendor": "NUUO",
+      "product": "NVRmini 2",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.01489,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-18"
+    },
+    {
+      "id": "CVE-2026-145173",
+      "title": "radare2 6.1.6 through 6.2.6 OS Command Injection via RPRJ Project Map URIs",
+      "vendor": "radareorg",
+      "product": "radare2",
+      "priority": "P2",
+      "cvss": 8.5,
+      "epss": 0.01401,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-04"
+    },
+    {
+      "id": "CVE-2026-144962",
+      "title": "Nginx UI 2.4.1 before 2.9.2 Config Directive Denylist Bypass via Mid-Token '#'",
+      "vendor": "0xJacky",
+      "product": "Nginx UI",
+      "priority": "P2",
+      "cvss": 8.6,
+      "epss": 0.01378,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-04"
+    }
+  ],
   "p2": [
     {
       "id": "CVE-2026-147791",
@@ -302,6 +483,14 @@
       "related_cve": [
         "CVE-2026-142748"
       ]
+    },
+    {
+      "title": "Microsoft Patches Record 1,329 Security Flaws as Hackers Actively Exploit Two of Them",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html",
+      "source": "The Hacker News",
+      "related_cve": []
     }
   ],
   "news_total": 44
