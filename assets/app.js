@@ -169,7 +169,9 @@
         <div><h3 class="sub">중요 CVE <span>· ${all.length}</span></h3>
           <ul class="dlist">${rows.map(cveLi).join("") || `<li><span></span><span class="d-muted">P1·P2 해당 없음</span></li>`}</ul>
           ${all.length > 10 ? `<div class="pager"><button class="more" data-dmore>${state.daily.more ? "접기" : `더 보기 (+${all.length - 10})`}</button></div>` : ""}</div>
-        <div>${ai?.news_trend ? `<h3 class="sub">뉴스 동향 <span>· 기사 ${(b.news_total ?? 0).toLocaleString()}건 기준</span></h3><p class="daily__trend">${esc(ai.news_trend)}</p>` : ""}
+        <div>${ai?.news_trend?.length ? `<h3 class="sub">뉴스 동향 <span>· 기사 ${(b.news_total ?? 0).toLocaleString()}건 기준</span></h3>${Array.isArray(ai.news_trend)
+            ? `<ul class="daily__trend">${ai.news_trend.map((t) => { const [h, ...r] = t.split(":"); return `<li>${r.length ? `<b>${esc(h)}</b>:${esc(r.join(":"))}` : esc(t)}</li>`; }).join("")}</ul>`
+            : `<p class="daily__trend">${esc(ai.news_trend)}</p>`}` : ""}
           <h3 class="sub">CVE 관련 주요 뉴스 <span>· ${(b.news || []).length}</span></h3>
           <ul class="dlist dlist--news">${(b.news || []).map(newsLi).join("") || `<li><span class="d-muted">이 날 CVE 관련 주요 뉴스가 없습니다.</span></li>`}</ul></div>
       </div>`;
