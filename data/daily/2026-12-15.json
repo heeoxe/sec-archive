@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "generated": "2026-12-29T00:36:08Z",
+  "generated": "2026-12-29T01:03:41Z",
   "counts": {
     "n": 851,
     "P1": 0,
@@ -8,7 +8,7 @@
     "P3": 317,
     "P4": 460,
     "kev": 2,
-    "up": 0
+    "up": 29
   },
   "vendors": {
     "Oracle Corporation": 156,
@@ -39,7 +39,188 @@
       "kev": true
     }
   ],
-  "upgrades": [],
+  "upgrades": [
+    {
+      "id": "CVE-2026-58644",
+      "title": "Microsoft SharePoint Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft SharePoint Enterprise Server 2016",
+      "priority": "P1",
+      "cvss": 9.8,
+      "epss": 0.59698,
+      "kev": true,
+      "from": "new",
+      "published": "2026-07-14"
+    },
+    {
+      "id": "CVE-2026-50518",
+      "title": "Windows DHCP Server Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows 10 Version 1607",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.31581,
+      "kev": false,
+      "from": "new",
+      "published": "2026-07-14"
+    },
+    {
+      "id": "CVE-2026-40369",
+      "title": "Windows Kernel Elevation of Privilege Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows 11 Version 24H2",
+      "priority": "P2",
+      "cvss": 7.8,
+      "epss": 0.04808,
+      "kev": false,
+      "from": "new",
+      "published": "2026-05-12"
+    },
+    {
+      "id": "CVE-2026-105484",
+      "title": "TOTOLINK X6000R UploadFirmwareFile cstecgi.cgi firmware_check os command injection",
+      "vendor": "TOTOLINK",
+      "product": "X6000R",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.0443,
+      "kev": false,
+      "from": "new",
+      "published": "2026-10-06"
+    },
+    {
+      "id": "CVE-2026-41096",
+      "title": "Windows DNS Client Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows 11 version 23H2",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.02941,
+      "kev": false,
+      "from": "new",
+      "published": "2026-05-12"
+    },
+    {
+      "id": "CVE-2026-55944",
+      "title": "Microsoft Dynamics NAV and Microsoft Dynamics 365 Business Central (On Premises) Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft Dynamics NAV 2018",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01653,
+      "kev": false,
+      "from": "new",
+      "published": "2026-07-14"
+    },
+    {
+      "id": "CVE-2026-56188",
+      "title": "Windows Server Network driver Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows 10 Version 1607",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.0136,
+      "kev": false,
+      "from": "new",
+      "published": "2026-07-14"
+    },
+    {
+      "id": "CVE-2026-56190",
+      "title": "Remote Desktop Protocol Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows 10 Version 1607",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01287,
+      "kev": false,
+      "from": "new",
+      "published": "2026-07-14"
+    },
+    {
+      "id": "CVE-2026-56159",
+      "title": "DHCP Server Service Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows 10 Version 1607",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01286,
+      "kev": false,
+      "from": "new",
+      "published": "2026-07-14"
+    },
+    {
+      "id": "CVE-2026-42826",
+      "title": "Azure DevOps Information Disclosure Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Azure DevOps",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.01186,
+      "kev": false,
+      "from": "new",
+      "published": "2026-05-07"
+    },
+    {
+      "id": "CVE-2026-55010",
+      "title": "Minecraft Bedrock Dedicated Server Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Minecraft Bedrock Dedicated Server",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00956,
+      "kev": false,
+      "from": "new",
+      "published": "2026-07-14"
+    },
+    {
+      "id": "CVE-2026-56165",
+      "title": "Microsoft Account Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft Account",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00885,
+      "kev": false,
+      "from": "new",
+      "published": "2026-07-23"
+    },
+    {
+      "id": "CVE-2026-42990",
+      "title": "SQL Server ODBC driver Elevation of Privilege Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows 10 Version 1607",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00869,
+      "kev": false,
+      "from": "new",
+      "published": "2026-07-14"
+    },
+    {
+      "id": "CVE-2026-58275",
+      "title": "Azure DNS Elevation of Privilege Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Azure DNS",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.00856,
+      "kev": false,
+      "from": "new",
+      "published": "2026-07-24"
+    },
+    {
+      "id": "CVE-2026-62825",
+      "title": "Azure Key Vault Elevation of Privilege Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Azure Key Vault",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.00856,
+      "kev": false,
+      "from": "new",
+      "published": "2026-07-24"
+    }
+  ],
   "p2": [
     {
       "id": "CVE-2026-127507",

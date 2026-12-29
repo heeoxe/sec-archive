@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "generated": "2026-12-29T00:36:08Z",
+  "generated": "2026-12-29T01:03:41Z",
   "counts": {
     "n": 829,
     "P1": 0,
@@ -8,7 +8,7 @@
     "P3": 271,
     "P4": 437,
     "kev": 0,
-    "up": 0
+    "up": 12
   },
   "vendors": {
     "Apple": 332,
@@ -18,7 +18,152 @@
     "fabrikar.com": 14
   },
   "must": [],
-  "upgrades": [],
+  "upgrades": [
+    {
+      "id": "CVE-2026-142443",
+      "title": "Io.netty/netty-codec-http: netty: unbounded http header accumulation across spdy headers frames in spdyhttpdecoder",
+      "vendor": "Red Hat",
+      "product": "Red Hat OpenShift Dev Spaces 3.32",
+      "priority": "P2",
+      "cvss": 7.5,
+      "epss": 0.02369,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-02"
+    },
+    {
+      "id": "CVE-2024-31820",
+      "title": null,
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01867,
+      "kev": false,
+      "from": "new",
+      "published": "2024-04-29"
+    },
+    {
+      "id": "CVE-2026-116375",
+      "title": null,
+      "vendor": "TrustedFirmware",
+      "product": "Mbed TLS",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00996,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-03"
+    },
+    {
+      "id": "CVE-2026-141356",
+      "title": "apko and melange expose repository credentials in build output",
+      "vendor": "Chainguard",
+      "product": "apko, melange",
+      "priority": "P2",
+      "cvss": 8.2,
+      "epss": 0.00931,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-03"
+    },
+    {
+      "id": "CVE-2026-115689",
+      "title": "Apache Camel: Camel-Netty-HTTP Endpoint Security Options Mutate Component-Shared Security Configuration",
+      "vendor": "Apache Software Foundation",
+      "product": "Apache Camel",
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.00888,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-03"
+    },
+    {
+      "id": "CVE-2026-113897",
+      "title": null,
+      "vendor": "Apple",
+      "product": "Safari",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.00859,
+      "kev": false,
+      "from": "new",
+      "published": "2026-10-26"
+    },
+    {
+      "id": "CVE-2026-129475",
+      "title": "Apache OFBiz: SQL Injection in Find Service Date Filter Enables Authenticated Database Access",
+      "vendor": "Apache Software Foundation",
+      "product": "Apache OFBiz",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00809,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-03"
+    },
+    {
+      "id": "CVE-2026-115493",
+      "title": null,
+      "vendor": "TrustedFirmware",
+      "product": "Mbed TLS",
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.00734,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-03"
+    },
+    {
+      "id": "CVE-2026-97633",
+      "title": "Apache Knox: LDAP injection in KnoxLdapRealm user search filter",
+      "vendor": "Apache Software Foundation",
+      "product": "Apache Knox",
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.00723,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-03"
+    },
+    {
+      "id": "CVE-2026-138591",
+      "title": "BaaRai ARTEX 0.4.0 before 0.7.1 Credential Leak via Recording Proxy Keep-Alive Reuse",
+      "vendor": "BaaRai",
+      "product": "ARTEX",
+      "priority": "P2",
+      "cvss": 8.2,
+      "epss": 0.00648,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-01"
+    },
+    {
+      "id": "CVE-2026-89708",
+      "title": "nfsd: RCU-protect cl_cb_session to fix use-after-free on session teardown",
+      "vendor": "Linux",
+      "product": "Linux",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00477,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-11"
+    },
+    {
+      "id": "CVE-2026-116462",
+      "title": null,
+      "vendor": "TrustedFirmware",
+      "product": "Mbed TLS",
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.0044,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-03"
+    }
+  ],
   "p2": [
     {
       "id": "CVE-2026-151154",

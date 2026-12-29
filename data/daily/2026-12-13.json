@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "generated": "2026-12-29T00:36:08Z",
+  "generated": "2026-12-29T01:03:40Z",
   "counts": {
     "n": 182,
     "P1": 0,
@@ -8,7 +8,7 @@
     "P3": 41,
     "P4": 125,
     "kev": 0,
-    "up": 0
+    "up": 32
   },
   "vendors": {
     "FFmpeg": 28,
@@ -18,7 +18,188 @@
     "Arcadia Technology, LLC": 5
   },
   "must": [],
-  "upgrades": [],
+  "upgrades": [
+    {
+      "id": "CVE-2026-6204",
+      "title": null,
+      "vendor": "librenms",
+      "product": "librenms",
+      "priority": "P2",
+      "cvss": 8.5,
+      "epss": 0.12473,
+      "kev": false,
+      "from": "new",
+      "published": "2026-04-13"
+    },
+    {
+      "id": "CVE-2026-144993",
+      "title": "TOTOLINK CA1200-PoE Web Management upgrade.so setUpgradeFW os command injection",
+      "vendor": "TOTOLINK",
+      "product": "CA1200-PoE",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.03149,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-05"
+    },
+    {
+      "id": "CVE-2026-144884",
+      "title": "D-Link DIR-505 Web UI webfile_cgi.cgi get_input_entries stack-based overflow",
+      "vendor": "D-Link",
+      "product": "DIR-505",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.01372,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-04"
+    },
+    {
+      "id": "CVE-2026-113824",
+      "title": "Microsoft Clarity Elevation of Privilege Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft Clarity",
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.01265,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-23"
+    },
+    {
+      "id": "CVE-2026-119990",
+      "title": "Azure OpenAI Elevation of Privilege Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Azure Open AI",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01227,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-10"
+    },
+    {
+      "id": "CVE-2026-69431",
+      "title": "Telnet Client Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows 10 Version 1607",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01122,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-08"
+    },
+    {
+      "id": "CVE-2026-88092",
+      "title": "ASP.NET Core Tampering Vulnerability",
+      "vendor": "Microsoft",
+      "product": "ASP.NET Core 10.0",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.01045,
+      "kev": false,
+      "from": "new",
+      "published": "2026-10-13"
+    },
+    {
+      "id": "CVE-2026-82489",
+      "title": "openIMIS before 2026-10 Unauthenticated Code Injection via reportbro/preview printIf",
+      "vendor": "openIMIS",
+      "product": "openIMIS",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01032,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-25"
+    },
+    {
+      "id": "CVE-2026-96924",
+      "title": "Windows OLE Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows 10 Version 1607",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.0101,
+      "kev": false,
+      "from": "new",
+      "published": "2026-10-13"
+    },
+    {
+      "id": "CVE-2026-145613",
+      "title": "MONAI 1.0.0 before 1.6.2 OS Command Injection via Auto3DSeg AutoRunner work_dir",
+      "vendor": "Project-MONAI",
+      "product": "MONAI",
+      "priority": "P2",
+      "cvss": 7.3,
+      "epss": 0.00993,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-06"
+    },
+    {
+      "id": "CVE-2026-145631",
+      "title": "Snipe-IT before 8.8.0 Account Takeover via LDAP Sync Username Collation",
+      "vendor": "grokability",
+      "product": "snipe-it",
+      "priority": "P2",
+      "cvss": 7.4,
+      "epss": 0.00962,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-06"
+    },
+    {
+      "id": "CVE-2026-92728",
+      "title": "Grub2: heap out-of-bounds write in grub2 dns response parsing due to reparse accumulation in recv_hook",
+      "vendor": "Red Hat",
+      "product": "Red Hat Enterprise Linux 10",
+      "priority": "P2",
+      "cvss": 8.1,
+      "epss": 0.00957,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-04"
+    },
+    {
+      "id": "CVE-2026-102427",
+      "title": "Joomla Extension - ordasoft.com - Unauthenticated Remote Code Execution in OrdaSoft Joomla CCK < 8.3.16",
+      "vendor": "ordasoft.com",
+      "product": "OrdaSoft Joomla CCK",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.00932,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-30"
+    },
+    {
+      "id": "CVE-2026-145581",
+      "title": "Dockhand before 1.0.43 Missing Authorization via WebSocket Terminal Exec Path",
+      "vendor": "Finsys",
+      "product": "dockhand",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.00922,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-06"
+    },
+    {
+      "id": "CVE-2026-85889",
+      "title": "Azure AI Foundry Elevation of Privilege Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Azure AI Foundry",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.00911,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-17"
+    }
+  ],
   "p2": [
     {
       "id": "CVE-2026-151084",

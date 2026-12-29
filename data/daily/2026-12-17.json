@@ -1,6 +1,6 @@
 {
   "date": "2026-12-17",
-  "generated": "2026-12-29T00:36:08Z",
+  "generated": "2026-12-29T01:03:41Z",
   "counts": {
     "n": 827,
     "P1": 6,
@@ -8,7 +8,7 @@
     "P3": 353,
     "P4": 394,
     "kev": 3,
-    "up": 0
+    "up": 17
   },
   "vendors": {
     "Apache Software Foundation": 127,
@@ -89,7 +89,188 @@
       "kev": true
     }
   ],
-  "upgrades": [],
+  "upgrades": [
+    {
+      "id": "CVE-2026-50522",
+      "title": "Microsoft SharePoint Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft SharePoint Enterprise Server 2016",
+      "priority": "P1",
+      "cvss": 9.8,
+      "epss": 0.994,
+      "kev": true,
+      "from": "new",
+      "published": "2026-07-14"
+    },
+    {
+      "id": "CVE-2026-56164",
+      "title": "Microsoft SharePoint Server Elevation of Privilege Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft SharePoint Enterprise Server 2016",
+      "priority": "P1",
+      "cvss": 5.3,
+      "epss": 0.82005,
+      "kev": true,
+      "from": "new",
+      "published": "2026-07-14"
+    },
+    {
+      "id": "CVE-2026-42897",
+      "title": "Microsoft Exchange Server Spoofing Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft Exchange Server 2016 Cumulative Update 23",
+      "priority": "P1",
+      "cvss": 8.1,
+      "epss": 0.8154,
+      "kev": true,
+      "from": "new",
+      "published": "2026-05-14"
+    },
+    {
+      "id": "CVE-2026-45498",
+      "title": "Microsoft Defender Denial of Service Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft Defender Antimalware Platform",
+      "priority": "P1",
+      "cvss": 4,
+      "epss": 0.11121,
+      "kev": true,
+      "from": "new",
+      "published": "2026-05-20"
+    },
+    {
+      "id": "CVE-2026-41091",
+      "title": "Microsoft Defender Elevation of Privilege Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft Malware Protection Engine",
+      "priority": "P1",
+      "cvss": 7.8,
+      "epss": 0.08343,
+      "kev": true,
+      "from": "new",
+      "published": "2026-05-20"
+    },
+    {
+      "id": "CVE-2026-56155",
+      "title": "Active Directory Federation Services Elevation of Privilege Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows 10 Version 1607",
+      "priority": "P1",
+      "cvss": 7.8,
+      "epss": 0.02467,
+      "kev": true,
+      "from": "new",
+      "published": "2026-07-14"
+    },
+    {
+      "id": "CVE-2026-41089",
+      "title": "Windows Netlogon Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows Server 2012",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.80527,
+      "kev": false,
+      "from": "new",
+      "published": "2026-05-12"
+    },
+    {
+      "id": "CVE-2026-33112",
+      "title": "Microsoft SharePoint Server Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft SharePoint Enterprise Server 2016",
+      "priority": "P2",
+      "cvss": 8.8,
+      "epss": 0.35751,
+      "kev": false,
+      "from": "new",
+      "published": "2026-05-12"
+    },
+    {
+      "id": "CVE-2025-34110",
+      "title": "ColoradoFTP Server <= 1.3 Build 8 Path Traversal Information Disclosure",
+      "vendor": "ColoradoFTP",
+      "product": "Server",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.08031,
+      "kev": false,
+      "from": "new",
+      "published": "2025-07-15"
+    },
+    {
+      "id": "CVE-2026-56191",
+      "title": "Microsoft Exchange Online Tampering Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft Exchange Online",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.00947,
+      "kev": false,
+      "from": "new",
+      "published": "2026-07-24"
+    },
+    {
+      "id": "CVE-2026-41104",
+      "title": "Microsoft Planetary Computer Pro Information Disclosure Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft Planetary Computer Pro (GeoCatalog)",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.00936,
+      "kev": false,
+      "from": "new",
+      "published": "2026-05-22"
+    },
+    {
+      "id": "CVE-2026-16242",
+      "title": "Hypershift: konnectivity proxy-server accepts agent connections without validating client certificates",
+      "vendor": "Red Hat",
+      "product": "multicluster engine for Kubernetes 2.10",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.00798,
+      "kev": false,
+      "from": "new",
+      "published": "2026-07-20"
+    },
+    {
+      "id": "CVE-2026-127222",
+      "title": "SGLang 0.5.8 before 0.5.22 Missing Authorization via load_lora_adapter_from_tensors",
+      "vendor": "sgl-project",
+      "product": "sglang",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.00734,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-18"
+    },
+    {
+      "id": "CVE-2026-66803",
+      "title": "Azure Cosmos DB Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Azure Cosmos DB",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.00729,
+      "kev": false,
+      "from": "new",
+      "published": "2026-07-30"
+    },
+    {
+      "id": "CVE-2026-33117",
+      "title": "Azure SDK for Java Security Feature Bypass Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Azure SDK for Java",
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.00605,
+      "kev": false,
+      "from": "new",
+      "published": "2026-05-12"
+    }
+  ],
   "p2": [
     {
       "id": "CVE-2026-143945",
@@ -248,6 +429,22 @@
       "title_ko": null,
       "summary_ko": null,
       "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
+      "source": "The Hacker News",
+      "related_cve": []
+    },
+    {
+      "title": "PHP fixes two critical RCE flaws in Apache mod_php",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html",
       "source": "The Hacker News",
       "related_cve": []
     },

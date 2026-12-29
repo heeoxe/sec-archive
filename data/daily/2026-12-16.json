@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "generated": "2026-12-29T00:36:08Z",
+  "generated": "2026-12-29T01:03:41Z",
   "counts": {
     "n": 1276,
     "P1": 2,
@@ -8,7 +8,7 @@
     "P3": 478,
     "P4": 728,
     "kev": 22,
-    "up": 0
+    "up": 20
   },
   "vendors": {
     "Linux": 312,
@@ -249,7 +249,32 @@
       "kev": true
     }
   ],
-  "upgrades": [],
+  "upgrades": [
+    {
+      "id": "CVE-2026-45659",
+      "title": "Microsoft SharePoint Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft SharePoint Enterprise Server 2016",
+      "priority": "P1",
+      "cvss": 8.8,
+      "epss": 0.78913,
+      "kev": true,
+      "from": "new",
+      "published": "2026-05-22"
+    },
+    {
+      "id": "CVE-2026-49172",
+      "title": "Windows FTP Service Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows 10 Version 1607",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01239,
+      "kev": false,
+      "from": "new",
+      "published": "2026-07-14"
+    }
+  ],
   "p2": [
     {
       "id": "CVE-2026-133968",
@@ -424,6 +449,34 @@
       ]
     },
     {
+      "title": "Max-Severity SAP NetWeaver Vulnerability Exploited in Attacks",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/",
+      "source": "SecurityWeek",
+      "related_cve": [
+        "CVE-2026-120017"
+      ]
+    },
+    {
+      "title": "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html",
+      "source": "The Hacker News",
+      "related_cve": [
+        "CVE-2026-120017"
+      ]
+    },
+    {
+      "title": "Resy dining reservation service taken offline after security incident",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
       "title": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
       "title_ko": null,
       "summary_ko": null,
@@ -436,6 +489,14 @@
       "title_ko": null,
       "summary_ko": null,
       "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "Allstate blames service disruptions on AI-driven cyberattacks",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/",
       "source": "BleepingComputer",
       "related_cve": []
     }
