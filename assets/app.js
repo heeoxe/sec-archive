@@ -158,6 +158,7 @@
         ${(n.related_cve || []).length ? `<small>${n.related_cve.map((x) => `<button class="mono" data-cve="${esc(x)}">${esc(x)}</button>`).join(" ")}</small>` : ""}</span></li>`;
     };
     $("dailyBody").innerHTML = `
+      <p class="daily__range">기준: ${esc(b.date)} (UTC) = KST ${esc(mmdd(b.date))} 09:00 ~ ${esc(mmdd(addDays(b.date, 1)))} 09:00 · CVE 공개 시각과 뉴스 게시 시각 모두 같은 구간</p>
       ${ai?.headline ? `<div class="daily__ai"><h3>${esc(ai.headline)}</h3>${ai.summary_ko ? `<p>${esc(ai.summary_ko)}</p>` : ""}
         <small>AI 총평 · ${esc(ai.model || "")} · ${esc(kst(ai.generated_at, { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }))} 생성</small></div>` : ""}
       <div class="atiles">${tile(`${mmdd(b.date)} 공개 (UTC)`, c.n)}${tile("P1", c.P1, true)}${tile("P2", c.P2)}${tile("KEV 등재", c.kev)}${tile("우선순위 상승", c.up)}</div>
