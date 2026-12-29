@@ -15,8 +15,9 @@ from .sources import cvelist, epss, ghsa, kev, nvd, vulnrichment
 
 SEEN = DATA / "cve" / "seen.json"     # {cve_id: {"f": first_seen, "u": last_updated}}
 INDEX = DATA / "cve" / "index.json"
+UPGRADES = DATA / "cve" / "upgrades.json"  # {수집일: [[cve_id, 이전 우선순위, 새 우선순위], ...]} 최근 14일 — 일일 브리프용
 SOURCE_ORDER = ["nvd", "vulnrichment", "kev", "ghsa"]  # 텍스트 필드는 앞 출처 우선
-MAX_AI = 40
+MAX_AI = 100
 PRIO_RANK = {"P1": 0, "P2": 1, "P3": 2, "P4": 3}
 TRACKED = ("title", "description", "vendor", "product", "published", "cwe", "refs", "scores", "sources")
 TMP_KEYS = ("cpe_vendor", "cpe_product")  # 병합 중에만 쓰고 저장하지 않음
@@ -57,6 +58,17 @@ def _neg_id(cid: str) -> tuple:
 
 def _neg_date(d: str) -> int:
     return -int((d or "0").replace("-", ""))
+
+
+UPGRADED = []
+
+
+def note_upgrade(cid: str, prior, rec: dict):
+    """이전 레코드보다 우선순위가 올라간 경우 기록 (P2 이상으로 올라간 것만)"""
+    old = ((prior or {}).get("computed") or {}).get("priority")
+    new = rec["computed"]["priority"]
+    if old and new in ("P1", "P2") and PRIO_RANK[new] < PRIO_RANK.get(old, 3):
+        UPGRADED.append((cid, old, new))
 
 
 def slim(rec: dict) -> dict:
@@ -201,6 +213,7 @@ def main():
         rec["first_seen"] = seen.get(cid, {}).get("f", today)
         rec["last_updated"] = today
         rec["computed"] = priority.compute(rec)
+        note_upgrade(cid, prior, rec)
         changed.append(rec)
 
     # 3-1) EPSS 주간 갱신: 30일 목록 중 오늘 안 바뀐 CVE의 EPSS를 다시 조회
@@ -221,6 +234,7 @@ def main():
                 comp = priority.compute(rec)
                 if comp["priority"] != (prior.get("computed") or {}).get("priority"):
                     rec["computed"] = comp
+                    note_upgrade(cid, prior, rec)
                     rec["last_updated"] = today
                     changed.append(rec)
                     reprio += 1
@@ -271,6 +285,10 @@ def main():
     # 정렬: 우선순위 ↑, 처음 수집일 ↓, CVE 번호 ↓ (번호는 문자열이 아닌 숫자로 비교)
     rows.sort(key=lambda r: (PRIO_RANK[r["priority"]], _neg_date(r["first_seen"]), *_neg_id(r["id"])))
     save_json(INDEX, rows)
+
+    ups = {d: v for d, v in load_json(UPGRADES, {}).items() if d >= days_ago_kst(14)}
+    ups[today] = sorted({tuple(u) for u in ups.get(today, []) + UPGRADED}, key=lambda u: (PRIO_RANK[u[2]], u[0]))
+    save_json(UPGRADES, {d: [list(u) for u in v] for d, v in sorted(ups.items())})
 
     status["cve_changed"] = {"ok": True, "count": len(changed)}
     try:

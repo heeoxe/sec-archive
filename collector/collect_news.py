@@ -10,7 +10,7 @@ from html import unescape
 
 import feedparser
 
-from . import ai, build_archive
+from . import ai, build_archive, build_daily
 from .common import (DATA, INDEX_DAYS, ROOT, daily_path, days_ago_kst, http_get, load_json,
                      save_json, sha1, today_kst, update_meta)
 
@@ -99,6 +99,7 @@ def main():
             "id": n["id"], "url": n["url"], "source": n["source"], "title": n["title"],
             "title_ko": n.get("title_ko"), "published": n["published"], "collected": n["collected"],
             "related_cve": n["related_cve"], "tags": (n.get("ai") or {}).get("tags", []),
+            "summary_ko": (n.get("ai") or {}).get("summary_ko"),
         }
     rows = [n for n in index.values() if n["collected"] >= cutoff]
     rows.sort(key=lambda n: n.get("published") or "", reverse=True)
@@ -109,6 +110,10 @@ def main():
         status["archive"] = build_archive.main()
     except Exception as ex:
         status["archive"] = {"ok": False, "error": f"{type(ex).__name__}: {ex}"[:200]}
+    try:  # 뉴스까지 모인 뒤에 일일 브리프 생성 (CVE 수집은 앞 단계에서 끝남)
+        status["daily"] = build_daily.main(no_ai=args.no_ai)
+    except Exception as ex:
+        status["daily"] = {"ok": False, "error": f"{type(ex).__name__}: {ex}"[:200]}
     update_meta(status)
     print(f"new={len(new)} index={len(rows)}")
 

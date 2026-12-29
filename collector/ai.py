@@ -72,3 +72,19 @@ def summarize_news(title: str, snippet: str) -> dict:
             "tags": [t for t in out.get("tags", []) if t in NEWS_TAGS][:3],
         }),
     }
+
+
+DAILY_SYSTEM = (
+    "너는 보안 관제팀의 취약점 담당자다. 하루치 CVE·KEV·뉴스 목록을 보고 한국어로 일일 브리프를 쓴다. "
+    "반드시 JSON 하나만 출력: {\"headline\": \"오늘의 핵심 한 줄(40자 이내)\", "
+    "\"summary_ko\": \"오늘 무엇이 중요했는지 3문장 이내\", "
+    "\"picks\": [{\"id\": \"CVE-...\", \"why\": \"왜 봐야 하는지 1문장\"}]} "
+    "picks는 입력의 candidates에 있는 ID 중 최대 5개. 입력에 없는 사실은 쓰지 않는다. 숫자는 입력 값을 그대로 쓴다."
+)
+
+
+def summarize_daily(payload: dict) -> dict:
+    out = _ask_json(DAILY_SYSTEM, json.dumps(payload, ensure_ascii=False), max_tokens=1200)
+    ids = {c["id"] for c in payload.get("candidates", [])}
+    picks = [{"id": p.get("id"), "why": p.get("why", "")} for p in out.get("picks", []) if p.get("id") in ids][:5]
+    return _stamp({"headline": out.get("headline", ""), "summary_ko": out.get("summary_ko", ""), "picks": picks})

@@ -18,6 +18,7 @@
 
 <nav class="menu" id="menu" hidden>
   <a href="./#dashboard" class="menu__item" data-sec="dashboard">Dashboard</a>
+  <a href="./#daily" class="menu__item" data-sec="daily">Daily</a>
   <a href="./#cve" class="menu__item" data-sec="cve">CVE</a>
   <a href="./#news" class="menu__item" data-sec="news">News</a>
   <span class="menu__sep"></span>
@@ -32,6 +33,18 @@
     <div class="bento" id="bento">
       <div class="tile tile--loading">Loading…</div>
     </div>
+  </section>
+
+  <section class="sec" id="daily">
+    <div class="sec__head">
+      <h2>Daily</h2>
+      <div class="daily__nav">
+        <button class="chip" id="dailyPrev" aria-label="이전 날짜">←</button>
+        <span class="sec__count" id="dailyDate">–</span>
+        <button class="chip" id="dailyNext" aria-label="다음 날짜">→</button>
+      </div>
+    </div>
+    <div id="dailyBody"><p class="empty">Loading…</p></div>
   </section>
 
   <section class="sec" id="cve">
