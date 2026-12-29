@@ -1,6 +1,6 @@
 {
   "date": "2026-12-21",
-  "generated": "2026-12-29T00:36:08Z",
+  "generated": "2026-12-29T01:03:42Z",
   "counts": {
     "n": 675,
     "P1": 3,
@@ -8,7 +8,7 @@
     "P3": 204,
     "P4": 396,
     "kev": 0,
-    "up": 0
+    "up": 79
   },
   "vendors": {
     "Apache Software Foundation": 30,
@@ -49,7 +49,188 @@
       "kev": true
     }
   ],
-  "upgrades": [],
+  "upgrades": [
+    {
+      "id": "CVE-2026-104935",
+      "title": null,
+      "vendor": "Ivanti",
+      "product": "Connect Secure",
+      "priority": "P1",
+      "cvss": 8.6,
+      "epss": 0.93096,
+      "kev": true,
+      "from": "new",
+      "published": "2026-10-13"
+    },
+    {
+      "id": "CVE-2026-76466",
+      "title": "Cisco Expressway Series Remote Code Execution Vulnerability",
+      "vendor": "Cisco",
+      "product": "Cisco TelePresence Video Communication Server (VCS) Expressway",
+      "priority": "P1",
+      "cvss": 9.8,
+      "epss": 0.18933,
+      "kev": true,
+      "from": "new",
+      "published": "2026-10-21"
+    },
+    {
+      "id": "CVE-2026-48172",
+      "title": null,
+      "vendor": "LiteSpeed Technologies",
+      "product": "cPanel Plugin",
+      "priority": "P1",
+      "cvss": 10,
+      "epss": 0.18827,
+      "kev": true,
+      "from": "new",
+      "published": "2026-05-21"
+    },
+    {
+      "id": "CVE-2024-36971",
+      "title": "net: fix __dst_negative_advice() race",
+      "vendor": "Linux",
+      "product": "Linux",
+      "priority": "P1",
+      "cvss": 7.8,
+      "epss": 0.02801,
+      "kev": true,
+      "from": "new",
+      "published": "2024-06-10"
+    },
+    {
+      "id": "CVE-2023-32167",
+      "title": "D-Link D-View uploadMib Directory Traversal Arbitrary File Creation or Deletion Vulnerability",
+      "vendor": "D-Link",
+      "product": "D-View",
+      "priority": "P2",
+      "cvss": 6.5,
+      "epss": 0.76347,
+      "kev": false,
+      "from": "new",
+      "published": "2024-05-03"
+    },
+    {
+      "id": "CVE-2023-40495",
+      "title": "LG Simple Editor copyTemplateAll Directory Traversal Information Disclosure Vulnerability",
+      "vendor": "LG",
+      "product": "Simple Editor",
+      "priority": "P2",
+      "cvss": 7.5,
+      "epss": 0.72479,
+      "kev": false,
+      "from": "new",
+      "published": "2024-05-03"
+    },
+    {
+      "id": "CVE-2024-37397",
+      "title": null,
+      "vendor": "Ivanti",
+      "product": "EPM",
+      "priority": "P2",
+      "cvss": 8.2,
+      "epss": 0.57578,
+      "kev": false,
+      "from": "new",
+      "published": "2024-09-12"
+    },
+    {
+      "id": "CVE-2023-28770",
+      "title": null,
+      "vendor": "Zyxel",
+      "product": "DX5401-B0 firmware",
+      "priority": "P2",
+      "cvss": 7.5,
+      "epss": 0.55096,
+      "kev": false,
+      "from": "new",
+      "published": "2023-04-27"
+    },
+    {
+      "id": "CVE-2021-28165",
+      "title": null,
+      "vendor": "The Eclipse Foundation",
+      "product": "Eclipse Jetty",
+      "priority": "P2",
+      "cvss": 7.5,
+      "epss": 0.53861,
+      "kev": false,
+      "from": "new",
+      "published": "2021-04-01"
+    },
+    {
+      "id": "CVE-2024-5982",
+      "title": "Path Traversal in gaizhenbiao/chuanhuchatgpt",
+      "vendor": "gaizhenbiao",
+      "product": "gaizhenbiao/chuanhuchatgpt",
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.28864,
+      "kev": false,
+      "from": "new",
+      "published": "2024-10-29"
+    },
+    {
+      "id": "CVE-2022-28685",
+      "title": null,
+      "vendor": "AVEVA",
+      "product": "Edge",
+      "priority": "P2",
+      "cvss": 7.8,
+      "epss": 0.15356,
+      "kev": false,
+      "from": "new",
+      "published": "2023-03-29"
+    },
+    {
+      "id": "CVE-2017-20184",
+      "title": "Carlo Gavazzi Powersoft prone to Path Traversal",
+      "vendor": "Carlo Gavazzi",
+      "product": "Powersoft",
+      "priority": "P2",
+      "cvss": 7.5,
+      "epss": 0.11554,
+      "kev": false,
+      "from": "new",
+      "published": "2023-05-04"
+    },
+    {
+      "id": "CVE-2022-3180",
+      "title": "WPGateway <= 3.5 - Unauthenticated Privilege Escalation",
+      "vendor": "Jack Hopman",
+      "product": "WPGateway",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.11214,
+      "kev": false,
+      "from": "new",
+      "published": "2025-02-11"
+    },
+    {
+      "id": "CVE-2022-2825",
+      "title": null,
+      "vendor": "Kepware",
+      "product": "KEPServerEX",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.0349,
+      "kev": false,
+      "from": "new",
+      "published": "2023-03-29"
+    },
+    {
+      "id": "CVE-2013-10036",
+      "title": "Beetel Connection Manager NetConfig.ini Stack-Based Buffer Overflow",
+      "vendor": "Beetel Teletech Ltd.",
+      "product": "Connection Manager",
+      "priority": "P2",
+      "cvss": 8.4,
+      "epss": 0.0329,
+      "kev": false,
+      "from": "new",
+      "published": "2025-07-31"
+    }
+  ],
   "p2": [
     {
       "id": "CVE-2026-156569",
@@ -202,6 +383,15 @@
       "kev": false
     }
   ],
-  "news": [],
+  "news": [
+    {
+      "title": "Max-Severity Vulnerabilities Patched in Apache Traffic Server",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.securityweek.com/max-severity-vulnerabilities-patched-in-apache-traffic-server/",
+      "source": "SecurityWeek",
+      "related_cve": []
+    }
+  ],
   "news_total": 35
 }

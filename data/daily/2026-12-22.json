@@ -1,6 +1,6 @@
 {
   "date": "2026-12-22",
-  "generated": "2026-12-29T00:36:08Z",
+  "generated": "2026-12-29T01:03:42Z",
   "counts": {
     "n": 1382,
     "P1": 0,
@@ -8,7 +8,7 @@
     "P3": 254,
     "P4": 999,
     "kev": 2,
-    "up": 0
+    "up": 10
   },
   "vendors": {
     "Linux": 548,
@@ -39,7 +39,128 @@
       "kev": true
     }
   ],
-  "upgrades": [],
+  "upgrades": [
+    {
+      "id": "CVE-2024-23115",
+      "title": "Centreon updateGroups SQL Injection Remote Code Execution Vulnerability",
+      "vendor": "Centreon",
+      "product": "Centreon",
+      "priority": "P2",
+      "cvss": 7.2,
+      "epss": 0.65012,
+      "kev": false,
+      "from": "new",
+      "published": "2024-04-01"
+    },
+    {
+      "id": "CVE-2024-5246",
+      "title": "NETGEAR ProSAFE Network Management System Tomcat Remote Code Execution Vulnerability",
+      "vendor": "NETGEAR",
+      "product": "ProSAFE Network Management System",
+      "priority": "P2",
+      "cvss": 8.8,
+      "epss": 0.31595,
+      "kev": false,
+      "from": "new",
+      "published": "2024-05-23"
+    },
+    {
+      "id": "CVE-2025-54988",
+      "title": "Apache Tika PDF parser module: XXE vulnerability in PDFParser's handling of XFA",
+      "vendor": "Apache Software Foundation",
+      "product": "Apache Tika PDF parser module",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.23159,
+      "kev": false,
+      "from": "new",
+      "published": "2025-08-20"
+    },
+    {
+      "id": "CVE-2025-10162",
+      "title": "OrderConvo <= 15.1 - Unauthenticated Arbitrary File Read",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 7.5,
+      "epss": 0.04813,
+      "kev": false,
+      "from": "new",
+      "published": "2025-10-07"
+    },
+    {
+      "id": "CVE-2026-123807",
+      "title": "Signal K Server: Unauthenticated path traversal in resources-provider v2 API leads to JWT secret disclosure, admin impersonation and remote code execution",
+      "vendor": "SignalK",
+      "product": "signalk-server",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.02339,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-09"
+    },
+    {
+      "id": "CVE-2024-48956",
+      "title": null,
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00952,
+      "kev": false,
+      "from": "new",
+      "published": "2024-12-09"
+    },
+    {
+      "id": "CVE-2026-126536",
+      "title": "Akaunting 3.3.0 through 3.3.2 - Stored cross-site scripting through imported tax names in update notifications",
+      "vendor": "Akaunting",
+      "product": "Akaunting",
+      "priority": "P2",
+      "cvss": 7,
+      "epss": 0.00743,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-25"
+    },
+    {
+      "id": "CVE-2026-40576",
+      "title": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') in excel-mcp-server",
+      "vendor": "haris-musa",
+      "product": "excel-mcp-server",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.00544,
+      "kev": false,
+      "from": "new",
+      "published": "2026-04-21"
+    },
+    {
+      "id": "CVE-2026-51977",
+      "title": null,
+      "vendor": "Trueview",
+      "product": "T18161-AF",
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.00364,
+      "kev": false,
+      "from": "new",
+      "published": "2026-08-17"
+    },
+    {
+      "id": "CVE-2026-68766",
+      "title": "hashcat through 7.1.2 Arbitrary File Write via Restore File Option Injection",
+      "vendor": "hashcat",
+      "product": "hashcat",
+      "priority": "P2",
+      "cvss": 8.5,
+      "epss": 0.0029,
+      "kev": false,
+      "from": "new",
+      "published": "2026-08-22"
+    }
+  ],
   "p2": [
     {
       "id": "CVE-2026-155101",

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-18",
-  "generated": "2026-12-29T00:36:08Z",
+  "generated": "2026-12-29T01:03:41Z",
   "counts": {
     "n": 598,
     "P1": 9,
@@ -8,7 +8,7 @@
     "P3": 259,
     "P4": 272,
     "kev": 10,
-    "up": 0
+    "up": 47
   },
   "vendors": {
     "Canonical": 32,
@@ -129,7 +129,188 @@
       "kev": true
     }
   ],
-  "upgrades": [],
+  "upgrades": [
+    {
+      "id": "CVE-2026-55040",
+      "title": "Microsoft SharePoint Server Security Feature Bypass Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft SharePoint Enterprise Server 2016",
+      "priority": "P1",
+      "cvss": 9.1,
+      "epss": 0.69536,
+      "kev": true,
+      "from": "new",
+      "published": "2026-07-14"
+    },
+    {
+      "id": "CVE-2025-42884",
+      "title": "JNDI Injection vulnerability in SAP NetWeaver Enterprise Portal",
+      "vendor": "SAP_SE",
+      "product": "SAP NetWeaver Enterprise Portal",
+      "priority": "P1",
+      "cvss": 6.5,
+      "epss": 0.01379,
+      "kev": true,
+      "from": "new",
+      "published": "2025-11-11"
+    },
+    {
+      "id": "CVE-2026-41103",
+      "title": "Microsoft SSO Plugin for Jira & Confluence Elevation of Privilege Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft Confluence SAML SSO plugin",
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.05584,
+      "kev": false,
+      "from": "new",
+      "published": "2026-05-12"
+    },
+    {
+      "id": "CVE-2024-45321",
+      "title": null,
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00751,
+      "kev": false,
+      "from": "new",
+      "published": "2024-08-27"
+    },
+    {
+      "id": "CVE-2026-40412",
+      "title": "Azure Orbital Spatio Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Azure Orbital Spatio",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.00543,
+      "kev": false,
+      "from": "new",
+      "published": "2026-05-22"
+    },
+    {
+      "id": "CVE-2026-130650",
+      "title": "AVideo before 29.7.0 YPTSocket XSS via MSG_BATCH autoEvalCodeOnHTML Spoof",
+      "vendor": "WWBN",
+      "product": "AVideo",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.00514,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-18"
+    },
+    {
+      "id": "CVE-2026-92913",
+      "title": "AVideo Weak PRNG Activation Code Authentication Bypass",
+      "vendor": "WWBN",
+      "product": "AVideo",
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.00509,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-17"
+    },
+    {
+      "id": "CVE-2026-88869",
+      "title": "AVideo AD_Server Stored XSS via log.php label parameter",
+      "vendor": "WWBN",
+      "product": "AVideo",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.0048,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-10"
+    },
+    {
+      "id": "CVE-2026-121824",
+      "title": null,
+      "vendor": "LY Corporation",
+      "product": "Armeria",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.00471,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-06"
+    },
+    {
+      "id": "CVE-2026-84479",
+      "title": "WWBN AVideo Authentication Bypass via User-Agent Header",
+      "vendor": "WWBN",
+      "product": "AVideo",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.00455,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-01"
+    },
+    {
+      "id": "CVE-2026-84187",
+      "title": "AVideo on_publish.php Missing Authentication Check via RTMP Callback",
+      "vendor": "WWBN",
+      "product": "AVideo",
+      "priority": "P2",
+      "cvss": 8.8,
+      "epss": 0.00439,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-01"
+    },
+    {
+      "id": "CVE-2026-141341",
+      "title": "Coconut before 3.3.1 Code Execution via Jupyter Kernel Module Hijacking",
+      "vendor": "evhub",
+      "product": "coconut",
+      "priority": "P2",
+      "cvss": 8.5,
+      "epss": 0.00437,
+      "kev": false,
+      "from": "new",
+      "published": "2026-12-01"
+    },
+    {
+      "id": "CVE-2026-85154",
+      "title": "WWBN AVideo Authentication Bypass via Non-Expiring video_id_hash",
+      "vendor": "WWBN",
+      "product": "AVideo",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.00435,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-03"
+    },
+    {
+      "id": "CVE-2026-59808",
+      "title": "AVideo Authentication Bypass via Unkeyed Video Hash Disclosure",
+      "vendor": "WWBN",
+      "product": "AVideo",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.00413,
+      "kev": false,
+      "from": "new",
+      "published": "2026-08-22"
+    },
+    {
+      "id": "CVE-2026-86189",
+      "title": "WWBN AVideo Unauthenticated Path Traversal via notify.ffmpeg.json.php",
+      "vendor": "WWBN",
+      "product": "AVideo",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.00406,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-05"
+    }
+  ],
   "p2": [
     {
       "id": "CVE-2026-155121",
@@ -292,6 +473,14 @@
       "related_cve": [
         "CVE-2026-146888"
       ]
+    },
+    {
+      "title": "Microsoft Security Scan Triggered Major Azure Outage",
+      "title_ko": null,
+      "summary_ko": null,
+      "url": "https://www.securityweek.com/microsoft-security-scan-triggered-major-azure-outage/",
+      "source": "SecurityWeek",
+      "related_cve": []
     },
     {
       "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",

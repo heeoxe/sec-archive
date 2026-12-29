@@ -1,6 +1,6 @@
 {
   "date": "2026-12-20",
-  "generated": "2026-12-29T00:36:08Z",
+  "generated": "2026-12-29T01:03:41Z",
   "counts": {
     "n": 496,
     "P1": 0,
@@ -8,7 +8,7 @@
     "P3": 171,
     "P4": 263,
     "kev": 0,
-    "up": 0
+    "up": 4
   },
   "vendors": {
     "Samsung Mobile": 50,
@@ -18,7 +18,56 @@
     "FreeRDP": 20
   },
   "must": [],
-  "upgrades": [],
+  "upgrades": [
+    {
+      "id": "CVE-2012-10034",
+      "title": "ClanSphere 2011.3 Local File Inclusion via cs_lang Cookie",
+      "vendor": "ClanSphere Project",
+      "product": "ClanSphere",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.10175,
+      "kev": false,
+      "from": "new",
+      "published": "2025-08-05"
+    },
+    {
+      "id": "CVE-2026-62835",
+      "title": "Azure Portal Information Disclosure Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Azure Portal",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.00967,
+      "kev": false,
+      "from": "new",
+      "published": "2026-07-24"
+    },
+    {
+      "id": "CVE-2026-16809",
+      "title": "LimeSurvey Community Edition 7.0.5 - Stored XSS in quota message rendering",
+      "vendor": "LimeSurvey",
+      "product": "LimeSurvey Community Edition",
+      "priority": "P2",
+      "cvss": 7.2,
+      "epss": 0.00416,
+      "kev": false,
+      "from": "new",
+      "published": "2026-08-26"
+    },
+    {
+      "id": "CVE-2026-132121",
+      "title": "Supergateway 2.4.0 through 4.2.2 Cross-Site WebSocket Hijacking via stdioToWs",
+      "vendor": "supercorp-ai",
+      "product": "supergateway",
+      "priority": "P2",
+      "cvss": 8.6,
+      "epss": 0.00206,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-18"
+    }
+  ],
   "p2": [
     {
       "id": "CVE-2026-155980",

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-19",
-  "generated": "2026-12-29T00:36:08Z",
+  "generated": "2026-12-29T01:03:41Z",
   "counts": {
     "n": 24,
     "P1": 0,
@@ -8,7 +8,7 @@
     "P3": 16,
     "P4": 8,
     "kev": 0,
-    "up": 0
+    "up": 6
   },
   "vendors": {
     "Hewlett Packard Enterprise (HPE)": 4,
@@ -18,7 +18,80 @@
     "Budibase": 1
   },
   "must": [],
-  "upgrades": [],
+  "upgrades": [
+    {
+      "id": "CVE-2016-2183",
+      "title": null,
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 7.5,
+      "epss": 0.99696,
+      "kev": false,
+      "from": "new",
+      "published": "2016-09-01"
+    },
+    {
+      "id": "CVE-2026-23652",
+      "title": "Microsoft Power Pages Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Microsoft Power Pages",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.00778,
+      "kev": false,
+      "from": "new",
+      "published": "2026-05-22"
+    },
+    {
+      "id": "CVE-2026-72472",
+      "title": "nfs: use nfsi->rwsem to protect traversal of the file lock list",
+      "vendor": "Linux",
+      "product": "Linux",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00741,
+      "kev": false,
+      "from": "new",
+      "published": "2026-08-15"
+    },
+    {
+      "id": "CVE-2026-47280",
+      "title": "Azure Resource Manager Elevation of Privilege Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Azure Resource Manager",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.00502,
+      "kev": false,
+      "from": "new",
+      "published": "2026-05-22"
+    },
+    {
+      "id": "CVE-2026-112292",
+      "title": "CheckCle through 1.6.0 Missing Authorization via Empty PocketBase API Rules",
+      "vendor": "operacle",
+      "product": "checkcle",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.00435,
+      "kev": false,
+      "from": "new",
+      "published": "2026-10-19"
+    },
+    {
+      "id": "CVE-2025-51629",
+      "title": null,
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 8.8,
+      "epss": 0.00228,
+      "kev": false,
+      "from": "new",
+      "published": "2025-08-07"
+    }
+  ],
   "p2": [],
   "news": [],
   "news_total": 13

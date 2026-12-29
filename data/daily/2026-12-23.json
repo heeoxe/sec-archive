@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "generated": "2026-12-29T00:36:08Z",
+  "generated": "2026-12-29T01:03:42Z",
   "counts": {
     "n": 672,
     "P1": 2,
@@ -8,7 +8,7 @@
     "P3": 217,
     "P4": 355,
     "kev": 4,
-    "up": 0
+    "up": 68
   },
   "vendors": {
     "nltk": 57,
@@ -69,7 +69,188 @@
       "kev": true
     }
   ],
-  "upgrades": [],
+  "upgrades": [
+    {
+      "id": "CVE-2026-89026",
+      "title": "Issabel Framework Hard-coded JWT Key RCE via pbxapi/manager/originate",
+      "vendor": "Issabel Foundation",
+      "product": "Issabel Framework",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.04099,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-15"
+    },
+    {
+      "id": "CVE-2026-126752",
+      "title": "Dagu 1.23.0 < 2.0.0 Unauthenticated RCE via /api/v2/dag-runs",
+      "vendor": "dagu-org",
+      "product": "Dagu",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.03577,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-18"
+    },
+    {
+      "id": "CVE-2023-54419",
+      "title": "nginxWebUI 3.0.0 < 3.5.8 Authentication Bypass RCE via runCmd",
+      "vendor": "cym1102",
+      "product": "nginxWebUI",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.03348,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-18"
+    },
+    {
+      "id": "CVE-2019-25782",
+      "title": "ThinkPHP 5.0.0 < 5.0.24 RCE via _method construct in Request.php",
+      "vendor": "TopThink",
+      "product": "ThinkPHP",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.02375,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-18"
+    },
+    {
+      "id": "CVE-2026-19092",
+      "title": "Tutor LMS < 4.0.6 - Unauthenticated Arbitrary Zero-Argument Function Invocation via Template Variable Shadowing",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.0234,
+      "kev": false,
+      "from": "new",
+      "published": "2026-08-27"
+    },
+    {
+      "id": "CVE-2015-20123",
+      "title": "Aspose Doc Exporter WordPress Plugin < 2.0 Path Traversal via aspose_doc_exporter_download.php",
+      "vendor": "Aspose",
+      "product": "Aspose Doc Exporter",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.02147,
+      "kev": false,
+      "from": "new",
+      "published": "2026-10-20"
+    },
+    {
+      "id": "CVE-2016-20104",
+      "title": "EyeLock nano NXT 3.05.1193 Path Traversal via logdownload.php",
+      "vendor": "EyeLock",
+      "product": "nano NXT",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.01965,
+      "kev": false,
+      "from": "new",
+      "published": "2026-10-20"
+    },
+    {
+      "id": "CVE-2021-48014",
+      "title": "FineReport 9.0 Unauthenticated Path Traversal File Write via ReportServer",
+      "vendor": "FanRuan",
+      "product": "FineReport",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.019,
+      "kev": false,
+      "from": "new",
+      "published": "2026-10-22"
+    },
+    {
+      "id": "CVE-2016-20100",
+      "title": "Memphis Documents Library WordPress Plugin < 3.1.6 Path Traversal via mdocs-img-preview",
+      "vendor": "Ian Howatson",
+      "product": "Memphis Documents Library",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.0184,
+      "kev": false,
+      "from": "new",
+      "published": "2026-10-20"
+    },
+    {
+      "id": "CVE-2012-20002",
+      "title": "TinyMCE Thumbnail Gallery WordPress Plugin < 1.1.0 Path Traversal via download-image.php",
+      "vendor": "James Charlesworth",
+      "product": "TinyMCE Thumbnail Gallery",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.01773,
+      "kev": false,
+      "from": "new",
+      "published": "2026-10-20"
+    },
+    {
+      "id": "CVE-2012-20008",
+      "title": "openSIS 5.1 < 9.0 Authenticated Local File Inclusion via ajax.php modname",
+      "vendor": "OS4ED",
+      "product": "openSIS",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.01695,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-18"
+    },
+    {
+      "id": "CVE-2026-89059",
+      "title": "Resteasy-core: resteasy: iioimageprovider unbounded image decode (decompression-bomb dos)",
+      "vendor": "Red Hat",
+      "product": null,
+      "priority": "P2",
+      "cvss": 7.5,
+      "epss": 0.01656,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-18"
+    },
+    {
+      "id": "CVE-2026-115422",
+      "title": "389-ds-base: 389-ds-base: vlv response metadata exposes protected ldap attribute values",
+      "vendor": "Red Hat",
+      "product": "Red Hat Directory Server 11.5 E4S for RHEL 8",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01495,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-30"
+    },
+    {
+      "id": "CVE-2023-54425",
+      "title": "Kedacom Phoenix Surveillance Platform Unauthenticated Arbitrary File Upload via upload_fcgi",
+      "vendor": "Kedacom",
+      "product": "Phoenix Surveillance Platform",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01333,
+      "kev": false,
+      "from": "new",
+      "published": "2026-11-30"
+    },
+    {
+      "id": "CVE-2017-20284",
+      "title": "Caucho Resin resin-doc Unauthenticated Path Traversal via jndi-appconfig Servlet",
+      "vendor": "Caucho Technology, Inc.",
+      "product": "Resin",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.01138,
+      "kev": false,
+      "from": "new",
+      "published": "2026-09-18"
+    }
+  ],
   "p2": [
     {
       "id": "CVE-2026-158921",
