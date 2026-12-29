@@ -103,14 +103,19 @@ DAILY_SYSTEM = (
     "반드시 JSON 하나만 출력: {\"headline\": \"오늘의 핵심 한 줄(40자 이내)\", "
     "\"summary_ko\": \"오늘 무엇이 중요했는지 3문장 이내\", "
     "\"news_trend\": [\"주제: 구체 사례\", ...], "
-    "\"picks\": [\"CVE-...\"], "
-    "\"notes\": [{\"id\": \"CVE-...\", \"why\": \"무엇이 위험하고 무엇을 확인해야 하는지 1문장\"}]} "
+    "\"picks\": [\"CVE-...\"]} "
     "news_trend는 news(그날 보안 기사 목록)를 주제별로 묶은 3~5개 항목. 각 항목은 '주제: 구체 사례' 형식으로, "
     "기사에 나온 실제 기관·기업명, 제품명, 위협 그룹·악성코드명, CVE, 피해 규모(건수 등)를 넣는다. "
     "'증가함', '지속됨' 같은 일반론만으로 끝내지 말 것. 기사 문장을 그대로 옮기지 말 것. "
-    "picks는 candidates 중 가장 먼저 봐야 할 ID 최대 5개. notes는 candidates의 모든 ID에 하나씩 빠짐없이 작성. "
+    "picks는 candidates 중 가장 먼저 봐야 할 ID 최대 5개. "
     "입력에 없는 사실은 쓰지 않는다. 숫자는 입력 값을 그대로 쓴다. " + STYLE
 )
+NOTES_SYSTEM = (
+    "너는 보안 관제팀의 취약점 담당자다. 입력된 CVE 목록 각각에 대해 한국어 한 줄 설명을 쓴다. "
+    "반드시 JSON 하나만 출력: {\"notes\": [{\"id\": \"CVE-...\", \"why\": \"무엇이 위험하고 무엇을 확인해야 하는지 1문장(60자 안팎)\"}]} "
+    "입력의 모든 ID에 하나씩 빠짐없이 작성. 입력에 없는 사실은 쓰지 않는다. " + STYLE
+)
+NOTES_BATCH = 15  # 한 번에 설명을 쓰는 CVE 수 (많으면 응답이 길어져 잘림)
 
 
 def _lines(v) -> list:
@@ -121,20 +126,30 @@ def _lines(v) -> list:
 
 
 def summarize_daily(payload: dict) -> dict:
-    text = _ask(DAILY_SYSTEM, json.dumps(payload, ensure_ascii=False), max_tokens=6000)
+    """총평(헤드라인·요약·뉴스 동향·picks) 1회 + CVE별 설명은 15건씩 나눠 호출 (응답 잘림 방지)"""
+    text = _ask(DAILY_SYSTEM, json.dumps(payload, ensure_ascii=False), max_tokens=3000)
     out = _parse_json(text)
     if not out.get("headline"):  # 키가 한 단계 안에 들어간 경우 ({"brief": {...}})
         out = next((v for v in out.values() if isinstance(v, dict) and v.get("headline")), out)
     if not out.get("headline"):
         raise ValueError(f"headline 없음: {text[:300]!r}")
-    ids = {c["id"] for c in payload.get("candidates", [])}
-    notes = {n.get("id"): n.get("why", "") for n in out.get("notes", []) if isinstance(n, dict) and n.get("id") in ids}
-    picks = [p.get("id") if isinstance(p, dict) else p for p in out.get("picks", [])]  # 예전 형식({id, why})도 허용
-    for p in out.get("picks", []):
-        if isinstance(p, dict) and p.get("id") in ids and p.get("why"):
-            notes.setdefault(p["id"], p["why"])
+    cands = payload.get("candidates", [])
+    ids = {c["id"] for c in cands}
+
+    notes = {}
+    for i in range(0, len(cands), NOTES_BATCH):
+        batch = cands[i:i + NOTES_BATCH]
+        try:
+            res = _ask_json(NOTES_SYSTEM, json.dumps(batch, ensure_ascii=False), max_tokens=3000)
+            for n in res.get("notes", []):
+                if isinstance(n, dict) and n.get("id") in ids and n.get("why"):
+                    notes[n["id"]] = n["why"]
+        except Exception as e:  # 한 묶음이 실패해도 총평과 나머지 설명은 살림
+            print(f"[daily] 설명 {i + 1}~{i + len(batch)} 실패: {e}")
+
+    picks = [p.get("id") if isinstance(p, dict) else p for p in out.get("picks", [])]
     picks = [p for p in picks if p in ids][:5]
     return _stamp({"headline": out.get("headline", ""), "summary_ko": out.get("summary_ko", ""),
                    "news_trend": _lines(out.get("news_trend")) if payload.get("news") else [],
                    "picks": [{"id": p, "why": notes.get(p, "")} for p in picks],
-                   "notes": [{"id": i, "why": w} for i, w in notes.items() if w]})
+                   "notes": [{"id": i, "why": w} for i, w in notes.items()]})
