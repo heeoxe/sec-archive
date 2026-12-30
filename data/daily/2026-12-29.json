@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "generated": "2026-12-30T01:24:46Z",
+  "generated": "2026-12-30T06:09:19Z",
   "counts": {
     "n": 791,
     "P1": 0,
@@ -9,7 +9,7 @@
     "P4": 583,
     "kev": 4,
     "up": 19,
-    "late": 12,
+    "late": 47,
     "imp_P1": 4,
     "imp_P2": 20
   },
@@ -344,70 +344,103 @@
       "published": "2021-03-09"
     },
     {
-      "id": "CVE-2022-25890",
-      "title": null,
-      "vendor": null,
-      "product": null,
+      "id": "CVE-2021-47795",
+      "title": "GeoVision Geowebserver 5.3.3 - Local FIle Inclusion",
+      "vendor": "Geovision",
+      "product": "GeoVision Geowebserver",
       "priority": "P2",
-      "cvss": 9.8,
-      "epss": 0.01346,
+      "cvss": 8.7,
+      "epss": 0.058,
       "kev": false,
-      "published": "2023-01-09"
+      "published": "2026-01-15"
     },
     {
-      "id": "CVE-2025-70293",
-      "title": null,
-      "vendor": null,
-      "product": null,
+      "id": "CVE-2019-25289",
+      "title": "INIM Electronics SmartLiving SmartLAN/G/SI <=6.x Remote Command Execution",
+      "vendor": "INIM Electronics s.r.l.",
+      "product": "SmartLiving SmartLAN/G/SI",
       "priority": "P2",
-      "cvss": 9.8,
-      "epss": 0.00817,
+      "cvss": 8.7,
+      "epss": 0.05174,
       "kev": false,
-      "published": "2026-08-26"
+      "published": "2026-01-07"
     },
     {
-      "id": "CVE-2026-140042",
-      "title": "WAVLINK WL-WN530BE1-A ioos protocol.csp FUN_0001f94c stack-based overflow",
-      "vendor": "WAVLINK",
-      "product": "WL-WN530BE1-A",
+      "id": "CVE-2021-47755",
+      "title": "Oliver Library Server v5 - Arbitrary File Download",
+      "vendor": "Softlink Education",
+      "product": "Oliver Library Server",
       "priority": "P2",
-      "cvss": 9.4,
-      "epss": 0.00811,
+      "cvss": 8.7,
+      "epss": 0.03947,
       "kev": false,
-      "published": "2026-12-01"
+      "published": "2026-01-15"
     },
     {
-      "id": "CVE-2025-70290",
-      "title": null,
-      "vendor": null,
-      "product": null,
+      "id": "CVE-2020-37052",
+      "title": "AirControl 1.4.2 - PreAuth Remote Code Execution",
+      "vendor": "Ubiquiti, Inc.",
+      "product": "AirControl",
       "priority": "P2",
-      "cvss": 9.8,
-      "epss": 0.00673,
+      "cvss": 9.3,
+      "epss": 0.03812,
       "kev": false,
-      "published": "2026-08-26"
+      "published": "2026-01-30"
     },
     {
-      "id": "CVE-2022-35499",
-      "title": null,
-      "vendor": null,
-      "product": null,
+      "id": "CVE-2020-37186",
+      "title": "Chevereto 3.13.4 Core - Remote Code Execution",
+      "vendor": "Chevere SpA",
+      "product": "Chevereto",
       "priority": "P2",
-      "cvss": 7.1,
-      "epss": 0.00287,
+      "cvss": 9.3,
+      "epss": 0.03152,
       "kev": false,
-      "published": "2026-09-04"
+      "published": "2026-02-11"
     },
     {
-      "id": "CVE-2026-112264",
-      "title": "BentoML through 1.4.39 Dockerfile Instruction Injection via docker.env Keys",
-      "vendor": "bentoml",
-      "product": "BentoML",
+      "id": "CVE-2021-47794",
+      "title": "ZesleCP 3.1.9 - Remote Code Execution (RCE) (Authenticated)",
+      "vendor": "Zeslecp",
+      "product": "ZesleCP",
       "priority": "P2",
-      "cvss": 8.5,
-      "epss": 0.00218,
+      "cvss": 8.7,
+      "epss": 0.0267,
       "kev": false,
-      "published": "2026-10-19"
+      "published": "2026-01-15"
+    },
+    {
+      "id": "CVE-2019-25291",
+      "title": "INIM Electronics Smartliving SmartLAN/G/SI <=6.x Hard-coded Credentials Vulnerability",
+      "vendor": "INIM Electronics s.r.l.",
+      "product": "Smartliving SmartLAN/G/SI",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.0229,
+      "kev": false,
+      "published": "2026-01-07"
+    },
+    {
+      "id": "CVE-2023-53968",
+      "title": "Screen SFT DAB 600/C Firmware 1.9.3 Authentication Bypass Erase Account",
+      "vendor": "DB Elettronica Telecomunicazioni SpA",
+      "product": "Screen SFT DAB 600/C",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01998,
+      "kev": false,
+      "published": "2025-12-22"
+    },
+    {
+      "id": "CVE-2020-36973",
+      "title": "PDW File Browser 1.3 - Remote Code Execution",
+      "vendor": "michalc",
+      "product": "PDW File Browser",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.01982,
+      "kev": false,
+      "published": "2026-01-28"
     }
   ],
   "news": [
@@ -456,108 +489,168 @@
   ],
   "news_total": 49,
   "ai": {
-    "headline": "KEV 4건 등재, RCE 계열 즉시 패치 필요",
-    "summary_ko": "P1 4건과 KEV 4건 확인으로 RCE·인증 우회 계열 긴급 패치 집중 필요. Ansible Galaxy 침해와 UI-TARS npm 악용 등 공급망 공격 확산. 상향 조정 19건 포함 우선순위 재검토 필요.",
+    "headline": "Wazuh RCE 등 KEV 4건 등재, 즉시 패치 필요",
+    "summary_ko": "Wazuh 서버 RCE(CVE-2025-24016, CVSS 9.9, EPSS 0.957) 등 KEV 4건 등재 확인. PaperCut 제로데이 7건, SonicWall 인증 우회 등 실제 악용 사례 다수 확인. Citrix·카카오클라우드 침해에 따른 자격 증명 교체 및 국내 개인정보 유출 연쇄 발생.",
     "news_trend": [
-      "공급망·개발도구 공격: Red Hat Ansible Galaxy 침해, 악성 컬렉션 업로드 및 GitHub OAuth 토큰 탈취 / ByteDance UI-TARS CVE-2026-81735 npm 3개 패키지 악용, 패치 미출시",
-      "콜센터 공급망 개인정보 유출: 매트릭스클라우드 서버 침해, 오뚜기 고객 1621건·동원F&B 고객 전화번호 5168건 유출",
-      "클라우드 관리 플랫폼 침해: Citrix Endpoint Management 침해 후 고객 자격 증명 교체 권고 / 카카오클라우드 접근 키·관리자 계정 탈취 정황",
-      "네트워크 장비·엔터프라이즈 SW 악용: CISA SonicWall 인증 우회 KEV 등재 / HaloPSA 제로데이 Halo2Shell 자체 호스팅 서버 악용 / PaperCut 제로데이 포함 7건 패치, 최대 4개 연쇄 RCE",
-      "AI 에이전트 위협: 우즈베키스탄 37개 시스템 침투(약 9,378개 호스트 16시간 스캔) / 구글 Gemini 4 코드 유출, 직원 자격 증명 악용(12월 24~25일)"
+      "공급망 침해: Ansible Galaxy 악성 컬렉션 업로드와 GitHub OAuth 토큰 탈취 시도, npm UI-TARS 패키지 3개 CVE-2026-81735(CVSS 10.0) 악용",
+      "엣지 장비 악용: PaperCut NG·MF 제로데이 포함 7건 패치, 취약점 4개 연쇄 RCE, SonicWall 인증 우회 CISA KEV 등재",
+      "클라우드 침해: Citrix Endpoint Management 고객 데이터 유출, 전 고객 자격 증명 교체 권고, 카카오클라우드 접근키·관리자 계정 탈취 정황",
+      "국내 개인정보 유출: 매트릭스클라우드 서버 해킹으로 오뚜기 1,621건, 동원F&B 5,168건 전화번호 유출, 대한의사협회 회원 19개 항목 노출",
+      "AI 에이전트 악용: 우즈베키스탄 인터넷 노출 자산 약 9,378개 호스트 16시간 스캔, 37개 시스템 접근, 구글 Gemini 4 코드 유출"
     ],
     "picks": [
       {
         "id": "CVE-2025-24016",
-        "why": ""
+        "why": "Wazuh 서버 원격 코드 실행, KEV 등재와 EPSS 0.957로 즉시 패치 필요"
       },
       {
         "id": "CVE-2026-161211",
-        "why": "Validator 체커 서비스 원격 코드 실행, CVSS 9.8, KEV 등재, 즉시 패치 및 외부 노출 차단"
+        "why": "요청 스키마 기반 원격 코드 실행, CVSS 9.8, KEV 등재, 즉시 패치 및 checker 서비스 노출 점검 필요"
+      },
+      {
+        "id": "CVE-2020-15175",
+        "why": "미인증 파일 삭제, KEV 등재로 악용 확인, 즉시 패치 및 GLPI 파일 훼손 여부 점검 필요"
       },
       {
         "id": "CVE-2026-52728",
-        "why": "GenericObject 인증 후 원격 코드 실행, KEV 등재, 로케일 PHP 파일 생성 경로 점검"
-      },
-      {
-        "id": "CVE-2026-149358",
-        "why": "CAREL boss 감독 장비 약한 자격 증명, KEV 등재, 기본 자격 증명 변경 및 노출 여부 확인"
+        "why": "인증 사용자 대상 원격 코드 실행, KEV 등재, 패치 및 생성된 locale PHP 파일 점검 필요"
       },
       {
         "id": "CVE-2025-23209",
-        "why": ""
+        "why": "craft/cms 보안 키 침해 시 원격 코드 실행, KEV 등재로 키 교체와 패치 즉시 적용 필요"
       }
     ],
     "notes": [
       {
         "id": "CVE-2020-15175",
-        "why": "인증 없는 파일 삭제, KEV 등재로 실제 악용 확인, 패치 즉시 적용"
+        "why": "미인증 파일 삭제, KEV 등재로 악용 확인, 즉시 패치 및 GLPI 파일 훼손 여부 점검 필요"
       },
       {
         "id": "CVE-2026-161211",
-        "why": "Validator 체커 서비스 원격 코드 실행, CVSS 9.8, KEV 등재, 즉시 패치 및 외부 노출 차단"
+        "why": "요청 스키마 기반 원격 코드 실행, CVSS 9.8, KEV 등재, 즉시 패치 및 checker 서비스 노출 점검 필요"
       },
       {
         "id": "CVE-2026-52728",
-        "why": "GenericObject 인증 후 원격 코드 실행, KEV 등재, 로케일 PHP 파일 생성 경로 점검"
+        "why": "인증 사용자 대상 원격 코드 실행, KEV 등재, 패치 및 생성된 locale PHP 파일 점검 필요"
       },
       {
         "id": "CVE-2026-149358",
-        "why": "CAREL boss 감독 장비 약한 자격 증명, KEV 등재, 기본 자격 증명 변경 및 노출 여부 확인"
+        "why": "약한 자격증명 사용, KEV 등재, CVSS 미제공, 계정 변경 및 관리 인터페이스 외부 노출 차단 필요"
       },
       {
         "id": "CVE-2026-155119",
-        "why": "Mitel MiCollab 취약점, 제목 미제공, CVSS 9.8, 상세 영향 및 패치 버전 확인 필요"
+        "why": "제목 및 설명 누락, CVSS 9.8 고위험, 원문 확인 후 MiCollab 패치 적용 여부 점검 필요"
       },
       {
         "id": "CVE-2026-159263",
-        "why": "LacusCore 프록시 경유 SSRF, 사설 IP 캡처 제한 우회, 내부망 접근 여부 점검"
+        "why": "사설 IP 캡처 제한 우회 SSRF, CVSS 9.2, 내부망 요청 위험, 패치 적용 여부 확인 필요"
       },
       {
         "id": "CVE-2026-159278",
-        "why": "PlaywrightCapture 팝업 창 경로 통한 로컬 파일 접근 제한 우회, 업데이트 적용 확인"
+        "why": "팝업 창 라우트 범위 기반 로컬 파일 접근 제한 우회, CVSS 9.2, 업데이트 및 노출 점검 필요"
       },
       {
         "id": "CVE-2026-158227",
-        "why": "Agent Mesh MCP JSON-RPC 대소문자 및 중복 키 해석 충돌, 요청 검증 우회 가능성 점검"
+        "why": "MCP JSON-RPC 키 해석 불일치, 에이전트 간 요청 조작 가능성, 패치 및 중복 키 처리 점검 필요"
       },
       {
         "id": "CVE-2026-158226",
-        "why": "X-Mesh-Mcp-Tool 헤더 위조로 allowed_tools 정책 우회, 도구 접근 제어 점검"
+        "why": "X-Mesh-Mcp-Tool 헤더 위조로 allowed_tools 우회, CVSS 8.6, 도구 접근 통제 검증 및 패치 필요"
       },
       {
         "id": "CVE-2026-160883",
-        "why": "Taskosaur 0.1.3 미만 자동화 규칙 경로 테넌트 간 권한 검증 누락, 버전 업그레이드 필요"
+        "why": "0.1.3 미만 버전 테넌트 간 권한 검사 누락, 자동화 규칙 경로 데이터 접근 위험, 버전 업그레이드 필요"
       },
       {
         "id": "CVE-2026-113346",
-        "why": "NEC UC Suite Contact Center/InControl 취약점, 제목 미제공, CVSS 9.3, 영향 버전 확인 필요"
+        "why": "제목 누락, UC Suite Contact Center·InControl 대상 CVSS 9.3, 원문 확인 및 제품 버전 점검 필요"
       },
       {
         "id": "CVE-2026-158230",
-        "why": "Agent Mesh POST /sts/token 저장소 오류 시 송신 정책 fail-open, 정책 우회 점검"
+        "why": "스토리지 오류 시 송신 정책 읽기 실패 허용(fail-open), 정책 우회 위험, 패치 및 오류 로그 점검 필요"
       },
       {
         "id": "CVE-2026-158228",
-        "why": "Agent Mesh agentmesh-node 엔드포인트 미인증 상위 자격 증명 노출, 노출 여부 점검"
+        "why": "agentmesh-node 엔드포인트 미인증 상위 자격증명 노출, CVSS 7.1, 엔드포인트 인증 설정 및 패치 필요"
       },
       {
         "id": "CVE-2026-143802",
-        "why": "Vestel Smart Life API Cognito 사용자 쓰기 가능 속성 기반 인가 우회, 계정 속성 검증 필요"
+        "why": "Cognito 사용자 쓰기 가능 속성 기반 인가 우회, CVSS 9.3, 속성 쓰기 권한 제한 및 패치 적용 필요"
       },
       {
         "id": "CVE-2026-140889",
-        "why": "HCL Digital Experience 다수 취약점 및 오픈소스 구성요소 포함, 벤더 패치 적용 확인 필요"
+        "why": "HCL DX 다수 취약점 포함 통합 공지, CVSS 9.3, 구성 요소 식별 및 벤더 패치 적용 필요"
       },
       {
-        "id": "CVE-2026-140042",
-        "why": "WAVLINK WL-WN530BE1-A ioos 프로토콜 스택 버퍼 오버플로, CVSS 9.4, KEV 미등재, 펌웨어 버전 및 노출 여부 확인"
+        "id": "CVE-2026-110722",
+        "why": "MQTT CONNECT 거부 시 지정 클라이언트 ID의 영구 구독 상태 삭제, 영향 버전과 패치 확인"
       },
       {
-        "id": "CVE-2025-70290",
-        "why": "제품 정보 누락, CVSS 9.8 고위험, KEV 미등재, 원본 advisory로 영향 제품 식별 필요"
+        "id": "CVE-2026-110271",
+        "why": "Mojo::Server::Daemon 9.51 미만 핸드셰이크 동반 데이터 시 finish 이벤트 미발생, 9.51 이상 업그레이드 확인"
+      },
+      {
+        "id": "CVE-2026-118033",
+        "why": "대용량 MQTT 패킷으로 브로커 메모리 고갈 가능, 서비스 거부 위험, 패치 버전 확인 필요"
+      },
+      {
+        "id": "CVE-2026-149380",
+        "why": "JSON::Schema::Validate 0.9.3 미만 입력 검증 우회 가능, 0.9.3 이상 업그레이드 확인"
+      },
+      {
+        "id": "CVE-2026-160619",
+        "why": "PaperCut NG/MF 제목 정보 누락, CVSS 9.2로 취약 버전과 벤더 공지 원문 확인 필요"
+      },
+      {
+        "id": "CVE-2026-160620",
+        "why": "Unicode 부적절 처리로 PaperCut NG/MF 권한 상승, 벤더 패치 적용과 노출 인스턴스 확인"
+      },
+      {
+        "id": "CVE-2026-139821",
+        "why": "PKP OJS/OMP/OPS 권한 할당 오류, 접근 통제 우회 위험, 버전별 패치 적용 확인"
+      },
+      {
+        "id": "CVE-2025-24016",
+        "why": "Wazuh 서버 원격 코드 실행, KEV 등재와 EPSS 0.957로 즉시 패치 필요"
+      },
+      {
+        "id": "CVE-2018-8581",
+        "why": "Exchange Server 2010 권한 상승, KEV 등재로 악용 확인 및 즉시 패치 필요"
+      },
+      {
+        "id": "CVE-2025-23209",
+        "why": "craft/cms 보안 키 침해 시 원격 코드 실행, KEV 등재로 키 교체와 패치 즉시 적용 필요"
+      },
+      {
+        "id": "CVE-2018-8589",
+        "why": "Windows 7 Win32k 권한 상승, KEV 등재로 악용 이력 확인 및 패치 적용 필요"
+      },
+      {
+        "id": "CVE-2025-9491",
+        "why": "Windows LNK UI 오표시 원격 코드 실행, CVSS 4.6이나 EPSS 0.79로 패치 우선 적용 확인"
+      },
+      {
+        "id": "CVE-2021-21480",
+        "why": "SAP MII 제목 정보 누락, EPSS 0.52로 악용 가능성 높음, 영향 버전과 패치 적용 여부 확인"
+      },
+      {
+        "id": "CVE-2021-47795",
+        "why": "GeoVision Geowebserver 5.3.3 로컬 파일 포함, 파일 노출 위험, 업그레이드와 외부 노출 확인"
+      },
+      {
+        "id": "CVE-2019-25289",
+        "why": "INIM SmartLiving 6.x 이하 원격 명령 실행, 장비 외부 노출 여부 확인 및 펌웨어 업데이트 필요"
+      },
+      {
+        "id": "CVE-2021-47755",
+        "why": "임의 파일 다운로드, CVSS 8.7 고위험, KEV 미등재, 외부 노출 여부 및 패치 확인 필요"
+      },
+      {
+        "id": "CVE-2020-37052",
+        "why": "인증 전 원격 코드 실행, CVSS 9.3 최고 위험, KEV 미등재, 외부 노출 점검 및 패치 필요"
       }
     ],
     "model": "claude-haiku-5-5",
-    "generated_at": "2026-12-30T01:25:19Z"
+    "generated_at": "2026-12-30T06:09:55Z"
   }
 }

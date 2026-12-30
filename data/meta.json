@@ -1,77 +1,77 @@
 {
   "schema_version": 1,
-  "last_run": "2026-12-30T01:25:19Z",
+  "last_run": "2026-12-30T06:09:55Z",
   "sources": {
     "nvd": {
       "ok": true,
-      "count": 1418,
-      "at": "2026-12-30T01:23:52Z"
+      "count": 1346,
+      "at": "2026-12-30T06:09:09Z"
     },
     "vulnrichment": {
       "ok": true,
-      "count": 3855,
-      "at": "2026-12-30T01:23:52Z"
+      "count": 3938,
+      "at": "2026-12-30T06:09:09Z"
     },
     "kev": {
       "ok": true,
       "count": 7,
-      "at": "2026-12-30T01:23:52Z"
+      "at": "2026-12-30T06:09:09Z"
     },
     "ghsa": {
       "ok": true,
       "count": 86,
-      "at": "2026-12-30T01:23:52Z"
+      "at": "2026-12-30T06:09:09Z"
     },
     "epss": {
       "ok": true,
-      "count": 4910,
-      "at": "2026-12-30T01:23:52Z"
+      "count": 4940,
+      "at": "2026-12-30T06:09:09Z"
     },
     "cve_changed": {
       "ok": true,
-      "count": 5641,
-      "at": "2026-12-30T01:23:52Z"
+      "count": 109,
+      "at": "2026-12-30T06:09:09Z"
     },
     "news:BleepingComputer": {
       "ok": true,
-      "count": 9,
-      "at": "2026-12-30T01:25:19Z"
+      "count": 0,
+      "at": "2026-12-30T06:09:55Z"
     },
     "news:The Hacker News": {
       "ok": true,
-      "count": 8,
-      "at": "2026-12-30T01:25:19Z"
+      "count": 2,
+      "at": "2026-12-30T06:09:55Z"
     },
     "news:SecurityWeek": {
       "ok": true,
-      "count": 7,
-      "at": "2026-12-30T01:25:19Z"
+      "count": 0,
+      "at": "2026-12-30T06:09:55Z"
     },
     "news_new": {
       "ok": true,
-      "count": 32,
-      "at": "2026-12-30T01:25:19Z"
+      "count": 4,
+      "at": "2026-12-30T06:09:55Z"
     },
     "news:보안뉴스 사건·사고": {
       "ok": true,
-      "count": 8,
-      "at": "2026-12-30T01:25:19Z"
+      "count": 2,
+      "at": "2026-12-30T06:09:55Z"
     },
     "news:보안뉴스 IT·과학": {
       "ok": true,
       "count": 0,
-      "at": "2026-12-30T01:25:19Z"
+      "at": "2026-12-30T06:09:55Z"
     },
     "archive": {
       "ok": true,
       "count": 23,
       "bundled": 0,
-      "at": "2026-12-30T01:25:19Z"
+      "at": "2026-12-30T06:09:55Z"
     },
     "cvelist": {
       "ok": true,
-      "count": 1819,
-      "at": "2026-12-30T01:23:52Z"
+      "count": 1789,
+      "at": "2026-12-30T06:09:09Z"
     },
     "epss_refresh": {
       "ok": true,
@@ -81,14 +81,14 @@
     },
     "ai_news": {
       "ok": true,
-      "count": 24,
-      "at": "2026-12-30T01:25:19Z"
+      "count": 3,
+      "at": "2026-12-30T06:09:55Z"
     },
     "daily": {
       "ok": true,
       "count": 791,
       "date": "2026-12-29",
-      "at": "2026-12-30T01:25:19Z"
+      "at": "2026-12-30T06:09:55Z"
     }
   }
 }
