@@ -1,17 +1,17 @@
 {
   "date": "2026-12-29",
-  "generated": "2026-12-30T06:09:19Z",
+  "generated": "2026-12-31T06:09:39Z",
   "counts": {
     "n": 791,
-    "P1": 0,
-    "P2": 3,
-    "P3": 205,
-    "P4": 583,
+    "P1": 3,
+    "P2": 19,
+    "P3": 243,
+    "P4": 526,
     "kev": 4,
     "up": 19,
     "late": 47,
-    "imp_P1": 4,
-    "imp_P2": 20
+    "imp_P1": 7,
+    "imp_P2": 36
   },
   "vendors": {
     "Linux": 307,
@@ -28,7 +28,7 @@
       "product": "glpi",
       "priority": "P1",
       "cvss": 7.4,
-      "epss": 0.69859,
+      "epss": 0.69753,
       "kev": true
     },
     {
@@ -38,7 +38,7 @@
       "product": "nu.validator:validator",
       "priority": "P1",
       "cvss": 9.8,
-      "epss": 0.02955,
+      "epss": 0.06258,
       "kev": true
     },
     {
@@ -48,7 +48,37 @@
       "product": "genericobject",
       "priority": "P1",
       "cvss": 8.9,
-      "epss": 0.00685,
+      "epss": 0.02113,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-160619",
+      "title": "PaperCut MF Deserialization of Untrusted Data Vulnerability",
+      "vendor": "PaperCut",
+      "product": "NG, MF",
+      "priority": "P1",
+      "cvss": 9.2,
+      "epss": 0.01479,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-160618",
+      "title": "Scan destination validation",
+      "vendor": "PaperCut",
+      "product": "NG, MF",
+      "priority": "P1",
+      "cvss": 5.9,
+      "epss": 0.00613,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-160616",
+      "title": "Configuration can be changed by non-privileged users",
+      "vendor": "PaperCut",
+      "product": "NG, MF",
+      "priority": "P1",
+      "cvss": 7.1,
+      "epss": 0.0054,
       "kev": true
     },
     {
@@ -88,6 +118,42 @@
       "published": "2026-12-24"
     },
     {
+      "id": "CVE-2026-118033",
+      "title": "Apache Artemis, Apache ActiveMQ Artemis: Large MQTT packets can exhaust broker memory",
+      "vendor": "Apache Software Foundation",
+      "product": "Apache Artemis",
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.00887,
+      "kev": false,
+      "from": "P4",
+      "published": "2026-12-23"
+    },
+    {
+      "id": "CVE-2026-110722",
+      "title": "Apache Artemis, Apache ActiveMQ Artemis: A refused MQTT CONNECT destroys the persistent subscription state of the named client ID",
+      "vendor": "Apache Software Foundation",
+      "product": "Apache Artemis",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00827,
+      "kev": false,
+      "from": "P4",
+      "published": "2026-12-23"
+    },
+    {
+      "id": "CVE-2026-158230",
+      "title": "Fail-Open Egress Policy Read on Storage Errors in Agent Mesh POST /sts/token",
+      "vendor": "Google",
+      "product": "Agent Mesh",
+      "priority": "P2",
+      "cvss": 7.6,
+      "epss": 0.00821,
+      "kev": false,
+      "from": "P3",
+      "published": "2026-12-23"
+    },
+    {
       "id": "CVE-2026-159278",
       "title": "Lookyloo PlaywrightCapture Local File Access Bypass via Popup Window Route Scope",
       "vendor": "Lookyloo",
@@ -112,6 +178,18 @@
       "published": "2026-12-23"
     },
     {
+      "id": "CVE-2026-149380",
+      "title": "JSON::Schema::Validate versions before 0.9.3 for Perl accept non-ASCII digits in the ipv4 format and out-of-range octets in IPv6 addresses with an embedded IPv4 address",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00754,
+      "kev": false,
+      "from": "P4",
+      "published": "2026-12-24"
+    },
+    {
       "id": "CVE-2026-158226",
       "title": "X-Mesh-Mcp-Tool Header Spoofing Bypass of allowed_tools in Agent Mesh",
       "vendor": "Google",
@@ -122,6 +200,18 @@
       "kev": false,
       "from": "P3",
       "published": "2026-12-23"
+    },
+    {
+      "id": "CVE-2026-110271",
+      "title": "Mojo::Server::Daemon versions before 9.51 for Perl do not emit the finish event of WebSockets when data is sent together with the handshake",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.00751,
+      "kev": false,
+      "from": "P4",
+      "published": "2026-12-28"
     },
     {
       "id": "CVE-2026-160883",
@@ -148,18 +238,6 @@
       "published": "2026-12-25"
     },
     {
-      "id": "CVE-2026-158230",
-      "title": "Fail-Open Egress Policy Read on Storage Errors in Agent Mesh POST /sts/token",
-      "vendor": "Google",
-      "product": "Agent Mesh",
-      "priority": "P2",
-      "cvss": 7.6,
-      "epss": 0.00657,
-      "kev": false,
-      "from": "P3",
-      "published": "2026-12-23"
-    },
-    {
       "id": "CVE-2026-158228",
       "title": "Unauthenticated Upstream Credential Exposure on agentmesh-node Endpoints in Agent Mesh",
       "vendor": "Google",
@@ -172,6 +250,18 @@
       "published": "2026-12-23"
     },
     {
+      "id": "CVE-2026-118506",
+      "title": "MIME::Lite versions before 3.039 for Perl allow text in a message part to add MIME parts via a predictable multipart boundary",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.00583,
+      "kev": false,
+      "from": "P4",
+      "published": "2026-12-26"
+    },
+    {
       "id": "CVE-2026-143802",
       "title": "Vestel Smart Life API: Authorization Bypass Through User-Writable Cognito Attribute (custom:record_id)",
       "vendor": "Vestel",
@@ -182,77 +272,137 @@
       "kev": false,
       "from": "P3",
       "published": "2026-12-25"
-    },
-    {
-      "id": "CVE-2026-140889",
-      "title": "HCL Digital Experience and Digital Experience Compose may be affected by multiple vulnerabilities in HCL code and in open source components.",
-      "vendor": "HCL Software",
-      "product": "Digital Experience",
-      "priority": "P2",
-      "cvss": 9.3,
-      "epss": 0.00413,
-      "kev": false,
-      "from": "P3",
-      "published": "2026-12-28"
-    },
-    {
-      "id": "CVE-2026-110722",
-      "title": "Apache Artemis, Apache ActiveMQ Artemis: A refused MQTT CONNECT destroys the persistent subscription state of the named client ID",
-      "vendor": "Apache Software Foundation",
-      "product": "Apache Artemis",
-      "priority": "P2",
-      "cvss": 9.8,
-      "epss": 0.00402,
-      "kev": false,
-      "from": "P4",
-      "published": "2026-12-23"
-    },
-    {
-      "id": "CVE-2026-110271",
-      "title": "Mojo::Server::Daemon versions before 9.51 for Perl do not emit the finish event of WebSockets when data is sent together with the handshake",
-      "vendor": null,
-      "product": null,
-      "priority": "P2",
-      "cvss": 9.1,
-      "epss": 0.00342,
-      "kev": false,
-      "from": "P4",
-      "published": "2026-12-28"
-    },
-    {
-      "id": "CVE-2026-118033",
-      "title": "Apache Artemis, Apache ActiveMQ Artemis: Large MQTT packets can exhaust broker memory",
-      "vendor": "Apache Software Foundation",
-      "product": "Apache Artemis",
-      "priority": "P2",
-      "cvss": 9.1,
-      "epss": 0.00337,
-      "kev": false,
-      "from": "P4",
-      "published": "2026-12-23"
-    },
-    {
-      "id": "CVE-2026-149380",
-      "title": "JSON::Schema::Validate versions before 0.9.3 for Perl accept non-ASCII digits in the ipv4 format and out-of-range octets in IPv6 addresses with an embedded IPv4 address",
-      "vendor": null,
-      "product": null,
-      "priority": "P2",
-      "cvss": 9.8,
-      "epss": 0.00328,
-      "kev": false,
-      "from": "P4",
-      "published": "2026-12-24"
     }
   ],
   "p2": [
     {
-      "id": "CVE-2026-160619",
-      "title": null,
-      "vendor": "PaperCut",
-      "product": "NG, MF",
+      "id": "CVE-2026-89014",
+      "title": "DrayTek VigorAP DrayOS5 before 5.1.2 Unauthenticated OS Command Injection via pid Parameter",
+      "vendor": "DrayTek Corporation",
+      "product": "VigorAP 805",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.03084,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-58117",
+      "title": "FirstWave NMIS before 9.7.0 OS Command Injection via Node Host in Port Service Checks",
+      "vendor": "FirstWave",
+      "product": "NMIS",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.02544,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-56108",
+      "title": "FirstWave NMIS before 9.7.0 OS Command Injection via Node Host in fping Availability Monitoring",
+      "vendor": "FirstWave",
+      "product": "NMIS",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.02544,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-161499",
+      "title": "Netis WF2419E Diagnostic Tools cscripts network_test_sh os command injection",
+      "vendor": "Netis",
+      "product": "WF2419E",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.02324,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-82515",
+      "title": "Pulumi MCP Server < 0.3.0 Unauthenticated Remote Code Execution via HTTP Transport",
+      "vendor": "Pulumi",
+      "product": "Pulumi MCP Server",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01743,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-162078",
+      "title": "UVdesk core-framework through 1.1.7 Path Traversal via Microsoft 365 Email Attachment Filename",
+      "vendor": "uvdesk",
+      "product": "core-framework",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01306,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-126502",
+      "title": "Omada Controller Unsafe Reflection Remote Code Execution",
+      "vendor": "TP-Link Systems Inc.",
+      "product": "Omada Software Controller",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01284,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-162000",
+      "title": "upload-server-1 through 3.0.0 Missing Authentication via Command Executor and Log Watcher APIs",
+      "vendor": "gorolykmaxim",
+      "product": "upload-server-1",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01181,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-161321",
+      "title": "eProsima Fast DDS: assertion failure in `SequenceNumber_t::operator+` when processing HEARTBEAT with `lastSN.high = INT32_MAX` — all readers crash simultaneously",
+      "vendor": "eProsima",
+      "product": "Fast-DDS",
       "priority": "P2",
       "cvss": 9.2,
-      "epss": 0.01247,
+      "epss": 0.0114,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-161356",
+      "title": "DRYTRIX TimeTracker 5.20.0 before 5.23.0 Authentication Bypass via SAML Login",
+      "vendor": "DRYTRIX",
+      "product": "TimeTracker",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01054,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-139821",
+      "title": "Incorrect privilege assignment in PKP OJS/OMP/OPS",
+      "vendor": "Public Knowledge Project",
+      "product": "Open Journal Systems",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.00941,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-162163",
+      "title": "Meteor before 3.3.4, 3.4.3, and 3.5.4 Prototype Pollution via EJSON $escape",
+      "vendor": "meteor",
+      "product": "meteor",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.0083,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-161571",
+      "title": "Manage My Damn Life 0.10.5 before 0.11.1 Weak Password Recovery via otpIsValid",
+      "vendor": "intri-in",
+      "product": "manage-my-damn-life-nextjs",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.00778,
       "kev": false
     },
     {
@@ -266,13 +416,13 @@
       "kev": false
     },
     {
-      "id": "CVE-2026-139821",
-      "title": "Incorrect privilege assignment in PKP OJS/OMP/OPS",
-      "vendor": "Public Knowledge Project",
-      "product": "Open Journal Systems",
+      "id": "CVE-2026-61522",
+      "title": "cohere-terrarium through 1.0.1 Sandbox Escape via Unrestricted ctypes Module",
+      "vendor": "Cohere",
+      "product": "cohere-terrarium",
       "priority": "P2",
-      "cvss": 8.7,
-      "epss": null,
+      "cvss": 9.3,
+      "epss": 0.00739,
       "kev": false
     }
   ],
@@ -284,7 +434,7 @@
       "product": "wazuh",
       "priority": "P1",
       "cvss": 9.9,
-      "epss": 0.95672,
+      "epss": 0.96321,
       "kev": true,
       "published": "2025-02-10"
     },
@@ -295,7 +445,7 @@
       "product": "Microsoft Exchange Server 2010",
       "priority": "P1",
       "cvss": 7.4,
-      "epss": 0.72641,
+      "epss": 0.72023,
       "kev": true,
       "published": "2018-11-14"
     },
@@ -328,7 +478,7 @@
       "product": "Windows",
       "priority": "P2",
       "cvss": 4.6,
-      "epss": 0.79043,
+      "epss": 0.68912,
       "kev": false,
       "published": "2025-08-26"
     },
@@ -338,7 +488,7 @@
       "vendor": "SAP SE",
       "product": "SAP Manufacturing Integration and Intelligence",
       "priority": "P2",
-      "cvss": 8.8,
+      "cvss": 9.9,
       "epss": 0.52101,
       "kev": false,
       "published": "2021-03-09"
@@ -361,7 +511,7 @@
       "product": "SmartLiving SmartLAN/G/SI",
       "priority": "P2",
       "cvss": 8.7,
-      "epss": 0.05174,
+      "epss": 0.05291,
       "kev": false,
       "published": "2026-01-07"
     },
@@ -372,7 +522,7 @@
       "product": "Oliver Library Server",
       "priority": "P2",
       "cvss": 8.7,
-      "epss": 0.03947,
+      "epss": 0.04158,
       "kev": false,
       "published": "2026-01-15"
     },
@@ -416,7 +566,7 @@
       "product": "Smartliving SmartLAN/G/SI",
       "priority": "P2",
       "cvss": 9.3,
-      "epss": 0.0229,
+      "epss": 0.02424,
       "kev": false,
       "published": "2026-01-07"
     },

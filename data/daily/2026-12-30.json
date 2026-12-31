@@ -1,0 +1,794 @@
+{
+  "date": "2026-12-30",
+  "generated": "2026-12-31T06:09:40Z",
+  "counts": {
+    "n": 502,
+    "P1": 0,
+    "P2": 38,
+    "P3": 220,
+    "P4": 244,
+    "kev": 8,
+    "up": 44,
+    "late": 31,
+    "imp_P1": 8,
+    "imp_P2": 74
+  },
+  "vendors": {
+    "puma": 13,
+    "eProsima": 12,
+    "Red Hat": 11,
+    "Ubiquiti Inc": 10,
+    "HCL Software": 9
+  },
+  "must": [
+    {
+      "id": "CVE-2026-160619",
+      "title": "PaperCut MF Deserialization of Untrusted Data Vulnerability",
+      "vendor": "PaperCut",
+      "product": "NG, MF",
+      "priority": "P1",
+      "cvss": 9.2,
+      "epss": 0.01479,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-149566",
+      "title": "VMware vCenter sendmail authenticated command-injection vulnerability",
+      "vendor": "VMware",
+      "product": "VMware vCenter",
+      "priority": "P1",
+      "cvss": 7.2,
+      "epss": 0.01263,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-107101",
+      "title": "Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
+      "vendor": "Trellix",
+      "product": "Trellix HX Console",
+      "priority": "P1",
+      "cvss": 9.2,
+      "epss": 0.00808,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-107105",
+      "title": "Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "vendor": "Trellix",
+      "product": "Trellix HX Console",
+      "priority": "P1",
+      "cvss": 9.2,
+      "epss": 0.00798,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-94182",
+      "title": "PaperCut NG/MF: Improper authorization in XMLRPC endpoint",
+      "vendor": "PaperCut",
+      "product": "PaperCut NG/MF",
+      "priority": "P1",
+      "cvss": 9.3,
+      "epss": 0.0076,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-13403",
+      "title": "Trellix HX Console Server-Side Request Forgery Vulnerability",
+      "vendor": "Trellix",
+      "product": "Trellix HX Console",
+      "priority": "P1",
+      "cvss": 10,
+      "epss": 0.00679,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-160618",
+      "title": "Scan destination validation",
+      "vendor": "PaperCut",
+      "product": "NG, MF",
+      "priority": "P1",
+      "cvss": 5.9,
+      "epss": 0.00613,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-160616",
+      "title": "Configuration can be changed by non-privileged users",
+      "vendor": "PaperCut",
+      "product": "NG, MF",
+      "priority": "P1",
+      "cvss": 7.1,
+      "epss": 0.0054,
+      "kev": true
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "CVE-2026-149118",
+      "title": "Apache ActiveMQ HTTP, Apache ActiveMQ OSGi, Apache ActiveMQ All, Apache ActiveMQ: Unauthenticated remote code execution via WebSocket subprotocol handling",
+      "vendor": "Apache Software Foundation",
+      "product": "Apache ActiveMQ HTTP",
+      "priority": "P2",
+      "cvss": 8.1,
+      "epss": 0.29311,
+      "kev": false,
+      "from": "P3",
+      "published": "2026-12-27"
+    },
+    {
+      "id": "CVE-2026-89014",
+      "title": "DrayTek VigorAP DrayOS5 before 5.1.2 Unauthenticated OS Command Injection via pid Parameter",
+      "vendor": "DrayTek Corporation",
+      "product": "VigorAP 805",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.03084,
+      "kev": false,
+      "from": "P3",
+      "published": "2026-12-29"
+    },
+    {
+      "id": "CVE-2026-56108",
+      "title": "FirstWave NMIS before 9.7.0 OS Command Injection via Node Host in fping Availability Monitoring",
+      "vendor": "FirstWave",
+      "product": "NMIS",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.02544,
+      "kev": false,
+      "from": "P3",
+      "published": "2026-12-29"
+    },
+    {
+      "id": "CVE-2026-58117",
+      "title": "FirstWave NMIS before 9.7.0 OS Command Injection via Node Host in Port Service Checks",
+      "vendor": "FirstWave",
+      "product": "NMIS",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.02544,
+      "kev": false,
+      "from": "P3",
+      "published": "2026-12-29"
+    },
+    {
+      "id": "CVE-2026-119958",
+      "title": "Windows LDAP - Lightweight Directory Access Protocol Remote Code Execution Vulnerability",
+      "vendor": "Microsoft",
+      "product": "Windows 10 Version 1607",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.02382,
+      "kev": false,
+      "from": "P3",
+      "published": "2026-11-10"
+    },
+    {
+      "id": "CVE-2026-161499",
+      "title": "Netis WF2419E Diagnostic Tools cscripts network_test_sh os command injection",
+      "vendor": "Netis",
+      "product": "WF2419E",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.02324,
+      "kev": false,
+      "from": "P3",
+      "published": "2026-12-29"
+    },
+    {
+      "id": "CVE-2026-158545",
+      "title": "TOTOLINK A950RG Cloud Updater cloudupdate_check parse_upgserver_info os command injection",
+      "vendor": "TOTOLINK",
+      "product": "A950RG",
+      "priority": "P2",
+      "cvss": 9.4,
+      "epss": 0.01856,
+      "kev": false,
+      "from": "P3",
+      "published": "2026-12-23"
+    },
+    {
+      "id": "CVE-2026-82515",
+      "title": "Pulumi MCP Server < 0.3.0 Unauthenticated Remote Code Execution via HTTP Transport",
+      "vendor": "Pulumi",
+      "product": "Pulumi MCP Server",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01743,
+      "kev": false,
+      "from": "P3",
+      "published": "2026-12-29"
+    },
+    {
+      "id": "CVE-2026-162078",
+      "title": "UVdesk core-framework through 1.1.7 Path Traversal via Microsoft 365 Email Attachment Filename",
+      "vendor": "uvdesk",
+      "product": "core-framework",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01306,
+      "kev": false,
+      "from": "P3",
+      "published": "2026-12-29"
+    },
+    {
+      "id": "CVE-2026-126502",
+      "title": "Omada Controller Unsafe Reflection Remote Code Execution",
+      "vendor": "TP-Link Systems Inc.",
+      "product": "Omada Software Controller",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01284,
+      "kev": false,
+      "from": "P3",
+      "published": "2026-12-29"
+    },
+    {
+      "id": "CVE-2026-160180",
+      "title": "Linksys E5600 mod_session improper authentication",
+      "vendor": "Linksys",
+      "product": "E5600",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.01196,
+      "kev": false,
+      "from": "P3",
+      "published": "2026-12-27"
+    },
+    {
+      "id": "CVE-2026-162000",
+      "title": "upload-server-1 through 3.0.0 Missing Authentication via Command Executor and Log Watcher APIs",
+      "vendor": "gorolykmaxim",
+      "product": "upload-server-1",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01181,
+      "kev": false,
+      "from": "P3",
+      "published": "2026-12-29"
+    },
+    {
+      "id": "CVE-2026-161321",
+      "title": "eProsima Fast DDS: assertion failure in `SequenceNumber_t::operator+` when processing HEARTBEAT with `lastSN.high = INT32_MAX` — all readers crash simultaneously",
+      "vendor": "eProsima",
+      "product": "Fast-DDS",
+      "priority": "P2",
+      "cvss": 9.2,
+      "epss": 0.0114,
+      "kev": false,
+      "from": "P3",
+      "published": "2026-12-29"
+    },
+    {
+      "id": "CVE-2026-158540",
+      "title": "Tenda AC8 setWizard stack-based overflow",
+      "vendor": "Tenda",
+      "product": "AC8",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.01124,
+      "kev": false,
+      "from": "P3",
+      "published": "2026-12-23"
+    },
+    {
+      "id": "CVE-2026-161356",
+      "title": "DRYTRIX TimeTracker 5.20.0 before 5.23.0 Authentication Bypass via SAML Login",
+      "vendor": "DRYTRIX",
+      "product": "TimeTracker",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01054,
+      "kev": false,
+      "from": "P3",
+      "published": "2026-12-29"
+    }
+  ],
+  "p2": [
+    {
+      "id": "CVE-2026-160458",
+      "title": null,
+      "vendor": "Progress",
+      "product": "Chef Infra Server",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00991,
+      "kev": false
+    },
+    {
+      "id": "CVE-2023-54432",
+      "title": "PGYER CodeFever before commit 21078db Account Takeover via Predictable Password Reset Code",
+      "vendor": "PGYER",
+      "product": "codefever",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.00735,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-159678",
+      "title": "WordPress Podlove Podcast Publisher plugin <= 4.5.10 - SQL Injection vulnerability",
+      "vendor": "Podlove org",
+      "product": "Podlove Podcast Publisher",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.00674,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-160253",
+      "title": "Mojolicious versions before 9.56 for Perl route paths that only share a prefix with a mounted application to that application",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.00593,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-158972",
+      "title": "WordPress WordLift plugin <= 3.54.20 - Privilege Escalation vulnerability",
+      "vendor": "WordLift Srl",
+      "product": "WordLift",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00582,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-159722",
+      "title": "WordPress Csomagpontok és szállítási címkék WooCommerce-hez plugin <= 4.3.5 - PHP Object Injection vulnerability",
+      "vendor": "Viszt Péter",
+      "product": "Csomagpontok és szállítási címkék WooCommerce-hez",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00426,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-160432",
+      "title": "Mojo::Message::Request versions before 9.56 for Perl decode the request path twice under CGI and PSGI, allowing access checks of a web server to be bypassed",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.00347,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-160431",
+      "title": "Mojo::Message::Request versions before 9.56 for Perl keep the request path percent-encoded, allowing access checks on the path to be bypassed",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.00347,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-110272",
+      "title": "Mojo::Message::Request versions before 9.51 for Perl remove a SCRIPT_NAME prefix from PATH_INFO under CGI and PSGI even if the server has already removed it",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00331,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-160427",
+      "title": "Mojo::UserAgent::CookieJar versions before 9.56 for Perl store an unlimited number of cookies, allowing CPU exhaustion",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.00327,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-146561",
+      "title": "Mojo::Content::MultiPart versions before 9.56 for Perl allow memory exhaustion via deeply nested multipart bodies",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.00312,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-160322",
+      "title": "Mojo::IOLoop::Server versions before 9.56 for Perl keep connections with an unfinished TLS handshake open without a timeout",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00274,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-160305",
+      "title": "Mojolicious::Plugin::DefaultHelpers versions from 8.18 before 9.56 for Perl relay truncated chunked responses as complete in the proxy helpers",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00274,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-160261",
+      "title": "Mojo::UserAgent versions before 9.56 for Perl send proxy credentials to the target server when a proxy tunnel is reused",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00274,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-160258",
+      "title": "Mojo::UserAgent versions before 9.56 for Perl send proxy credentials to the target of a redirect",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.00274,
+      "kev": false
+    }
+  ],
+  "late": [
+    {
+      "id": "CVE-2024-3596",
+      "title": "RADIUS Protocol under RFC2865 is vulnerable to forgery attacks.",
+      "vendor": "IETF",
+      "product": "RFC",
+      "priority": "P2",
+      "cvss": 9,
+      "epss": 0.13559,
+      "kev": false,
+      "published": "2024-07-09"
+    },
+    {
+      "id": "CVE-2020-36898",
+      "title": "QiHang Media Web Digital Signage 3.0.9 Unauthenticated Arbitrary File Deletion",
+      "vendor": "Shenzhen Xingmeng Qihang Media Co., Ltd.Guangzhou Hefeng Automation Technology Co., Ltd.",
+      "product": "QiHang Media Web Digital Signage",
+      "priority": "P2",
+      "cvss": 8.8,
+      "epss": 0.04348,
+      "kev": false,
+      "published": "2025-12-10"
+    },
+    {
+      "id": "CVE-2020-36897",
+      "title": "QiHang Media Web Digital Signage 3.0.9 Unauthenticated Remote Code Execution",
+      "vendor": "Shenzhen Xingmeng Qihang Media Co., Ltd. Guangzhou Hefeng Automation Technology Co., Ltd.",
+      "product": "QiHang Media Web Digital Signage",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.04054,
+      "kev": false,
+      "published": "2025-12-10"
+    },
+    {
+      "id": "CVE-2020-36896",
+      "title": "QiHang Media Web Digital Signage 3.0.9 Cleartext Credentials Disclosure",
+      "vendor": "Shenzhen Xingmeng Qihang Media Co., Ltd.Guangzhou Hefeng Automation Technology Co., Ltd.",
+      "product": "QiHang Media Web Digital Signage",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.03066,
+      "kev": false,
+      "published": "2025-12-10"
+    },
+    {
+      "id": "CVE-2026-120201",
+      "title": "Jpom 2.10.0 through 2.11.12 Authentication Bypass via JPOM-USER-TOKEN Header",
+      "vendor": "dromara",
+      "product": "Jpom",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.02999,
+      "kev": false,
+      "published": "2026-10-31"
+    },
+    {
+      "id": "CVE-2020-36899",
+      "title": "QiHang Media Web Digital Signage 3.0.9 Unauthenticated Arbitrary File Disclosure",
+      "vendor": "Shenzhen Xingmeng Qihang Media Co., Ltd. Guangzhou Hefeng Automation Technology Co., Ltd.",
+      "product": "QiHang Media Web Digital Signage",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.02937,
+      "kev": false,
+      "published": "2025-12-10"
+    },
+    {
+      "id": "CVE-2026-119757",
+      "title": "BTCPay Server < 2.4.2 LND Macaroon Credential File Disclosure",
+      "vendor": "BTCPay Server",
+      "product": "BTCPay Server",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.02835,
+      "kev": false,
+      "published": "2026-11-05"
+    },
+    {
+      "id": "CVE-2023-53888",
+      "title": "Zomplog 3.9 Remote Code Execution via Authenticated File Manipulation",
+      "vendor": "Zomplog",
+      "product": "Zomplog",
+      "priority": "P2",
+      "cvss": 8.6,
+      "epss": 0.02665,
+      "kev": false,
+      "published": "2025-12-15"
+    },
+    {
+      "id": "CVE-2020-36904",
+      "title": "Selea CarPlateServer 4.0.1.6 Remote Program Execution via Configuration Endpoint",
+      "vendor": "Selea",
+      "product": "Selea CarPlateServer (CPS)",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01946,
+      "kev": false,
+      "published": "2025-12-31"
+    },
+    {
+      "id": "CVE-2021-47718",
+      "title": "OpenBMCS Directory Listing Information Disclosure",
+      "vendor": "OPEN BMCS",
+      "product": "OpenBMCS",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.01884,
+      "kev": false,
+      "published": "2025-12-09"
+    },
+    {
+      "id": "CVE-2026-124020",
+      "title": "Control Web Panel < 1.30.6 Host Header Password Reset Poisoning",
+      "vendor": "Control Web Panel",
+      "product": "Control Web Panel",
+      "priority": "P2",
+      "cvss": 9.2,
+      "epss": 0.01151,
+      "kev": false,
+      "published": "2026-11-13"
+    },
+    {
+      "id": "CVE-2026-90774",
+      "title": "rustypaste before 0.18.1 Path Traversal via filename header",
+      "vendor": "orhun",
+      "product": "rustypaste",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.0114,
+      "kev": false,
+      "published": "2026-09-13"
+    },
+    {
+      "id": "CVE-2019-25676",
+      "title": "Ask Expert Script 3.0.5 Cross Site Scripting SQL Injection",
+      "vendor": "Phpscriptsmall",
+      "product": "Ask Expert Script",
+      "priority": "P2",
+      "cvss": 8.8,
+      "epss": 0.00996,
+      "kev": false,
+      "published": "2026-04-05"
+    },
+    {
+      "id": "CVE-2026-124021",
+      "title": "Control Web Panel < 1.30.6 Authorization Bypass via oauth_authorization_codes",
+      "vendor": "Control Web Panel",
+      "product": "Control Web Panel",
+      "priority": "P2",
+      "cvss": 9.2,
+      "epss": 0.00985,
+      "kev": false,
+      "published": "2026-11-13"
+    },
+    {
+      "id": "CVE-2026-124079",
+      "title": "rConfig Core 8.0.0 before 8.2.19 and rConfig Pro before 8.4.1 RCE via Unauthenticated Redis Queue Poisoning",
+      "vendor": "rConfig",
+      "product": "rConfig Core",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.00871,
+      "kev": false,
+      "published": "2026-11-09"
+    }
+  ],
+  "news": [
+    {
+      "title": "Apache Software Foundation discloses breach, resets credentials",
+      "title_ko": "Apache 소프트웨어 재단 침해 공개, 자격 증명 재설정",
+      "summary_ko": "12월 초 내부 시스템과 백업 무단 접근 사고 확인, 인증 정보 전면 재설정 진행",
+      "url": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
+      "source": "BleepingComputer",
+      "related_cve": []
+    },
+    {
+      "title": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials",
+      "title_ko": "아파치 소프트웨어 재단, 공개 Syncope 데모 통해 침해…백업 및 자격증명 노출",
+      "summary_ko": "공개된 Apache Syncope 데모 환경의 관리자 자격증명 노출로 내부 시스템과 백업 접근 발생. 12월 8일 침해 식별.",
+      "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+      "source": "The Hacker News",
+      "related_cve": []
+    }
+  ],
+  "news_total": 26,
+  "ai": {
+    "headline": "KEV 등재 P1 취약점 5건 즉시 패치 필요",
+    "summary_ko": "PaperCut, Trellix HX Console, VMware vCenter의 KEV 등재 취약점 집중, 인증 우회와 원격 명령 실행 위험. 다우오피스 연동 데이터 공개와 이수시스템 지원자 파일명 유출 등 공급망·서비스 침해 확산, Oscar Health 810만 명·ezTaxReturn 260만 명 유출 규모. Citrix NetScaler 대규모 악용으로 미패치 서버 점검과 자격 증명 재설정 필요.",
+    "news_trend": [
+      "공급망·서비스 침해: 메타인크립터 다우오피스 연동 메일 데이터 국내 기업 5곳 공개, 이수시스템 채용 솔루션 지원자 파일명 유출, 시트릭스 CEM 클라우드 CVE-2026-90436 악용",
+      "대규모 개인정보 유출: Oscar Health 810만 명, ezTaxReturn 260만 명",
+      "KEV 등재·취약점 악용: CISA GLPI·CAREL·Nu.Validator 등 6종 이상 추가, Citrix NetScaler CVE-2026-19490 8초 내 세션 94개 탈취, Ubiquiti UniFi CVE-2026-162355 CVSS 9.6",
+      "AI 서비스 사고: 구글 제미나이 4 하이드로젠·카본 코드 유출, 앤트로픽 클로드 데스크톱 기기 정보 수집 범위 초과 인정, ByteDance UI-TARS 패치 미반영 악용",
+      "악성코드·피싱: P7 아이폰 90여 개국 수천 대 감염, 프린세스 크루즈 사칭 피싱 카드 정보 탈취 시도, macOS RPG Stealer 브라우저 세션 탈취"
+    ],
+    "picks": [
+      {
+        "id": "CVE-2026-160619",
+        "why": ""
+      },
+      {
+        "id": "CVE-2026-94182",
+        "why": ""
+      },
+      {
+        "id": "CVE-2026-13403",
+        "why": ""
+      },
+      {
+        "id": "CVE-2026-107101",
+        "why": ""
+      },
+      {
+        "id": "CVE-2026-149566",
+        "why": ""
+      }
+    ],
+    "notes": [
+      {
+        "id": "CVE-2026-82515",
+        "why": "미인증 원격 코드 실행, HTTP 전송 사용 여부와 0.3.0 미만 버전 확인 필요"
+      },
+      {
+        "id": "CVE-2026-162078",
+        "why": "이메일 첨부파일명 경로 순회, 1.1.7 이하 버전과 M365 연동 여부 확인 필요"
+      },
+      {
+        "id": "CVE-2026-126502",
+        "why": "비안전 리플렉션 기반 원격 코드 실행, Omada Controller 버전 점검 필요"
+      },
+      {
+        "id": "CVE-2026-160180",
+        "why": "mod_session 부적절한 인증, CVSS 10.0 최고 등급, E5600 노출 여부 확인 필요"
+      },
+      {
+        "id": "CVE-2026-162000",
+        "why": "명령 실행·로그 감시 API 인증 누락, 외부 노출 여부와 3.0.0 이하 버전 확인 필요"
+      },
+      {
+        "id": "CVE-2026-161321",
+        "why": "HEARTBEAT 처리 중 어서션 실패로 모든 리더 동시 중단, DDS 가용성 영향 확인 필요"
+      },
+      {
+        "id": "CVE-2026-158540",
+        "why": "setWizard 스택 버퍼 오버플로, CVSS 10.0, AC8 펌웨어 업데이트 확인 필요"
+      },
+      {
+        "id": "CVE-2026-161356",
+        "why": "SAML 로그인 인증 우회, 5.20.0 이상 5.23.0 미만 버전 업그레이드 필요"
+      },
+      {
+        "id": "CVE-2026-160458",
+        "why": "상세 제목 미제공, Chef Infra Server 벤더 공지로 영향 범위 재확인 필요"
+      },
+      {
+        "id": "CVE-2023-54432",
+        "why": "예측 가능한 비밀번호 재설정 코드로 계정 탈취, 커밋 21078db 이전 버전 점검 필요"
+      },
+      {
+        "id": "CVE-2026-159678",
+        "why": "WordPress 플러그인 SQL 인젝션, 4.5.10 이하 버전 사용 여부 확인 필요"
+      },
+      {
+        "id": "CVE-2026-160253",
+        "why": "Mojolicious 라우트 접두사 매칭 오류로 접근 제어 우회 가능성, 9.56 미만 버전 점검 필요"
+      },
+      {
+        "id": "CVE-2026-158972",
+        "why": "WordPress 플러그인 권한 상승, CVSS 9.8, 3.54.20 이하 버전 즉시 점검 필요"
+      },
+      {
+        "id": "CVE-2026-159722",
+        "why": "PHP 객체 주입, 4.3.5 이하 WooCommerce 플러그인 사용 여부 확인 필요"
+      },
+      {
+        "id": "CVE-2026-160432",
+        "why": "CGI·PSGI 환경 요청 경로 이중 디코딩으로 접근 검사 우회, 9.56 미만 업그레이드 필요"
+      },
+      {
+        "id": "CVE-2026-160431",
+        "why": "경로 미디코딩으로 경로 기반 접근통제 우회 위험, 9.56 미만 버전 여부 확인 및 업그레이드"
+      },
+      {
+        "id": "CVE-2026-110272",
+        "why": "SCRIPT_NAME 중복 제거로 CGI·PSGI 경로 처리 오류, 9.51 미만 버전 점검 필요"
+      },
+      {
+        "id": "CVE-2026-160427",
+        "why": "쿠키 개수 무제한 저장으로 CPU 고갈 DoS 위험, 9.56 미만 버전 패치 확인"
+      },
+      {
+        "id": "CVE-2026-146561",
+        "why": "중첩 multipart 본문으로 메모리 고갈 DoS 위험, 9.56 미만 버전 패치 확인"
+      },
+      {
+        "id": "CVE-2026-160322",
+        "why": "TLS 핸드셰이크 미완료 연결의 타임아웃 부재로 연결 고갈 위험, 9.56 미만 버전 확인"
+      },
+      {
+        "id": "CVE-2026-160305",
+        "why": "프록시 헬퍼가 잘린 chunked 응답을 완전 응답으로 전달, 8.18~9.56 미만 버전 확인"
+      },
+      {
+        "id": "CVE-2026-160261",
+        "why": "프록시 터널 재사용 시 자격증명이 대상 서버로 전송, 9.56 미만 버전 확인 및 프록시 자격증명 교체 검토"
+      },
+      {
+        "id": "CVE-2026-160258",
+        "why": "리다이렉트 대상으로 프록시 자격증명 노출, 9.56 미만 버전 패치 확인"
+      },
+      {
+        "id": "CVE-2024-3596",
+        "why": "RADIUS 프로토콜 위조 공격 취약, EPSS 13.6%로 악용 가능성 높음, 대응 방안 확인"
+      },
+      {
+        "id": "CVE-2020-36898",
+        "why": "인증 없이 임의 파일 삭제 가능한 디지털 사이니지 취약점, 3.0.9 사용 여부 확인"
+      },
+      {
+        "id": "CVE-2020-36897",
+        "why": "인증 없이 원격 코드 실행 가능, CVSS 9.3 최상위 위험, 3.0.9 사용 여부 즉시 확인"
+      },
+      {
+        "id": "CVE-2020-36896",
+        "why": "평문 자격증명 노출로 계정 탈취 위험, 3.0.9 사용 여부 확인 및 자격증명 변경 필요"
+      },
+      {
+        "id": "CVE-2026-120201",
+        "why": "JPOM-USER-TOKEN 헤더 인증 우회, 2.10.0~2.11.12 버전 점검 및 업그레이드 필요"
+      },
+      {
+        "id": "CVE-2020-36899",
+        "why": "인증 없이 임의 파일 노출, 3.0.9 사용 여부 확인 및 민감 파일 점검 필요"
+      },
+      {
+        "id": "CVE-2026-119757",
+        "why": "LND Macaroon 자격증명 파일 노출로 노드 제어 탈취 위험, 2.4.2 미만 업그레이드 필요"
+      },
+      {
+        "id": "CVE-2023-53888",
+        "why": "인증 후 파일 조작으로 원격 코드 실행, CVSS 8.6, KEV 미등재로 P2 관리"
+      },
+      {
+        "id": "CVE-2020-36904",
+        "why": "설정 엔드포인트 경유 원격 프로그램 실행, CVSS 9.3, KEV 미등재로 버전 및 노출 여부 확인 필요"
+      },
+      {
+        "id": "CVE-2021-47718",
+        "why": "디렉터리 목록 노출로 정보 유출, CVSS 8.7, KEV 미등재로 노출 자산 여부 확인 필요"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "generated_at": "2026-12-31T06:10:25Z"
+  }
+}
