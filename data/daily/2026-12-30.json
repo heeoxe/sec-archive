@@ -1,17 +1,17 @@
 {
   "date": "2026-12-30",
-  "generated": "2026-12-31T06:09:40Z",
+  "generated": "2027-01-01T06:44:23Z",
   "counts": {
     "n": 502,
     "P1": 0,
-    "P2": 38,
+    "P2": 39,
     "P3": 220,
-    "P4": 244,
+    "P4": 243,
     "kev": 8,
     "up": 44,
     "late": 31,
     "imp_P1": 8,
-    "imp_P2": 74
+    "imp_P2": 75
   },
   "vendors": {
     "puma": 13,
@@ -28,7 +28,7 @@
       "product": "NG, MF",
       "priority": "P1",
       "cvss": 9.2,
-      "epss": 0.01479,
+      "epss": 0.03891,
       "kev": true
     },
     {
@@ -38,27 +38,7 @@
       "product": "VMware vCenter",
       "priority": "P1",
       "cvss": 7.2,
-      "epss": 0.01263,
-      "kev": true
-    },
-    {
-      "id": "CVE-2026-107101",
-      "title": "Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
-      "vendor": "Trellix",
-      "product": "Trellix HX Console",
-      "priority": "P1",
-      "cvss": 9.2,
-      "epss": 0.00808,
-      "kev": true
-    },
-    {
-      "id": "CVE-2026-107105",
-      "title": "Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-      "vendor": "Trellix",
-      "product": "Trellix HX Console",
-      "priority": "P1",
-      "cvss": 9.2,
-      "epss": 0.00798,
+      "epss": 0.02206,
       "kev": true
     },
     {
@@ -68,7 +48,7 @@
       "product": "PaperCut NG/MF",
       "priority": "P1",
       "cvss": 9.3,
-      "epss": 0.0076,
+      "epss": 0.01693,
       "kev": true
     },
     {
@@ -78,7 +58,27 @@
       "product": "Trellix HX Console",
       "priority": "P1",
       "cvss": 10,
-      "epss": 0.00679,
+      "epss": 0.0167,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-107105",
+      "title": "Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "vendor": "Trellix",
+      "product": "Trellix HX Console",
+      "priority": "P1",
+      "cvss": 9.2,
+      "epss": 0.01399,
+      "kev": true
+    },
+    {
+      "id": "CVE-2026-107101",
+      "title": "Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
+      "vendor": "Trellix",
+      "product": "Trellix HX Console",
+      "priority": "P1",
+      "cvss": 9.2,
+      "epss": 0.01346,
       "kev": true
     },
     {
@@ -88,7 +88,7 @@
       "product": "NG, MF",
       "priority": "P1",
       "cvss": 5.9,
-      "epss": 0.00613,
+      "epss": 0.01024,
       "kev": true
     },
     {
@@ -98,7 +98,7 @@
       "product": "NG, MF",
       "priority": "P1",
       "cvss": 7.1,
-      "epss": 0.0054,
+      "epss": 0.00983,
       "kev": true
     }
   ],
@@ -200,6 +200,18 @@
       "published": "2026-12-29"
     },
     {
+      "id": "CVE-2026-126502",
+      "title": "Omada Controller Unsafe Reflection Remote Code Execution",
+      "vendor": "TP-Link Systems Inc.",
+      "product": "Omada Software Controller",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.0139,
+      "kev": false,
+      "from": "P3",
+      "published": "2026-12-29"
+    },
+    {
       "id": "CVE-2026-162078",
       "title": "UVdesk core-framework through 1.1.7 Path Traversal via Microsoft 365 Email Attachment Filename",
       "vendor": "uvdesk",
@@ -207,18 +219,6 @@
       "priority": "P2",
       "cvss": 9.3,
       "epss": 0.01306,
-      "kev": false,
-      "from": "P3",
-      "published": "2026-12-29"
-    },
-    {
-      "id": "CVE-2026-126502",
-      "title": "Omada Controller Unsafe Reflection Remote Code Execution",
-      "vendor": "TP-Link Systems Inc.",
-      "product": "Omada Software Controller",
-      "priority": "P2",
-      "cvss": 9.3,
-      "epss": 0.01284,
       "kev": false,
       "from": "P3",
       "published": "2026-12-29"
@@ -286,123 +286,83 @@
   ],
   "p2": [
     {
+      "id": "CVE-2026-162631",
+      "title": "eProsima Fast DDS: Potential Remote Code Execution: stack buffer overflow in `EDPStatic::fromProperty` via a manipulated SPDP DATA(p) when Static Endpoint Discovery is enabled",
+      "vendor": "eProsima",
+      "product": "Fast-DDS",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.01807,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-162129",
+      "title": "Vantiva SBG10 CM Web UI credential handler libarris_web.so cmWEB_ValidCredential stack-based overflow",
+      "vendor": "Vantiva",
+      "product": "SBG10",
+      "priority": "P2",
+      "cvss": 10,
+      "epss": 0.01466,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-147485",
+      "title": "Alchemy Phraseanet subdefs_service_callback Arbitrary File Write Vulnerability",
+      "vendor": "Alchemy",
+      "product": "Phraseanet",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.01366,
+      "kev": false
+    },
+    {
       "id": "CVE-2026-160458",
       "title": null,
       "vendor": "Progress",
       "product": "Chef Infra Server",
       "priority": "P2",
       "cvss": 9.8,
-      "epss": 0.00991,
+      "epss": 0.01338,
       "kev": false
     },
     {
-      "id": "CVE-2023-54432",
-      "title": "PGYER CodeFever before commit 21078db Account Takeover via Predictable Password Reset Code",
-      "vendor": "PGYER",
-      "product": "codefever",
+      "id": "CVE-2026-162432",
+      "title": "Nessie before 0.110.2 Authentication Bypass via Dot Segments in Anonymous Path Matching",
+      "vendor": "projectnessie",
+      "product": "nessie",
       "priority": "P2",
       "cvss": 9.3,
-      "epss": 0.00735,
+      "epss": 0.01253,
       "kev": false
     },
     {
-      "id": "CVE-2026-159678",
-      "title": "WordPress Podlove Podcast Publisher plugin <= 4.5.10 - SQL Injection vulnerability",
-      "vendor": "Podlove org",
-      "product": "Podlove Podcast Publisher",
+      "id": "CVE-2026-162435",
+      "title": "Pangolin before 1.29.0 Authentication Bypass via ..; Path Segments in Rules",
+      "vendor": "fosrl",
+      "product": "pangolin",
       "priority": "P2",
-      "cvss": 9.3,
-      "epss": 0.00674,
+      "cvss": 9.2,
+      "epss": 0.01251,
       "kev": false
     },
     {
-      "id": "CVE-2026-160253",
-      "title": "Mojolicious versions before 9.56 for Perl route paths that only share a prefix with a mounted application to that application",
-      "vendor": null,
-      "product": null,
+      "id": "CVE-2026-156502",
+      "title": "Path Traversal in ZKTeco DL-852Q28B-LP camera",
+      "vendor": "ZKTeco",
+      "product": "DL-852Q28B-LP",
       "priority": "P2",
-      "cvss": 9.1,
-      "epss": 0.00593,
+      "cvss": 9.2,
+      "epss": 0.01208,
       "kev": false
     },
     {
-      "id": "CVE-2026-158972",
-      "title": "WordPress WordLift plugin <= 3.54.20 - Privilege Escalation vulnerability",
-      "vendor": "WordLift Srl",
-      "product": "WordLift",
+      "id": "CVE-2026-162669",
+      "title": "LibVNCServer through 0.9.15 Heap Buffer Overflow via Stale Scaled Framebuffer Cache",
+      "vendor": "LibVNC",
+      "product": "LibVNCServer",
       "priority": "P2",
-      "cvss": 9.8,
-      "epss": 0.00582,
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-159722",
-      "title": "WordPress Csomagpontok és szállítási címkék WooCommerce-hez plugin <= 4.3.5 - PHP Object Injection vulnerability",
-      "vendor": "Viszt Péter",
-      "product": "Csomagpontok és szállítási címkék WooCommerce-hez",
-      "priority": "P2",
-      "cvss": 9.8,
-      "epss": 0.00426,
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-160432",
-      "title": "Mojo::Message::Request versions before 9.56 for Perl decode the request path twice under CGI and PSGI, allowing access checks of a web server to be bypassed",
-      "vendor": null,
-      "product": null,
-      "priority": "P2",
-      "cvss": 9.1,
-      "epss": 0.00347,
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-160431",
-      "title": "Mojo::Message::Request versions before 9.56 for Perl keep the request path percent-encoded, allowing access checks on the path to be bypassed",
-      "vendor": null,
-      "product": null,
-      "priority": "P2",
-      "cvss": 9.1,
-      "epss": 0.00347,
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-110272",
-      "title": "Mojo::Message::Request versions before 9.51 for Perl remove a SCRIPT_NAME prefix from PATH_INFO under CGI and PSGI even if the server has already removed it",
-      "vendor": null,
-      "product": null,
-      "priority": "P2",
-      "cvss": 9.8,
-      "epss": 0.00331,
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-160427",
-      "title": "Mojo::UserAgent::CookieJar versions before 9.56 for Perl store an unlimited number of cookies, allowing CPU exhaustion",
-      "vendor": null,
-      "product": null,
-      "priority": "P2",
-      "cvss": 9.1,
-      "epss": 0.00327,
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-146561",
-      "title": "Mojo::Content::MultiPart versions before 9.56 for Perl allow memory exhaustion via deeply nested multipart bodies",
-      "vendor": null,
-      "product": null,
-      "priority": "P2",
-      "cvss": 9.1,
-      "epss": 0.00312,
-      "kev": false
-    },
-    {
-      "id": "CVE-2026-160322",
-      "title": "Mojo::IOLoop::Server versions before 9.56 for Perl keep connections with an unfinished TLS handshake open without a timeout",
-      "vendor": null,
-      "product": null,
-      "priority": "P2",
-      "cvss": 9.8,
-      "epss": 0.00274,
+      "cvss": 7.7,
+      "epss": 0.01013,
       "kev": false
     },
     {
@@ -412,7 +372,27 @@
       "product": null,
       "priority": "P2",
       "cvss": 9.8,
-      "epss": 0.00274,
+      "epss": 0.00902,
+      "kev": false
+    },
+    {
+      "id": "CVE-2023-54432",
+      "title": "PGYER CodeFever before commit 21078db Account Takeover via Predictable Password Reset Code",
+      "vendor": "PGYER",
+      "product": "codefever",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.00867,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-160322",
+      "title": "Mojo::IOLoop::Server versions before 9.56 for Perl keep connections with an unfinished TLS handshake open without a timeout",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00816,
       "kev": false
     },
     {
@@ -422,17 +402,37 @@
       "product": null,
       "priority": "P2",
       "cvss": 9.8,
-      "epss": 0.00274,
+      "epss": 0.00816,
       "kev": false
     },
     {
-      "id": "CVE-2026-160258",
-      "title": "Mojo::UserAgent versions before 9.56 for Perl send proxy credentials to the target of a redirect",
+      "id": "CVE-2026-160334",
+      "title": "Mojo::UserAgent versions before 9.56 for Perl allow memory exhaustion via WebSocket servers that send pings without reading the replies",
       "vendor": null,
       "product": null,
       "priority": "P2",
-      "cvss": 9.3,
-      "epss": 0.00274,
+      "cvss": 9.1,
+      "epss": 0.00816,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-160427",
+      "title": "Mojo::UserAgent::CookieJar versions before 9.56 for Perl store an unlimited number of cookies, allowing CPU exhaustion",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.00815,
+      "kev": false
+    },
+    {
+      "id": "CVE-2026-160338",
+      "title": "Mojolicious::Command::Author::generate::dockerfile versions from 8.65 before 9.56 for Perl generate a Dockerfile that runs the application in development mode",
+      "vendor": null,
+      "product": null,
+      "priority": "P2",
+      "cvss": 9.1,
+      "epss": 0.00815,
       "kev": false
     }
   ],
@@ -548,6 +548,17 @@
       "published": "2025-12-09"
     },
     {
+      "id": "CVE-2026-90774",
+      "title": "rustypaste before 0.18.1 Path Traversal via filename header",
+      "vendor": "orhun",
+      "product": "rustypaste",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.0124,
+      "kev": false,
+      "published": "2026-09-13"
+    },
+    {
       "id": "CVE-2026-124020",
       "title": "Control Web Panel < 1.30.6 Host Header Password Reset Poisoning",
       "vendor": "Control Web Panel",
@@ -557,17 +568,6 @@
       "epss": 0.01151,
       "kev": false,
       "published": "2026-11-13"
-    },
-    {
-      "id": "CVE-2026-90774",
-      "title": "rustypaste before 0.18.1 Path Traversal via filename header",
-      "vendor": "orhun",
-      "product": "rustypaste",
-      "priority": "P2",
-      "cvss": 8.7,
-      "epss": 0.0114,
-      "kev": false,
-      "published": "2026-09-13"
     },
     {
       "id": "CVE-2019-25676",
