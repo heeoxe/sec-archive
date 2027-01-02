@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "generated": "2027-01-01T06:44:24Z",
+  "generated": "2027-01-02T05:58:36Z",
   "counts": {
     "n": 553,
     "P1": 0,
@@ -28,7 +28,7 @@
       "product": "HaloPSA",
       "priority": "P1",
       "cvss": 9.3,
-      "epss": 0.01446,
+      "epss": 0.08548,
       "kev": true
     }
   ],

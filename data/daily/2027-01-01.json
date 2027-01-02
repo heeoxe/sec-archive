@@ -1,0 +1,162 @@
+{
+  "date": "2027-01-01",
+  "generated": "2027-01-02T05:58:36Z",
+  "counts": {
+    "n": 252,
+    "P1": 1,
+    "P2": 0,
+    "P3": 111,
+    "P4": 140,
+    "kev": 0,
+    "up": 5,
+    "late": 0,
+    "imp_P1": 1,
+    "imp_P2": 5
+  },
+  "vendors": {
+    "uFTP Project": 15,
+    "jamebal": 11,
+    "GitroomHQ": 9,
+    "K9i-0": 5,
+    "w1.fi": 5
+  },
+  "must": [
+    {
+      "id": "CVE-2026-149358",
+      "title": "CAREL boss Supervisors Use of Weak Credentials Vulnerability",
+      "vendor": "CAREL",
+      "product": "boss Supervisors",
+      "priority": "P1",
+      "cvss": 9.3,
+      "epss": null,
+      "kev": true
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "CVE-2026-160792",
+      "title": "NUglify before 1.24.2 Regular Expression Denial of Service in CssScanner SASS Source-Directive Regex",
+      "vendor": "jbest84",
+      "product": "NUglify",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.01095,
+      "kev": false,
+      "from": "P3",
+      "published": "2026-12-29"
+    },
+    {
+      "id": "CVE-2026-65691",
+      "title": "Microweber CMS before 2.0.21 Unauthenticated Arbitrary Class Method Invocation via /api Dispatcher",
+      "vendor": "Microweber",
+      "product": "Microweber CMS",
+      "priority": "P2",
+      "cvss": 9.3,
+      "epss": 0.00983,
+      "kev": false,
+      "from": "P3",
+      "published": "2026-12-29"
+    },
+    {
+      "id": "CVE-2026-160554",
+      "title": "ZanborPanel through 2.5 SQL Injection via code Parameter in callback_zarinpal.php",
+      "vendor": "ZanborPanel",
+      "product": "ZanborPanel",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.00856,
+      "kev": false,
+      "from": "P3",
+      "published": "2026-12-27"
+    },
+    {
+      "id": "CVE-2026-160793",
+      "title": "NUglify before 1.24.2 Uncontrolled Recursion in CSS Parser Causes Process Crash",
+      "vendor": "jbest84",
+      "product": "NUglify",
+      "priority": "P2",
+      "cvss": 8.7,
+      "epss": 0.00748,
+      "kev": false,
+      "from": "P3",
+      "published": "2026-12-29"
+    },
+    {
+      "id": "CVE-2026-159730",
+      "title": "WordPress AutomatorWP plugin <= 6.1.7 - PHP Object Injection vulnerability",
+      "vendor": "Ruben Garcia",
+      "product": "AutomatorWP",
+      "priority": "P2",
+      "cvss": 9.8,
+      "epss": 0.00718,
+      "kev": false,
+      "from": "P3",
+      "published": "2026-12-30"
+    }
+  ],
+  "p2": [],
+  "late": [],
+  "news": [],
+  "news_total": 16,
+  "ai": {
+    "headline": "CAREL boss 약한 자격 증명 P1, 즉시 대응 필요",
+    "summary_ko": "전체 252건 중 P1 1건(CAREL boss 약한 자격 증명, CVSS 9.3), P2 승격 5건 발생. 서울대·삭소SIM 등 외부 업체 경유 고객 정보 유출과 프랑스 하원 사이트 변조가 주요 사건으로 부상. HaloPSA CVE-2026-160777 KEV 등재로 연방기관 패치 마감 2027년 1월 3일 임박.",
+    "news_trend": [
+      "유지보수·외부 업체 침해: 서울대 구글 메일 사용자 목록 유출, 삭소SIM 고객 정보 유출, Zapier 고객 레코드 및 API 키 노출 가능성",
+      "공공기관 서비스 마비: 프랑스 하원 웹사이트 검은 화면 변조와 총선 사이트 차단, 파리 검찰 수사 착수; 로드아일랜드주 법원 전자소송 마비, 1월 6일까지 재판 중단",
+      "인증 정보 탈취: Foxit 관리 콘솔 침해와 Microsoft Entra 앱 시크릿 폐기 권고, iOS 익스플로잇 킷 d0wnp0ur의 세션 쿠키 탈취",
+      "취약점 실제 악용: HaloPSA 인증 우회 CVE-2026-160777(CVSS v4 9.3, Halo2Shell) KEV 등재, 연방기관 2027년 1월 3일 패치 의무",
+      "AI 연관 위협: 2027년 사이버 위협 10대 키워드 중 8개 AI 연관, ProjectDiscovery AI 에이전트의 Nuclei 템플릿 자격 증명 탈취 코드 유입"
+    ],
+    "picks": [
+      {
+        "id": "CVE-2026-149358",
+        "why": "기본 자격 증명 취약점, KEV 등재로 실제 악용 확인, 즉시 패치 및 자격 증명 변경 필요"
+      },
+      {
+        "id": "CVE-2026-159730",
+        "why": "AutomatorWP 6.1.7 이하 PHP 객체 주입, CVSS 9.8 고위험, 플러그인 업데이트 필요"
+      },
+      {
+        "id": "CVE-2026-65691",
+        "why": "비인증 임의 클래스 메서드 호출, /api 디스패처 경유, 2.0.21 이상 패치 필요"
+      },
+      {
+        "id": "CVE-2026-160554",
+        "why": "callback_zarinpal.php code 파라미터 SQL 인젝션, 2.5 이하 버전 영향, 버전 확인 및 패치 필요"
+      },
+      {
+        "id": "CVE-2026-160792",
+        "why": "NUglify CSS 파서 SASS 정규식 서비스 거부, CVSS 8.7, 1.24.2 이상 업그레이드 필요"
+      }
+    ],
+    "notes": [
+      {
+        "id": "CVE-2026-149358",
+        "why": "기본 자격 증명 취약점, KEV 등재로 실제 악용 확인, 즉시 패치 및 자격 증명 변경 필요"
+      },
+      {
+        "id": "CVE-2026-160792",
+        "why": "NUglify CSS 파서 SASS 정규식 서비스 거부, CVSS 8.7, 1.24.2 이상 업그레이드 필요"
+      },
+      {
+        "id": "CVE-2026-65691",
+        "why": "비인증 임의 클래스 메서드 호출, /api 디스패처 경유, 2.0.21 이상 패치 필요"
+      },
+      {
+        "id": "CVE-2026-160554",
+        "why": "callback_zarinpal.php code 파라미터 SQL 인젝션, 2.5 이하 버전 영향, 버전 확인 및 패치 필요"
+      },
+      {
+        "id": "CVE-2026-160793",
+        "why": "NUglify CSS 파서 무제한 재귀로 프로세스 크래시 유발, 1.24.2 이상 업그레이드 필요"
+      },
+      {
+        "id": "CVE-2026-159730",
+        "why": "AutomatorWP 6.1.7 이하 PHP 객체 주입, CVSS 9.8 고위험, 플러그인 업데이트 필요"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "generated_at": "2027-01-02T05:58:50Z"
+  }
+}
